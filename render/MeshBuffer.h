@@ -1,5 +1,6 @@
 #pragma once
 #include "model/MeshDB.h"
+#include <unordered_set>
 #include <vector>
 
 class MeshBuffer {
@@ -10,24 +11,32 @@ public:
     void Upload(const MeshDB& db);
     void Destroy();
 
+    // 面绘制
     void DrawMesh() const;
-    void DrawEdges(bool freeE, bool innerE, bool sharedE) const;
 
-    bool IsReady()      const { return m_faceVAO != 0; }
-    int  VertexCount()  const { return m_vertCount; }
-    int  TriangleCount()const { return m_indexCount / 3; }
+    // 边渲染（彩色，含 compactID 和 edgeType）
+    void DrawEdgesColored() const;
+
+    // 边 Picking（所有边，用 compactID 编码颜色）
+    void DrawEdgesPicking() const;
+
+    bool IsReady()       const { return m_faceVAO != 0; }
+    int  VertexCount()   const { return m_vertCount; }
+    int  TriangleCount() const { return m_indexCount / 3; }
+    int  EdgeVertCount() const { return m_edgeVertCount; }
 
 private:
-    void UploadEdgeBuffer(unsigned int& vao, unsigned int& vbo,
-        const std::vector<float>& data);
+    void UploadEdgeBuffer(const MeshDB& db);
 
+    // 面
     unsigned int m_faceVAO = 0;
     unsigned int m_faceVBO = 0;
     unsigned int m_faceEBO = 0;
     int          m_indexCount = 0;
     int          m_vertCount = 0;
 
-    unsigned int m_edgeVAO[3] = {};
-    unsigned int m_edgeVBO[3] = {};
-    int          m_edgeVerts[3] = {};
+    // 边（统一 VAO，GPUEdgeVertex，支持彩色和 picking）
+    unsigned int m_edgeVAO = 0;
+    unsigned int m_edgeVBO = 0;
+    int          m_edgeVertCount = 0;
 };

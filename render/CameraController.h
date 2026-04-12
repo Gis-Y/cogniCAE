@@ -21,6 +21,7 @@ public:
     QMatrix3x3 NormalMatrix()     const;
     QVector3D  Position()         const { return m_eye; }
     QVector3D  LightDir()         const;
+    QVector3D  Target()           const { return m_target; }   // ← 新增
 
     void OrbitBegin(int x, int y, const QVector3D& pivot);
     void OrbitMove(int x, int y);

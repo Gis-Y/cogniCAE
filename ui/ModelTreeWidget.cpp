@@ -169,24 +169,38 @@ void ModelTreeWidget::OnFaceClicked(uint32_t faceID) {
     if (faceID == 0) { m_view->clearSelection(); return; }
     auto it = m_idToIndex.find(faceID);
     if (it == m_idToIndex.end()) return;
+
+    // 父节点收起时不联动，避免强制展开打扰用户
+    QModelIndex parent = it->second.parent();
+    if (parent.isValid() && !m_view->isExpanded(parent)) return;
+
     m_view->blockSignals(true);
     m_view->setCurrentIndex(it->second);
     m_view->scrollTo(it->second, QAbstractItemView::PositionAtCenter);
     m_view->blockSignals(false);
 }
 
-void ModelTreeWidget::OnSelectionChanged(const std::unordered_set<uint32_t>& ids) {
+void ModelTreeWidget::OnSelectionChanged(
+    const std::unordered_set<uint32_t>& ids)
+{
     m_view->blockSignals(true);
     m_view->clearSelection();
     QModelIndex first;
+
     for (uint32_t id : ids) {
         auto it = m_idToIndex.find(id);
         if (it == m_idToIndex.end()) continue;
+
+        // 父节点收起时跳过该节点
+        QModelIndex parent = it->second.parent();
+        if (parent.isValid() && !m_view->isExpanded(parent)) continue;
+
         m_view->selectionModel()->select(
             it->second,
             QItemSelectionModel::Select | QItemSelectionModel::Rows);
         if (!first.isValid()) first = it->second;
     }
+
     if (first.isValid())
         m_view->scrollTo(first, QAbstractItemView::PositionAtCenter);
     m_view->blockSignals(false);

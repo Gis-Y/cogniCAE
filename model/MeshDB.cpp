@@ -12,10 +12,15 @@ static float len3(float x, float y, float z) {
 void MeshDB::Clear() {
     m_faces.clear();
     m_faceIDList.clear();
+    m_edges.clear();
+    m_occToCompact.clear();
+    m_nextCompact = 1;
     for (int i = 0; i < 3; ++i) {
         m_sceneMin[i] = FLT_MAX;
         m_sceneMax[i] = -FLT_MAX;
     }
+    m_minFaceID = INT_MAX;
+    m_maxFaceID = -INT_MAX;
 }
 
 void MeshDB::Populate(ModelIO& io) {
@@ -29,7 +34,6 @@ void MeshDB::Populate(ModelIO& io) {
     {
         int origID = it.Key();
         const FaceProperty& fp = it.Value();
-
         if (fp.points.empty() || fp.elements.empty()) continue;
 
         FaceData fd;
@@ -37,29 +41,26 @@ void MeshDB::Populate(ModelIO& io) {
         fd.name = fp.name;
         fd.color = { fp.red / 255.0f, fp.green / 255.0f, fp.blue / 255.0f };
 
-        // ── 1. 坐标 double → float ───────────────────────────────────────────
-        int numVerts = static_cast<int>(fp.points.size() / 3);
+        // ── 1. 坐标 ──────────────────────────────────────────────────────────
+        int numVerts = (int)(fp.points.size() / 3);
         fd.positions.resize(fp.points.size());
         for (size_t i = 0; i < fp.points.size(); ++i)
-            fd.positions[i] = static_cast<float>(fp.points[i]);
+            fd.positions[i] = (float)fp.points[i];
 
         // ── 2. 索引 ──────────────────────────────────────────────────────────
         fd.indices.resize(fp.elements.size());
         for (size_t i = 0; i < fp.elements.size(); ++i)
-            fd.indices[i] = static_cast<uint32_t>(fp.elements[i]);
+            fd.indices[i] = (uint32_t)fp.elements[i];
 
-        // ── 3. 法线：OCC 已经算好了，直接转 float ────────────────────────────
-        // FaceProperty::normals 是 OCC ComputeNormals() 填充的 vector<double>
+        // ── 3. 法线 ──────────────────────────────────────────────────────────
         if (!fp.normals.empty() && fp.normals.size() == fp.points.size()) {
-            // OCC 法线数量与顶点一致，直接用
             fd.normals.resize(fp.normals.size());
             for (size_t i = 0; i < fp.normals.size(); ++i)
-                fd.normals[i] = static_cast<float>(fp.normals[i]);
+                fd.normals[i] = (float)fp.normals[i];
         }
         else {
-            // OCC 法线为空（未调用 ComputeNormals 或网格退化），自己算
             fd.normals.assign(numVerts * 3, 0.0f);
-            int numTris = static_cast<int>(fp.elements.size() / 3);
+            int numTris = (int)(fp.elements.size() / 3);
             for (int t = 0; t < numTris; ++t) {
                 int i0 = fp.elements[t * 3 + 0];
                 int i1 = fp.elements[t * 3 + 1];
@@ -86,39 +87,84 @@ void MeshDB::Populate(ModelIO& io) {
             }
         }
 
-        // ── 4. 边线：edgeProperties 是 set<EdgeProperty> ────────────────────
-        auto appendEdge = [&](std::vector<float>& dst,
-            const std::vector<int>& edgeIdx) {
-                for (size_t i = 0; i + 1 < edgeIdx.size(); ++i) {
-                    int a = edgeIdx[i] * 3, b = edgeIdx[i + 1] * 3;
-                    dst.push_back(fd.positions[a]);
-                    dst.push_back(fd.positions[a + 1]);
-                    dst.push_back(fd.positions[a + 2]);
-                    dst.push_back(fd.positions[b]);
-                    dst.push_back(fd.positions[b + 1]);
-                    dst.push_back(fd.positions[b + 2]);
-                }
-            };
-
-        // set<EdgeProperty> 用范围 for 遍历
+        // ── 4. 边：分配全局 compactID，同时收集平坦数组 ──────────────────────
         for (const auto& ep : fp.edgeProperties) {
-            if (ep.edgeType == FreeEdge)   appendEdge(fd.freeEdges, ep.edges);
-            else if (ep.edgeType == InnerEdge)  appendEdge(fd.innerEdges, ep.edges);
-            else                                appendEdge(fd.sharedEdges, ep.edges);
+            // 确定 EdgeCategory
+            int cat = (ep.edgeType == FreeEdge) ? EC_FREE :
+                (ep.edgeType == InnerEdge) ? EC_INNER : EC_SHARED;
+
+            // 分配 / 查找 compactID
+            int compactID;
+            auto oit = m_occToCompact.find(ep.id);
+            if (oit != m_occToCompact.end()) {
+                compactID = oit->second;
+            }
+            else {
+                compactID = m_nextCompact++;
+                m_occToCompact[ep.id] = compactID;
+
+                // 新建全局 EdgeEntry（世界坐标来自本面顶点）
+                EdgeEntry ee;
+                ee.occID = ep.id;
+                ee.compactID = compactID;
+                ee.edgeType = cat;
+                for (size_t i = 0; i + 1 < ep.edges.size(); ++i) {
+                    int a = ep.edges[i] * 3;
+                    int b = ep.edges[i + 1] * 3;
+                    if (a + 2 < (int)fd.positions.size() &&
+                        b + 2 < (int)fd.positions.size()) {
+                        ee.positions.push_back(fd.positions[a]);
+                        ee.positions.push_back(fd.positions[a + 1]);
+                        ee.positions.push_back(fd.positions[a + 2]);
+                        ee.positions.push_back(fd.positions[b]);
+                        ee.positions.push_back(fd.positions[b + 1]);
+                        ee.positions.push_back(fd.positions[b + 2]);
+                    }
+                }
+                m_edges[compactID] = std::move(ee);
+            }
+
+            // 追加到面的平坦数组
+            auto appendFlat = [&](std::vector<float>& dst,
+                std::vector<int>& ids)
+                {
+                    for (size_t i = 0; i + 1 < ep.edges.size(); ++i) {
+                        int a = ep.edges[i] * 3;
+                        int b = ep.edges[i + 1] * 3;
+                        if (a + 2 < (int)fd.positions.size() &&
+                            b + 2 < (int)fd.positions.size()) {
+                            dst.push_back(fd.positions[a]);
+                            dst.push_back(fd.positions[a + 1]);
+                            dst.push_back(fd.positions[a + 2]);
+                            dst.push_back(fd.positions[b]);
+                            dst.push_back(fd.positions[b + 1]);
+                            dst.push_back(fd.positions[b + 2]);
+                            ids.push_back(compactID);
+                        }
+                    }
+                };
+
+            if (cat == EC_FREE)
+                appendFlat(fd.freeEdges, fd.freeEdgeCompactIDs);
+            else if (cat == EC_INNER)
+                appendFlat(fd.innerEdges, fd.innerEdgeCompactIDs);
+            else
+                appendFlat(fd.sharedEdges, fd.sharedEdgeCompactIDs);
         }
 
-        // ── 5. 包围盒 AABB ───────────────────────────────────────────────────
-        for (int v = 0; v < numVerts; ++v) {
+        // ── 5. 包围盒 ─────────────────────────────────────────────────────────
+        for (int v = 0; v < numVerts; ++v)
             for (int c = 0; c < 3; ++c) {
                 float val = fd.positions[v * 3 + c];
                 fd.bmin[c] = std::min(fd.bmin[c], val);
                 fd.bmax[c] = std::max(fd.bmax[c], val);
             }
-        }
 
         UpdateSceneBounds(fd);
         m_faceIDList.push_back(origID);
         m_faces[origID] = std::move(fd);
+        m_minFaceID = std::min(m_minFaceID, origID);
+        m_maxFaceID = std::max(m_maxFaceID, origID);
     }
 }
 
@@ -130,21 +176,21 @@ void MeshDB::UpdateSceneBounds(const FaceData& fd) {
 }
 
 const FaceData* MeshDB::GetFace(int id) const {
-    auto it = m_faces.find(id);
-    return (it != m_faces.end()) ? &it->second : nullptr;
+    auto it = m_faces.find(id); return (it != m_faces.end()) ? &it->second : nullptr;
 }
 FaceData* MeshDB::GetFaceMutable(int id) {
-    auto it = m_faces.find(id);
-    return (it != m_faces.end()) ? &it->second : nullptr;
+    auto it = m_faces.find(id); return (it != m_faces.end()) ? &it->second : nullptr;
 }
-
+const EdgeEntry* MeshDB::GetEdgeByCompact(int cid) const {
+    auto it = m_edges.find(cid); return (it != m_edges.end()) ? &it->second : nullptr;
+}
+int MeshDB::OccToCompact(int occID) const {
+    auto it = m_occToCompact.find(occID);
+    return (it != m_occToCompact.end()) ? it->second : 0;
+}
 void MeshDB::GetBounds(float out_bmin[3], float out_bmax[3]) const {
-    for (int c = 0; c < 3; ++c) {
-        out_bmin[c] = m_sceneMin[c];
-        out_bmax[c] = m_sceneMax[c];
-    }
+    for (int c = 0; c < 3; ++c) { out_bmin[c] = m_sceneMin[c]; out_bmax[c] = m_sceneMax[c]; }
 }
-
 float MeshDB::DiagonalLength() const {
     float dx = m_sceneMax[0] - m_sceneMin[0];
     float dy = m_sceneMax[1] - m_sceneMin[1];

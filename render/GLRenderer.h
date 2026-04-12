@@ -26,35 +26,39 @@ public:
 
     void Render(const SelectionManager& sel, LODManager::Quality lod);
 
-    PickingFBO& GetPickingFBO() { return m_pickFBO; }
+    PickingFBO& GetPickingFBO() { return m_faceFBO; }
+    PickingFBO& GetEdgePickingFBO() { return m_edgeFBO; }
     MeshBuffer& GetMeshBuffer() { return m_mesh; }
     ShaderManager& GetShaders() { return m_shaders; }
     CameraController& GetCamera() { return m_camera; }
 
     bool IsSceneLoaded() const { return m_mesh.IsReady(); }
 
-    // 枢轴准星控制
     void SetPivotVisible(bool visible, const QVector3D& pos = {});
 
-    // 多选高亮：选中变化时由 GLViewport 调用
-    void UpdateSelectionTexture(const std::unordered_set<uint32_t>& ids);
+    void UpdateSelectionTexture(const std::unordered_set<uint32_t>& ids,
+        int minFaceID, int maxFaceID);
+    void UpdateEdgeSelectionTexture(const std::unordered_set<int>& ids);
 
-    // 供 GLViewport 在 DragEnd 前手动刷新 picking FBO
-    void RenderPickingPassPublic() { RenderPickingPass(); }
+    void RenderPickingPassPublic() { RenderFacePickingPass(); }
+    void RenderEdgePickingPassPublic() { RenderEdgePickingPass(); }
 
 private:
-    void RenderPickingPass();
+    void RenderFacePickingPass();
+    void RenderEdgePickingPass();
     void RenderMainPass(const SelectionManager& sel);
-    void RenderEdgePass();
+    void RenderEdgePass(const SelectionManager& sel);
     void RenderAxes();
     void BuildAxesGeometry();
     void BuildPivotGeometry();
     void RenderPivotMarker();
     void WarmupShaders();
+    void CreateSelTex(unsigned int& tex);
 
     ShaderManager    m_shaders;
     MeshBuffer       m_mesh;
-    PickingFBO       m_pickFBO;
+    PickingFBO       m_faceFBO;
+    PickingFBO       m_edgeFBO;
     CameraController m_camera;
 
     unsigned int m_axesVAO = 0;
@@ -67,9 +71,12 @@ private:
     bool         m_pivotVisible = false;
     QVector3D    m_pivotPos;
 
-    // 多选纹理
-    unsigned int m_selectionTex = 0;
-    int          m_selectionCount = 0;
+    unsigned int m_selMaskTex = 0;
+    int          m_selMaskTexSize = 0;  // texel 数量
+    int          m_selMaskMinID = 0;  // 已选 ID 最小值
+    unsigned int m_edgeSelTex = 0;
+    int          m_edgeSelTexSize = 0;
+
 
     int m_vpW = 1, m_vpH = 1;
 };

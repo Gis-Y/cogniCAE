@@ -76,7 +76,7 @@ void PickingFBO::ReadRegion(int x0, int y0, int x1, int y1,
 QPoint PickingFBO::FindNearestPixel(int cx, int cy, int searchRadius) const {
     auto* gl = GL();
     if (!gl || !m_fbo || m_w <= 0 || m_h <= 0) return { -1, -1 };
-
+    gl->glFinish();
     // 屏幕空间采样矩形
     int sx0 = std::clamp(cx - searchRadius, 0, m_w - 1);
     int sx1 = std::clamp(cx + searchRadius, 0, m_w - 1);

@@ -52,6 +52,7 @@ void SceneGraph::Populate(const std::string& json, const MeshDB& db) {
         }
     }
 
+    BuildFaceGroupIndex();
     qDebug() << "[SceneGraph] Populated from JSON:"
         << m_faceNodes.size() << "faces";
 }
@@ -113,4 +114,52 @@ void SceneGraph::Clear() {
 
 void SceneGraph::Traverse(ISceneVisitor& v) {
     if (m_root) m_root->Accept(v);
+}
+
+// SceneGraph.cpp — BuildFaceGroupIndex()
+void SceneGraph::BuildFaceGroupIndex() {
+    m_groups.clear();
+    m_faceToGroup.clear();
+    m_faceParent.clear();
+
+    std::function<void(const SceneNode*)> collect =
+        [&](const SceneNode* node) {
+        const auto* asm_ = dynamic_cast<const AssemblyNode*>(node);
+        if (!asm_) return;
+
+        // 收集直接子 MeshNode
+        std::vector<int> group;
+        for (const auto& child : asm_->Children()) {
+            if (const auto* mn = dynamic_cast<const MeshNode*>(child.get())) {
+                group.push_back(mn->FaceID());
+                m_faceParent[mn->FaceID()] = asm_->Name();
+            }
+        }
+
+        if (!group.empty()) {
+            int groupIdx = (int)m_groups.size();
+            m_groups.push_back(std::move(group));
+            // 每个 faceID 只存一个 int（组下标）
+            for (int fid : m_groups[groupIdx])
+                m_faceToGroup[fid] = groupIdx;
+        }
+
+        for (const auto& child : asm_->Children())
+            if (dynamic_cast<const AssemblyNode*>(child.get()))
+                collect(child.get());
+        };
+
+    collect(m_root.get());
+}
+
+std::vector<int> SceneGraph::GetSiblingFaces(int faceID) const {
+    static const std::vector<int> s_empty;
+    auto it = m_faceToGroup.find(faceID);
+    if (it == m_faceToGroup.end()) return s_empty;
+    return m_groups[it->second];
+}
+
+QString SceneGraph::GetParentName(int faceID) const {
+    auto it = m_faceParent.find(faceID);
+    return (it != m_faceParent.end()) ? it->second : QString();
 }

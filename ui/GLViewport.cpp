@@ -1,5 +1,7 @@
 #include "ui/GLViewport.h"
 #include "render/FBO.h"
+#include "app/AppState.h"
+#include "scene/SceneGraph.h"
 #include <QOpenGLFunctions_3_3_Core>
 #include <QOpenGLContext>
 #include <QMouseEvent>
@@ -31,46 +33,52 @@ GLViewport::GLViewport(QWidget* parent) : QOpenGLWidget(parent) {
     setFormat(fmt);
     setMouseTracking(true);
 
-    connect(&m_renderer.GetCamera(), &CameraController::ZoomStarted,
-        &m_lod, &LODManager::OnZoomStarted);
-    connect(&m_renderer.GetCamera(), &CameraController::ZoomStopped,
-        &m_lod, &LODManager::OnZoomStopped);
-    connect(&m_renderer.GetCamera(), &CameraController::NeedsRedraw,
-        this, QOverload<>::of(&QWidget::update));
-    connect(&m_sel, &SelectionManager::HoverChanged,
-        this, &GLViewport::OnHoverChanged);
-    connect(&m_sel, &SelectionManager::SelectionChanged,
-        this, &GLViewport::OnSelectionChanged);
-    connect(&m_lod, &LODManager::QualityChanged,
-        this, [this](LODManager::Quality) { update(); });
+    connect(&m_renderer.GetCamera(), &CameraController::ZoomStarted, &m_lod, &LODManager::OnZoomStarted);
+    connect(&m_renderer.GetCamera(), &CameraController::ZoomStopped, &m_lod, &LODManager::OnZoomStopped);
+    connect(&m_renderer.GetCamera(), &CameraController::NeedsRedraw, this, QOverload<>::of(&QWidget::update));
+    connect(&m_sel, &SelectionManager::HoverChanged, this, &GLViewport::OnHoverChanged);
+    connect(&m_sel, &SelectionManager::SelectionChanged, this, &GLViewport::OnSelectionChanged);
+    connect(&m_sel, &SelectionManager::EdgeHoverChanged, this, &GLViewport::OnEdgeHoverChanged);
+    connect(&m_sel, &SelectionManager::EdgeSelectionChanged, this, &GLViewport::OnEdgeSelectionChanged);
+    connect(&m_lod, &LODManager::QualityChanged, this, [this](LODManager::Quality) { update(); });
 }
 
 GLViewport::~GLViewport() {
-    makeCurrent();
-    m_renderer.Destroy();
-    doneCurrent();
+    makeCurrent(); m_renderer.Destroy(); doneCurrent();
 }
 
 void GLViewport::initializeGL() {
     if (!m_renderer.Init(width(), height())) {
-        qCritical() << "[GLViewport] GLRenderer init failed";
-        return;
+        qCritical() << "[GLViewport] GLRenderer init failed"; return;
     }
     m_picking.Init(&m_renderer.GetPickingFBO(),
         &m_renderer.GetMeshBuffer(),
         &m_renderer.GetShaders(),
-        &m_renderer.GetCamera(),
-        &m_sel);
+        &m_renderer.GetCamera(), &m_sel);
     m_lasso.Init(&m_picking, &m_sel);
     qDebug() << "[GLViewport] GL" << (char*)glGetString(GL_VERSION);
 }
 
-void GLViewport::resizeGL(int w, int h) {
-    m_renderer.Resize(w, h);
-}
+void GLViewport::resizeGL(int w, int h) { m_renderer.Resize(w, h); }
 
 void GLViewport::paintGL() {
     FBO::SetDefaultFBO(defaultFramebufferObject());
+    // ── 在 paintGL 里统一上传，GL 上下文由 Qt 保证有效 ──────────────
+    if (m_selTexDirty) {
+        const MeshDB& db = AppState::Instance().GetMeshDB();
+        int minID = db.MinFaceID();
+        int maxID = db.MaxFaceID();
+        qDebug() << "[Sel] faceID range:" << minID << "-" << maxID
+            << "selected count:" << m_sel.SelectedIDs().size();
+        m_renderer.UpdateSelectionTexture(
+            m_sel.SelectedIDs(), minID, maxID);
+        m_selTexDirty = false;
+    }
+    if (m_edgeSelTexDirty) {
+        m_renderer.UpdateEdgeSelectionTexture(m_sel.SelectedEdgeIDs());
+        m_edgeSelTexDirty = false;
+    }
+
     m_renderer.Render(m_sel, m_lod.CurrentQuality());
 }
 
@@ -88,31 +96,161 @@ void GLViewport::LoadScene(const MeshDB& db) {
     makeCurrent();
     m_renderer.LoadScene(db);
     m_sceneLoaded = true;
+    m_selTexDirty = false;
+    m_edgeSelTexDirty = false;
     doneCurrent();
     update();
 }
-
 void GLViewport::ClearScene() {
-    makeCurrent();
-    m_renderer.Clear();
-    m_sceneLoaded = false;
-    doneCurrent();
+    makeCurrent(); 
+    m_renderer.Clear(); 
+    m_sceneLoaded = false; 
+    doneCurrent(); 
+    update();
+}
+
+void GLViewport::SetSelectMode(SelectionManager::SelectMode mode) {
+    m_sel.SetMode(mode);
+    // 切换模式时清除上一模式的选中状态
+    m_sel.ClearSelection();
+    m_sel.ClearEdgeSelection();
     update();
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+//  点击处理（根据模式分发）
+// ─────────────────────────────────────────────────────────────────────────────
+void GLViewport::HandleClick(int x, int y, Qt::KeyboardModifiers mod) {
+    bool ctrl = (mod & Qt::ControlModifier) != 0;
+
+    switch (m_sel.GetMode()) {
+
+    case SelectionManager::MODE_FACE: {
+        uint32_t id = m_picking.QueryPoint(x, y);
+        if (id == 0) break;          // ← 点空白不清选中
+        if (ctrl) m_sel.ToggleSelect(id);
+        else      m_sel.SetSelect(id);
+        emit FaceClicked(id);
+        break;
+    }
+
+    case SelectionManager::MODE_EDGE: {
+        PickingFBO& edgeFBO = m_renderer.GetEdgePickingFBO();
+
+        // 先读精确像素
+        uint32_t raw = edgeFBO.ReadFaceID(x, y);
+
+        // 精确像素没有边 → 搜索附近 12px 内最近的边像素
+        if (raw == 0) {
+            QPoint nearest = edgeFBO.FindNearestPixel(x, y, 12);
+            if (nearest.x() >= 0)
+                raw = edgeFBO.ReadFaceID(nearest.x(), nearest.y());
+        }
+
+        int compactID = (int)raw;
+        if (compactID == 0) break;
+
+        if (ctrl) m_sel.ToggleEdgeSelect(compactID);
+        else      m_sel.SetEdgeSelect(compactID);
+        emit EdgeClicked(compactID);
+        break;
+    }
+
+    case SelectionManager::MODE_ASSEMBLY: {
+        uint32_t faceID = m_picking.QueryPoint(x, y);
+        if (faceID == 0) break;
+
+        const std::vector<int>& siblings =
+            AppState::Instance().GetSceneGraph()
+            .GetSiblingFaces((int)faceID);
+
+        const MeshDB& db = AppState::Instance().GetMeshDB();
+        std::unordered_set<int> edgeSet;
+
+        // 没找到兄弟面则只处理当前面
+        const std::vector<int> targets =
+            siblings.empty()
+            ? std::vector<int>{ (int)faceID }
+        : siblings;
+
+        for (int fid : targets) {
+            const FaceData* fd = db.GetFace(fid);
+            if (!fd) continue;
+            for (int id : fd->freeEdgeCompactIDs)   edgeSet.insert(id);
+            for (int id : fd->innerEdgeCompactIDs)  edgeSet.insert(id);
+            for (int id : fd->sharedEdgeCompactIDs) edgeSet.insert(id);
+        }
+
+        std::vector<int> edgeVec(edgeSet.begin(), edgeSet.end());
+
+        if (ctrl) {
+            // Ctrl+点击：追加到已选
+            auto cur = m_sel.SelectedEdgeIDs();
+            for (int id : edgeVec) cur.insert(id);
+            m_sel.SetEdgeSelectMulti(
+                std::vector<int>(cur.begin(), cur.end()));
+        }
+        else {
+            m_sel.SetEdgeSelectMulti(edgeVec);
+        }
+
+        m_sel.ClearSelection();   // 装配体模式不高亮面
+        emit AssemblyFaceClicked(faceID);
+        break;
+    }
+    }
+}
+
+
+// GLViewport.cpp — keyPressEvent
+void GLViewport::keyPressEvent(QKeyEvent* e) {
+    if (e->key() == Qt::Key_Escape) {
+        m_sel.ClearSelection();
+        m_sel.ClearEdgeSelection();
+        update();
+    }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+//  Hover 处理
+// ─────────────────────────────────────────────────────────────────────────────
+void GLViewport::HandleHover(int x, int y) {
+    switch (m_sel.GetMode()) {
+    case SelectionManager::MODE_FACE:
+    case SelectionManager::MODE_ASSEMBLY: {
+        uint32_t id = m_picking.QueryPoint(x, y);
+        m_sel.SetHover(id);
+        m_sel.SetEdgeHover(0);
+        break;
+    }
+    case SelectionManager::MODE_EDGE: {
+        PickingFBO& edgeFBO = m_renderer.GetEdgePickingFBO();
+
+        uint32_t raw = edgeFBO.ReadFaceID(x, y);
+
+        // hover 搜索半径小一点（6px），避免误触
+        if (raw == 0) {
+            QPoint nearest = edgeFBO.FindNearestPixel(x, y, 6);
+            if (nearest.x() >= 0)
+                raw = edgeFBO.ReadFaceID(nearest.x(), nearest.y());
+        }
+
+        m_sel.SetEdgeHover((int)raw);
+        m_sel.SetHover(0);
+        break;
+    }
+    }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 void GLViewport::mousePressEvent(QMouseEvent* e) {
-    m_pressPos = e->pos();
-    m_lastPos = e->pos();
-    m_hasMoved = false;
+    m_pressPos = e->pos(); m_lastPos = e->pos(); m_hasMoved = false;
 
     if (e->button() == Qt::MiddleButton) {
         makeCurrent();
-        // picking pass 保证 FBO 是最新的
         m_renderer.RenderPickingPassPublic();
         QVector3D pivot = PickPivotPoint(e->pos().x(), e->pos().y());
         doneCurrent();
-
         m_renderer.GetCamera().OrbitBegin(e->pos().x(), e->pos().y(), pivot);
         m_renderer.SetPivotVisible(true, pivot);
         m_drag = DragMode::Orbit;
@@ -124,7 +262,9 @@ void GLViewport::mousePressEvent(QMouseEvent* e) {
         m_drag = DragMode::Pan;
     }
     else if (e->button() == Qt::LeftButton) {
-        m_drag = DragMode::Lasso;
+        // 边模式不支持框选
+        m_drag = (m_sel.GetMode() == SelectionManager::MODE_EDGE)
+            ? DragMode::None : DragMode::Lasso;
     }
 }
 
@@ -133,8 +273,7 @@ void GLViewport::mouseReleaseEvent(QMouseEvent* e) {
         m_renderer.GetCamera().OrbitEnd();
         m_renderer.SetPivotVisible(false);
         m_lod.OnOrbitStopped();
-        m_drag = DragMode::None;
-        update();
+        m_drag = DragMode::None; update();
     }
     else if (e->button() == Qt::RightButton) {
         m_renderer.GetCamera().PanEnd();
@@ -143,38 +282,30 @@ void GLViewport::mouseReleaseEvent(QMouseEvent* e) {
     else if (e->button() == Qt::LeftButton) {
         if (m_drag == DragMode::Lasso && m_hasMoved) {
             makeCurrent();
-            m_renderer.RenderPickingPassPublic();  // 确保 FBO 是最新的
+            m_renderer.RenderPickingPassPublic();
             bool add = (e->modifiers() & Qt::ControlModifier) != 0;
             m_lasso.DragEnd(add);
             doneCurrent();
         }
         else {
             makeCurrent();
-            uint32_t id = m_picking.QueryPoint(e->pos().x(), e->pos().y());
+            m_renderer.RenderPickingPassPublic();
+            m_renderer.RenderEdgePickingPassPublic();
+            HandleClick(e->pos().x(), e->pos().y(), e->modifiers());
             doneCurrent();
-            if (e->modifiers() & Qt::ControlModifier)
-                m_sel.ToggleSelect(id);
-            else
-                m_sel.SetSelect(id);
-            emit FaceClicked(id);
         }
-        m_drag = DragMode::None;
-        update();
+        m_drag = DragMode::None; update();
     }
-    // 注意：这里没有 hover 逻辑，hover 只在 mouseMoveEvent 里处理
 }
 
 void GLViewport::mouseMoveEvent(QMouseEvent* e) {
-    int x = e->pos().x();
-    int y = e->pos().y();
+    int x = e->pos().x(), y = e->pos().y();
 
     if (m_drag == DragMode::Orbit) {
-        m_renderer.GetCamera().OrbitMove(x, y);
-        m_hasMoved = true;
+        m_renderer.GetCamera().OrbitMove(x, y); m_hasMoved = true;
     }
     else if (m_drag == DragMode::Pan) {
-        m_renderer.GetCamera().PanMove(x, y);
-        m_hasMoved = true;
+        m_renderer.GetCamera().PanMove(x, y); m_hasMoved = true;
     }
     else if (m_drag == DragMode::Lasso) {
         if (!m_hasMoved) {
@@ -184,124 +315,84 @@ void GLViewport::mouseMoveEvent(QMouseEvent* e) {
                 m_hasMoved = true;
             }
         }
-        if (m_hasMoved) {
-            m_lasso.DragMove(x, y);
-            update();
-        }
+        if (m_hasMoved) { m_lasso.DragMove(x, y); update(); }
     }
     else {
-        // 无按键：hover 拾取，需要 GL context
-        // mouseMoveEvent 的 hover 分支里，替换原来的代码
         if (m_sceneLoaded && ShouldUpdateHover(x, y)) {
             m_lastHoverPos = { x, y };
             makeCurrent();
-
-            // ── 调试第1步：确认 IsReady ─────────────────────────
-            qDebug() << "[DBG] picking ready ="
-                << (m_picking.IsReady() ? "YES" : "NO");
-
-            // ── 调试第2步：读 FBO 中心像素，看是否全黑 ─────────────
-            auto& fbo = m_renderer.GetPickingFBO();
-            if (fbo.IsValid()) {
-                auto* gl = QOpenGLContext::currentContext()
-                    ->versionFunctions<QOpenGLFunctions_3_3_Core>();
-                if (gl) {
-                    gl->initializeOpenGLFunctions();
-                    gl->glBindFramebuffer(GL_READ_FRAMEBUFFER, fbo.ColorTexture());
-                    // 注意：这里故意用 fbo 的实际 FBO id，不是 texture
-                    // 先读 fbo 本身
-                    gl->glBindFramebuffer(GL_READ_FRAMEBUFFER,
-                        /* FBO id, not texture — 需要暴露 m_fbo */ 0);
-                }
-                qDebug() << "[DBG] pickFBO valid, size ="
-                    << fbo.Width() << "x" << fbo.Height();
-            }
-            else {
-                qDebug() << "[DBG] pickFBO NOT valid!";
-            }
-
-            // ── 调试第3步：实际拾取 ──────────────────────────────
-            uint32_t id = m_picking.QueryPoint(x, y);
-            qDebug() << "[DBG] QueryPoint(" << x << "," << y << ") =" << id;
-
+            HandleHover(x, y);
             doneCurrent();
-            m_sel.SetHover(id);
         }
     }
-
     m_lastPos = e->pos();
 }
 
 void GLViewport::wheelEvent(QWheelEvent* e) {
     double delta = e->angleDelta().y();
     if (std::abs(delta) < 1.0) return;
-    // GLViewport.cpp — wheelEvent
-    double factor = (delta > 0) ? 1.04 : (1.0 / 1.04);  // 原来 1.10 → 1.04
+    double factor = (delta > 0) ? 1.04 : (1.0 / 1.04);
     QPoint pos = e->position().toPoint();
     m_renderer.GetCamera().Zoom(factor, pos.x(), pos.y());
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
 void GLViewport::OnHoverChanged(uint32_t id) {
-    emit FaceHovered(id);
-    update();
+    emit FaceHovered(id); update();
 }
-
 void GLViewport::OnSelectionChanged() {
-    // ── 同步到 GPU 纹理 ──────────────────────────────────────────
-    makeCurrent();
-    m_renderer.UpdateSelectionTexture(m_sel.SelectedIDs());
-    doneCurrent();
-
+    /*makeCurrent();
+    const MeshDB& db = AppState::Instance().GetMeshDB();
+    m_renderer.UpdateSelectionTexture(
+        m_sel.SelectedIDs(),
+        db.MinFaceID(),
+        db.MaxFaceID());
+    doneCurrent();*/
+    m_selTexDirty = true;
     emit SelectionChanged(m_sel.SelectedIDs());
     update();
 }
+void GLViewport::OnEdgeHoverChanged(int id) {
+    emit EdgeHovered(id); update();
+}
+void GLViewport::OnEdgeSelectionChanged() {
+    /*makeCurrent();
+    m_renderer.UpdateEdgeSelectionTexture(m_sel.SelectedEdgeIDs());
+    doneCurrent();*/
+    m_edgeSelTexDirty = true;
+    emit EdgeSelectionChanged(m_sel.SelectedEdgeIDs()); update();
+}
 
 bool GLViewport::ShouldUpdateHover(int x, int y) {
-    int dx = x - m_lastHoverPos.x();
-    int dy = y - m_lastHoverPos.y();
+    int dx = x - m_lastHoverPos.x(), dy = y - m_lastHoverPos.y();
     return dx * dx + dy * dy >= HOVER_THRESHOLD_PX * HOVER_THRESHOLD_PX;
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// 调用前须已 makeCurrent()，直接读当前帧缓冲的深度
 QVector3D GLViewport::PickPivotPoint(int x, int y) {
     CameraController& cam = m_renderer.GetCamera();
-
-    // 反投影辅助 lambda
     auto unproject = [&](int sx, int sy, float depth) -> std::pair<bool, QVector3D> {
         float ndcX = 2.0f * float(sx) / float(width()) - 1.0f;
         float ndcY = -2.0f * float(sy) / float(height()) + 1.0f;
         float ndcZ = 2.0f * depth - 1.0f;
         bool ok = false;
         QMatrix4x4 inv = cam.MVPMatrix().inverted(&ok);
-        if (!ok) return { false, {} };
+        if (!ok) return { false,{} };
         QVector4D w = inv * QVector4D(ndcX, ndcY, ndcZ, 1.0f);
-        if (std::abs(w.w()) < 1e-8f) return { false, {} };
-        return { true, QVector3D(w.x(), w.y(), w.z()) / w.w() };
+        if (std::abs(w.w()) < 1e-8f) return { false,{} };
+        return { true, QVector3D(w.x(),w.y(),w.z()) / w.w() };
         };
-
-    auto& pickFBO = m_renderer.GetPickingFBO();
-
-    // ── 1. 鼠标正下方是否直接命中模型 ───────────────────────────
-    float depth = pickFBO.ReadDepth(x, y);
+    auto& fbo = m_renderer.GetPickingFBO();
+    float depth = fbo.ReadDepth(x, y);
     if (depth < 0.9999f) {
         auto [ok, pt] = unproject(x, y, depth);
         if (ok) return pt;
     }
-
-    // ── 2. 向外搜索 picking FBO，找最近的面像素 ─────────────────
-    QPoint nearest = pickFBO.FindNearestPixel(x, y, 80);
+    QPoint nearest = fbo.FindNearestPixel(x, y, 80);
     if (nearest.x() >= 0) {
-        float d = pickFBO.ReadDepth(nearest.x(), nearest.y());
+        float d = fbo.ReadDepth(nearest.x(), nearest.y());
         if (d < 0.9999f) {
             auto [ok, pt] = unproject(nearest.x(), nearest.y(), d);
             if (ok) return pt;
         }
     }
-
-    // ── 3. Fallback：用相机 target ──────────────────────────────
-    return cam.Pivot().isNull() ? cam.Position() +
-        (cam.Position() - QVector3D{ 0,0,0 }).normalized() * -1.0f
-        : cam.Pivot();
+    return cam.Pivot().isNull() ? cam.Position() : cam.Pivot();
 }

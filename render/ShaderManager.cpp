@@ -31,12 +31,14 @@ uniform mat4  uModel;
 uniform float uHoverIDf;
 
 uniform usampler1D uSelMaskTex;
-uniform int        uSelMaskTexSize;  // texel 数量
-uniform int        uSelMaskMinID;    // 最小已选 ID
+uniform int        uSelMaskTexSize;
+uniform int        uSelMaskMinID;
+uniform int uRenderMode;   // 0=正常 1=线框 2=着色
 
 out vec3 vColor;
 out vec3 vNormal;
 out vec3 vFragPos;
+flat out float vIsHighlight;   // 0=普通 1=选中 2=hover
 
 bool IsSelected(uint myID) {
     int offset = int(myID) - uSelMaskMinID;
@@ -46,6 +48,17 @@ bool IsSelected(uint myID) {
     if (texIdx >= uSelMaskTexSize) return false;
     uint word = texelFetch(uSelMaskTex, texIdx, 0).r;
     return (word >> uint(bitIdx) & 1u) != 0u;
+}
+
+// 让颜色看起来干净通透：轻微降饱和 + 亮度提到 [0.72, 0.94]
+vec3 ToneColor(vec3 c) {
+    float lum = dot(c, vec3(0.299, 0.587, 0.114));
+    // 降到 80% 饱和（原色 → 略柔和，但不发灰）
+    vec3 desat = mix(vec3(lum), c, 0.80);
+    // 把整体亮度推到 [0.72, 0.94]，暗面不死黑，亮面不爆白
+    float newLum = dot(desat, vec3(0.299, 0.587, 0.114));
+    float target = clamp(newLum, 0.72, 0.94);
+    return clamp(desat * (target / max(newLum, 0.001)), 0.0, 1.0);
 }
 
 void main() {
@@ -58,9 +71,11 @@ void main() {
     bool  isSel = (uSelMaskTexSize > 0) && IsSelected(myID);
     bool  isHov = (hovID > 0.5 && abs(float(myID) - hovID) < 0.5);
 
-    if      (isSel) vColor = vec3(1.0, 0.45, 0.0);           // 亮橙 = 点选
-    else if (isHov) vColor = vec3(0.72, 0.25, 1.0);          // 亮紫 = hover
-    else            vColor = clamp(aColor * 1.4 + 0.12, 0.0, 1.0);
+    if      (isSel) { vColor = vec3(1.0,  0.55, 0.0);  vIsHighlight = 1.0; }
+    else if (isHov) { vColor = vec3(0.75, 0.0,  1.0); vIsHighlight = 1.0; }
+    else if (uRenderMode == 1) { vColor = vec3(0.08, 0.08, 0.08); vIsHighlight = 0.0; } // 线框黑色
+    else if (uRenderMode == 2) { vColor = vec3(0.78, 0.80, 0.83); vIsHighlight = 0.0; } // 着色模式传银色给frag
+    else            { vColor = ToneColor(aColor);     vIsHighlight = 0.0; }
 }
 )GLSL";
 
@@ -69,23 +84,106 @@ const char* ShaderManager::s_phongFrag = R"GLSL(
 in  vec3 vColor;
 in  vec3 vNormal;
 in  vec3 vFragPos;
+flat in float vIsHighlight;    // ← 新增
+uniform int uRenderMode;  //着色器模式
 out vec4 fragColor;
 
 uniform vec3 uLightDir;
 uniform vec3 uViewPos;
 
 void main() {
+    // 选中/hover：绕过光照，直接输出高亮原色
+    // 避免被 ambient*0.42 系数压暗
+    if (vIsHighlight > 0.5) {
+        fragColor = vec4(vColor, 1.0);
+        return;
+    }
+
+
+    // 着色叠加边线：纯黑
+    if (uRenderMode == 3) {
+        fragColor = vec4(0.08, 0.08, 0.08, 1.0);
+        return;
+    }
+
+
+
+    // 线框模式：颜色已在 vert 里设好，直接走光照
+    // 正常模式：走完整 phong
     vec3 N = normalize(vNormal);
     if (!gl_FrontFacing) N = -N;
-    vec3 L1 = normalize(-uLightDir);
-    vec3 L2 = normalize(vec3(-L1.x, -L1.y * 0.5, -L1.z));
+
+    vec3 L  = normalize(-uLightDir);
     vec3 V  = normalize(uViewPos - vFragPos);
-    vec3 H  = normalize(L1 + V);
-    float diff1   = max(dot(N, L1), 0.0);
-    float diff2   = max(dot(N, L2), 0.0) * 0.35;
-    float spec    = pow(max(dot(N, H), 0.0), 16.0) * 0.28;
-    float ambient = 0.68;
-    vec3 col = vColor * (ambient + diff1 * 0.42 + diff2) + vec3(spec);
+    vec3 H  = normalize(L + V);
+
+    // 主光 + 补光（从左下方补，营造体积感）
+    float diff  = max(dot(N, L), 0.0);
+    vec3  Lfill = normalize(vec3(-L.x * 0.6, -abs(L.y), -L.z * 0.6));
+    float fill  = max(dot(N, Lfill), 0.0) * 0.28;
+
+    // 高光：较紧实，像喷漆塑料
+    float spec  = pow(max(dot(N, H), 0.0), 64.0) * 0.45;
+
+    // Fresnel 边缘光：让不同零件在交界处自然分离
+    float fresnel = pow(1.0 - max(dot(N, V), 0.0), 4.0) * 0.12;
+
+    // 环境光稍低，让主光差产生立体感
+    float ambient = 0.42;
+
+    
+
+    if (uRenderMode == 2) {
+        if (!gl_FrontFacing) {
+            // 背面：荧光绿 + 光照
+            vec3 col = vec3(0.0, 0.88, 0.28)
+                     * (ambient + diff * 0.65 + fill)
+                     + vec3(spec + fresnel);
+            fragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+            return;
+        }
+
+        // ── Rhino Arctic 风格银色 ────────────────────────────────────
+        // 1. 底色：略带冷调的近白色
+        vec3 baseLight  = vec3(0.96, 0.96, 0.98);  // 受光面：冷白
+        vec3 baseShadow = vec3(0.62, 0.64, 0.68);  // 阴影面：冷蓝灰
+
+        // 2. 三点光照
+        //    主光（从右上方）
+        float key  = max(dot(N, L), 0.0);
+        //    补光（从左下方，约主光 45%）
+        vec3  Lf   = normalize(vec3(-L.x*0.8, -L.y*0.6, -L.z*0.8));
+        float fill2 = max(dot(N, Lf), 0.0) * 0.45;
+        //    顶光（从正上方，模拟天光）
+        vec3  Lsky = normalize(vec3(0.0, 1.0, 0.2));
+        float sky  = max(dot(N, Lsky), 0.0) * 0.20;
+
+        // 3. 用漫反射强度在冷白和蓝灰之间插值（模拟 AO 过渡）
+        float lit  = clamp(key * 0.70 + fill2 + sky, 0.0, 1.0);
+        vec3  base = mix(baseShadow, baseLight, lit);
+
+        // 4. 高光：紧实，微偏暖（类似铝合金）
+        float specS = pow(max(dot(N, H), 0.0), 96.0) * 0.55;
+        vec3  specColor = vec3(1.0, 0.98, 0.94);   // 暖白高光
+
+        // 5. Fresnel 边缘暗化（Rhino Arctic 边缘变深的关键）
+        float rimDark = pow(1.0 - max(dot(N, V), 0.0), 3.0) * 0.18;
+
+        // 6. 较高环境光，阴影不死黑
+        float amb2 = 0.55;
+
+        vec3 col = base * (amb2 + lit * 0.50) 
+                 + specColor * specS 
+                 - vec3(rimDark);   // 边缘减暗
+        fragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+        return;
+    }
+
+
+
+    vec3 col = vColor * (ambient + diff * 0.65 + fill)
+             + vec3(spec + fresnel);
+
     fragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }
 )GLSL";
@@ -121,42 +219,50 @@ layout(location=2) in float aEdgeTypef;
 
 uniform mat4       uMVP;
 uniform usampler1D uEdgeSelTex;
-uniform int        uEdgeSelTexSize;   // texel 数量 = ceil(maxCompactID/32)
+uniform int        uEdgeSelTexSize;  // = maxCompactID，每 texel 一条边
 uniform float      uEdgeHoverIDf;
+uniform int        uIsEdgeMode;
 
-flat out vec3 vColor;
+flat out vec3  vColor;
+flat out float vIsSel;   // 传给 frag，选中边做深度偏移
 
 bool IsEdgeSel(uint myID) {
-    if (myID < 1u) return false;
-    int texIdx = int(myID - 1u) / 32;
-    int bitIdx = int(myID - 1u) % 32;
-    if (texIdx >= uEdgeSelTexSize) return false;
-    uint word = texelFetch(uEdgeSelTex, texIdx, 0).r;
-    return (word >> uint(bitIdx) & 1u) != 0u;
+    if (myID < 1u || int(myID) > uEdgeSelTexSize) return false;
+    return texelFetch(uEdgeSelTex, int(myID) - 1, 0).r > 0u;
 }
 
 void main() {
     gl_Position = uMVP * vec4(aPos, 1.0);
 
-    uint myID   = uint(aCompactIDf + 0.5);
-    bool isSel  = (uEdgeSelTexSize > 0) && IsEdgeSel(myID);
-    bool isHov  = (uEdgeHoverIDf > 0.5 &&
-                   abs(aCompactIDf - uEdgeHoverIDf) < 0.5);
-    int  et     = int(aEdgeTypef + 0.5);
+    uint myID  = uint(aCompactIDf + 0.5);
+    bool isSel = (uEdgeSelTexSize > 0) && IsEdgeSel(myID);
+    bool isHov = (uEdgeHoverIDf > 0.5 &&
+                  abs(aCompactIDf - uEdgeHoverIDf) < 0.5);
+    int  et    = int(aEdgeTypef + 0.5);
 
-    if      (isSel)  vColor = vec3(1.0,  0.45, 0.0);   // 亮橙 = 点选
-    else if (isHov)  vColor = vec3(0.72, 0.25, 1.0);   // 亮紫 = hover
-    else if (et==0)  vColor = vec3(0.90, 0.25, 0.25);  // 红   = 自由边
-    else if (et==1)  vColor = vec3(0.45, 0.45, 0.45);  // 中灰 = 内边
-    else             vColor = vec3(0.28, 0.28, 0.28);  // 深灰 = 共享边
+    vIsSel = isSel ? 1.0 : 0.0;
+
+    if      (isSel) vColor = vec3(1.0,  0.55, 0.0);
+    else if (isHov) vColor = vec3(0.75, 0.0,  1.0);
+    else if (uIsEdgeMode == 1) {
+        if      (et==0) vColor = vec3(0.95, 0.15, 0.15);
+        else if (et==1) vColor = vec3(0.75, 0.75, 0.78);
+        else            vColor = vec3(0.65, 0.82, 0.30);
+    } else {
+        vColor = vec3(0.22, 0.24, 0.28);
+    }
 }
 )GLSL";
 
 const char* ShaderManager::s_edgeFrag = R"GLSL(
 #version 330 core
-flat in  vec3 vColor;
+flat in  vec3  vColor;
+flat in  float vIsSel;
 out vec4 fragColor;
-void main() { fragColor = vec4(vColor, 1.0); }
+void main() {
+    // 选中边加粗：通过 gl_LineWidth 已在 C++ 里控制，这里直接输出
+    fragColor = vec4(vColor, 1.0);
+}
 )GLSL";
 
 // ── 坐标轴 ───────────────────────────────────────────────────────────────────

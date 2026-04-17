@@ -23,7 +23,6 @@ static QOpenGLFunctions_3_3_Core* GL() {
 }
 
 void GLRenderer::CreateSelTex(unsigned int& tex) {
-    // 创建 1x1 占位 bitmask 纹理
     auto* gl = GL();
     gl->glGenTextures(1, &tex);
     gl->glBindTexture(GL_TEXTURE_1D, tex);
@@ -32,6 +31,7 @@ void GLRenderer::CreateSelTex(unsigned int& tex) {
         GL_RED_INTEGER, GL_UNSIGNED_BYTE, &zero);
     gl->glTexParameteri(GL_TEXTURE_1D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
     gl->glTexParameteri(GL_TEXTURE_1D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    gl->glTexParameteri(GL_TEXTURE_1D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
     gl->glBindTexture(GL_TEXTURE_1D, 0);
 }
 
@@ -43,12 +43,14 @@ bool GLRenderer::Init(int w, int h) {
     if (!m_faceFBO.Create(w, h, 0x8051u)) { qWarning() << "[GLRenderer] FaceFBO failed"; return false; }
     if (!m_edgeFBO.Create(w, h, 0x8051u)) { qWarning() << "[GLRenderer] EdgeFBO failed"; return false; }
 
+
+    gl->glEnable(GL_MULTISAMPLE);   // ← 配合 fmt.setSamples(8) 生效
     gl->glEnable(GL_DEPTH_TEST);
     gl->glDepthFunc(GL_LEQUAL);
     gl->glDepthRange(0.0f, 1.0f);
     gl->glEnable(GL_POLYGON_OFFSET_FILL);
     gl->glPolygonOffset(2.0f, 4.0f);
-    gl->glLineWidth(1.0f);
+    gl->glLineWidth(1.2f);   // 稍粗一点，高 DPI 屏不会细到看不清
 
     CreateSelTex(m_selMaskTex);
     CreateSelTex(m_edgeSelTex);
@@ -99,14 +101,14 @@ void GLRenderer::Render(const SelectionManager& sel, LODManager::Quality lod) {
         return;
     }
     RenderFacePickingPass();
-    RenderEdgePickingPass();
+    RenderEdgePickingPass();  
     if (!gl) return;
     gl->glBindFramebuffer(GL_FRAMEBUFFER, FBO::DefaultFBO());
     gl->glViewport(0, 0, m_vpW, m_vpH);
     gl->glClearColor(0.88f, 0.86f, 0.96f, 1.0f);
     gl->glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     RenderMainPass(sel);
-    RenderEdgePass(sel);
+    RenderEdgePass(sel);      
     RenderAxes();
     if (m_pivotVisible) RenderPivotMarker();
 }
@@ -125,16 +127,33 @@ void GLRenderer::RenderFacePickingPass() {
 
 void GLRenderer::RenderEdgePickingPass() {
     if (m_mesh.EdgeVertCount() == 0) return;
-    m_edgeFBO.Bind();
     auto* gl = GL(); if (!gl) return;
+
+    m_edgeFBO.Bind();
     gl->glClearColor(0, 0, 0, 1);
     gl->glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+    // ── 第一步：只写面的深度，颜色缓冲屏蔽 ────────────────────────
+    // 这样边 FBO 里的深度和主渲染完全一致，背面边自然被遮挡
+    gl->glColorMask(GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE);
     gl->glEnable(GL_DEPTH_TEST);
-    gl->glLineWidth(4.0f);                // ← 拾取时加宽，不影响显示
+    gl->glDepthFunc(GL_LESS);
+    gl->glDepthMask(GL_TRUE);
+    m_shaders.Use(ShaderManager::PICKING);
+    m_shaders.SetMat4(ShaderManager::PICKING, "uMVP",
+        m_camera.MVPMatrix().constData());
+    m_mesh.DrawMesh();   // 只写深度，不写颜色
+
+    // ── 第二步：恢复颜色写入，在正确深度基础上画边 ────────────────
+    gl->glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+    gl->glDepthFunc(GL_LEQUAL);   // 边和面共面时仍然通过
+    gl->glLineWidth(4.0f);
     m_shaders.Use(ShaderManager::EDGE_PICKING);
-    m_shaders.SetMat4(ShaderManager::EDGE_PICKING, "uMVP", m_camera.MVPMatrix().constData());
+    m_shaders.SetMat4(ShaderManager::EDGE_PICKING, "uMVP",
+        m_camera.MVPMatrix().constData());
     m_mesh.DrawEdgesPicking();
-    gl->glLineWidth(1.0f);                // ← 立即恢复，不污染后续渲染
+    gl->glLineWidth(1.0f);
+
     m_edgeFBO.Unbind();
 }
 
@@ -149,6 +168,7 @@ void GLRenderer::RenderMainPass(const SelectionManager& sel) {
     m_shaders.SetVec3(ShaderManager::PHONG, "uViewPos", eye.x(), eye.y(), eye.z());
     m_shaders.SetVec3(ShaderManager::PHONG, "uLightDir", ld.x(), ld.y(), ld.z());
     m_shaders.SetFloat(ShaderManager::PHONG, "uHoverIDf", (float)sel.HoverID());
+    m_shaders.SetInt(ShaderManager::PHONG, "uRenderMode", (int)m_renderMode);
 
     auto* gl = GL(); if (!gl) return;
     gl->glActiveTexture(GL_TEXTURE0);
@@ -160,7 +180,21 @@ void GLRenderer::RenderMainPass(const SelectionManager& sel) {
     gl->glEnable(GL_DEPTH_TEST);
     gl->glEnable(GL_POLYGON_OFFSET_FILL);
     gl->glPolygonOffset(2.0f, 4.0f);
+
+    // 线框模式：切换多边形填充方式
+    if (m_renderMode == GLRenderer::RenderMode::RENDER_WIREFRAME) {
+        gl->glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+        gl->glLineWidth(1.8f);   // ← 加粗
+    }
+
+
     m_mesh.DrawMesh();
+
+    if (m_renderMode == GLRenderer::RenderMode::RENDER_WIREFRAME) {
+        gl->glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+        gl->glLineWidth(1.0f);
+    }
+
     gl->glDisable(GL_POLYGON_OFFSET_FILL);
     gl->glBindTexture(GL_TEXTURE_1D, 0);
 }
@@ -168,6 +202,16 @@ void GLRenderer::RenderMainPass(const SelectionManager& sel) {
 void GLRenderer::RenderEdgePass(const SelectionManager& sel) {
     if (m_mesh.EdgeVertCount() == 0) return;
     auto* gl = GL(); if (!gl) return;
+
+    gl->glEnable(GL_LINE_SMOOTH);
+    gl->glHint(GL_LINE_SMOOTH_HINT, GL_NICEST);
+    gl->glEnable(GL_BLEND);
+    gl->glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    gl->glEnable(GL_DEPTH_TEST);
+    gl->glDepthFunc(GL_LEQUAL);
+    gl->glDepthMask(GL_FALSE);
+    gl->glLineWidth(1.2f);
+
     m_shaders.Use(ShaderManager::SHADER_EDGE);
     m_shaders.SetMat4(ShaderManager::SHADER_EDGE, "uMVP",
         m_camera.MVPMatrix().constData());
@@ -175,10 +219,17 @@ void GLRenderer::RenderEdgePass(const SelectionManager& sel) {
     gl->glBindTexture(GL_TEXTURE_1D, m_edgeSelTex);
     m_shaders.SetInt(ShaderManager::SHADER_EDGE, "uEdgeSelTex", 1);
     m_shaders.SetInt(ShaderManager::SHADER_EDGE, "uEdgeSelTexSize", m_edgeSelTexSize);
-    m_shaders.SetFloat(ShaderManager::SHADER_EDGE, "uEdgeHoverIDf",
-        (float)sel.EdgeHoverID());
-    gl->glEnable(GL_DEPTH_TEST);
+    m_shaders.SetFloat(ShaderManager::SHADER_EDGE, "uEdgeHoverIDf", (float)sel.EdgeHoverID());
+    m_shaders.SetInt(ShaderManager::SHADER_EDGE, "uIsEdgeMode",
+        sel.GetMode() == SelectionManager::MODE_EDGE ? 1 : 0);
+
     m_mesh.DrawEdgesColored();
+
+    gl->glDepthMask(GL_TRUE);
+    gl->glDepthFunc(GL_LEQUAL);
+    gl->glLineWidth(1.0f);
+    gl->glDisable(GL_LINE_SMOOTH);
+    gl->glDisable(GL_BLEND);
     gl->glBindTexture(GL_TEXTURE_1D, 0);
     gl->glActiveTexture(GL_TEXTURE0);
 }
@@ -228,32 +279,30 @@ void GLRenderer::UpdateEdgeSelectionTexture(
 
     if (ids.empty()) {
         m_edgeSelTexSize = 0;
-        uint32_t zero = 0;
+        uint8_t zero = 0;
         gl->glBindTexture(GL_TEXTURE_1D, m_edgeSelTex);
-        gl->glTexImage1D(GL_TEXTURE_1D, 0, GL_R32UI, 1, 0,
-            GL_RED_INTEGER, GL_UNSIGNED_INT, &zero);
+        gl->glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+        gl->glTexImage1D(GL_TEXTURE_1D, 0, GL_R8UI, 1, 0,
+            GL_RED_INTEGER, GL_UNSIGNED_BYTE, &zero);
+        gl->glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
         gl->glBindTexture(GL_TEXTURE_1D, 0);
         return;
     }
 
-    // compact ID 从 1 开始，求最大值
     int maxID = *std::max_element(ids.begin(), ids.end());
-    // 每个 texel 存 32 条边，texel 数 = ceil(maxID / 32)
-    int texSize = (maxID + 31) / 32;
-    m_edgeSelTexSize = texSize;
+    m_edgeSelTexSize = maxID;   // texel 数 = maxID，每 texel 对应一条边
 
-    std::vector<uint32_t> bits(texSize, 0u);
-    for (int id : ids) {
-        if (id < 1) continue;
-        int idx = (id - 1) / 32;
-        int bit = (id - 1) % 32;
-        if (idx < texSize) bits[idx] |= (1u << bit);
-    }
+    std::vector<uint8_t> mask(maxID, 0);
+    for (int id : ids)
+        if (id >= 1 && id <= maxID)
+            mask[id - 1] = 1;
 
     gl->glBindTexture(GL_TEXTURE_1D, m_edgeSelTex);
-    gl->glTexImage1D(GL_TEXTURE_1D, 0, GL_R32UI,
-        (GLsizei)texSize, 0,
-        GL_RED_INTEGER, GL_UNSIGNED_INT, bits.data());
+    gl->glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+    gl->glTexImage1D(GL_TEXTURE_1D, 0, GL_R8UI,
+        (GLsizei)maxID, 0,
+        GL_RED_INTEGER, GL_UNSIGNED_BYTE, mask.data());
+    gl->glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
     gl->glBindTexture(GL_TEXTURE_1D, 0);
 }
 
@@ -315,16 +364,26 @@ void GLRenderer::RenderPivotMarker() {
     if (std::abs(clip.w()) < 1e-8f) return;
     QVector3D ndc = QVector3D(clip.x(), clip.y(), clip.z()) / clip.w();
     if (ndc.x() < -1.2f || ndc.x() > 1.2f || ndc.y() < -1.2f || ndc.y() > 1.2f) return;
+
+
     const float HALF_PX = 6.0f;
     float sx = HALF_PX / (m_vpW * 0.5f), sy = HALF_PX / (m_vpH * 0.5f);
     QMatrix4x4 xform; xform.setToIdentity();
     xform.translate(ndc.x(), ndc.y(), 0.0f); xform.scale(sx, sy, 1.0f);
+
+
+
     m_shaders.Use(ShaderManager::SHADER_EDGE);
     m_shaders.SetMat4(ShaderManager::SHADER_EDGE, "uMVP", xform.constData());
     m_shaders.SetInt(ShaderManager::SHADER_EDGE, "uEdgeSelTexSize", 0);
     m_shaders.SetFloat(ShaderManager::SHADER_EDGE, "uEdgeHoverIDf", 0.0f);
+    m_shaders.SetInt(ShaderManager::SHADER_EDGE, "uIsEdgeMode", 0);  // ← 补设
+
+
     gl->glDisable(GL_DEPTH_TEST);
-    gl->glBindVertexArray(m_pivotVAO); gl->glDrawArrays(GL_TRIANGLES, 0, m_pivotVertCount); gl->glBindVertexArray(0);
+    gl->glBindVertexArray(m_pivotVAO); 
+    gl->glDrawArrays(GL_TRIANGLES, 0, m_pivotVertCount); 
+    gl->glBindVertexArray(0);
     gl->glEnable(GL_DEPTH_TEST);
 }
 

@@ -7,7 +7,8 @@
 class SelectionManager : public QObject {
     Q_OBJECT
 public:
-    enum SelectMode { MODE_FACE = 0, MODE_EDGE, MODE_ASSEMBLY };
+
+    enum SelectMode { MODE_NONE = -1, MODE_FACE = 0, MODE_EDGE, MODE_ASSEMBLY };
 
     explicit SelectionManager(QObject* parent = nullptr);
 
@@ -54,7 +55,7 @@ private:
     void ClearHoverInternal();
     void ClearEdgeHoverInternal();
 
-    SelectMode m_mode = MODE_FACE;
+    SelectMode m_mode = MODE_NONE;
 
     // 面
     uint32_t                     m_hoverID = 0;

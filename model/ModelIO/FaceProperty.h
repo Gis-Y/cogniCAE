@@ -69,10 +69,12 @@ public:
 		red = 0;
 		green = 0;
 		blue = 255;
+		hasColor = false;   // ← 新增：默认未着色
 		label = "Null";
 		name = "NoName";
 	}
 
+	bool hasColor;          // ← 新增
 	int red;
 	int green;
 	int blue;
@@ -135,6 +137,7 @@ public:
 		red = int(aColor.Red() * 255);
 		green = int(aColor.Green() * 255);
 		blue = int(aColor.Blue() * 255);
+		hasColor = true;   // ← 新增
 	}
 
 	void SetFaceLabel(const TDF_Label& _label)

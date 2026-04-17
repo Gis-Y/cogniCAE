@@ -9,6 +9,30 @@ static float len3(float x, float y, float z) {
     return std::sqrt(x * x + y * y + z * z);
 }
 
+// 文件顶部加这个函数（放在 len3 下面）
+static std::array<float, 3> GenerateColor(int index) {
+    // 黄金比例步进色相，低饱和度，视觉柔和不刺眼
+    const float golden = 0.618033988749895f;
+    float h = std::fmod(index * golden, 1.0f);
+    float s = 0.38f;   // 饱和度 38%：柔和不艳
+    float v = 0.72f;   // 亮度 72%：不过暗
+
+    // HSV → RGB
+    int   hi = int(h * 6.0f) % 6;
+    float f = h * 6.0f - int(h * 6.0f);
+    float p = v * (1.0f - s);
+    float q = v * (1.0f - f * s);
+    float t = v * (1.0f - (1.0f - f) * s);
+    switch (hi) {
+    case 0: return { v, t, p };
+    case 1: return { q, v, p };
+    case 2: return { p, v, t };
+    case 3: return { p, q, v };
+    case 4: return { t, p, v };
+    default: return { v, p, q };
+    }
+}
+
 void MeshDB::Clear() {
     m_faces.clear();
     m_faceIDList.clear();
@@ -39,7 +63,15 @@ void MeshDB::Populate(ModelIO& io) {
         FaceData fd;
         fd.faceID = origID;
         fd.name = fp.name;
-        fd.color = { fp.red / 255.0f, fp.green / 255.0f, fp.blue / 255.0f };
+        // 修改后
+        if (fp.hasColor) {
+            fd.color = { fp.red / 255.0f, fp.green / 255.0f, fp.blue / 255.0f };
+        }
+        else {
+            // 用 faceID 做种子，同一零件每次导入颜色一致
+            auto c = GenerateColor(origID);
+            fd.color = { c[0], c[1], c[2] };
+        }
 
         // ── 1. 坐标 ──────────────────────────────────────────────────────────
         int numVerts = (int)(fp.points.size() / 3);

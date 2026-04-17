@@ -13,7 +13,11 @@
 class SelectionManager;
 
 class GLRenderer {
+    
 public:
+
+    enum class RenderMode { RENDER_NORMAL, RENDER_WIREFRAME, RENDER_SHADED };
+
     GLRenderer() = default;
     ~GLRenderer() = default;
 
@@ -42,6 +46,7 @@ public:
 
     void RenderPickingPassPublic() { RenderFacePickingPass(); }
     void RenderEdgePickingPassPublic() { RenderEdgePickingPass(); }
+    void SetRenderMode(RenderMode mode) { m_renderMode = mode; }
 
 private:
     void RenderFacePickingPass();
@@ -79,4 +84,8 @@ private:
 
 
     int m_vpW = 1, m_vpH = 1;
+
+
+
+    RenderMode m_renderMode = RenderMode::RENDER_NORMAL;//控制渲染模式
 };

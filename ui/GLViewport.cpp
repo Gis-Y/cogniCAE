@@ -30,6 +30,7 @@ GLViewport::GLViewport(QWidget* parent) : QOpenGLWidget(parent) {
     fmt.setVersion(3, 3);
     fmt.setProfile(QSurfaceFormat::CoreProfile);
     fmt.setDepthBufferSize(24);
+    fmt.setSamples(8);   // ← 开启 8x MSAA，消除所有锯齿
     setFormat(fmt);
     setMouseTracking(true);
 
@@ -55,7 +56,7 @@ void GLViewport::initializeGL() {
         &m_renderer.GetMeshBuffer(),
         &m_renderer.GetShaders(),
         &m_renderer.GetCamera(), &m_sel);
-    m_lasso.Init(&m_picking, &m_sel);
+    m_lasso.Init(&m_picking, &m_sel, &m_renderer.GetEdgePickingFBO());   // ← 新增第三个参数
     qDebug() << "[GLViewport] GL" << (char*)glGetString(GL_VERSION);
 }
 
@@ -109,11 +110,19 @@ void GLViewport::ClearScene() {
     update();
 }
 
+
+void GLViewport::SetRenderMode(GLRenderer::RenderMode mode) {
+    m_renderer.SetRenderMode(mode);
+    update();
+}
+
 void GLViewport::SetSelectMode(SelectionManager::SelectMode mode) {
     m_sel.SetMode(mode);
     // 切换模式时清除上一模式的选中状态
     m_sel.ClearSelection();
     m_sel.ClearEdgeSelection();
+
+
     update();
 }
 
@@ -121,6 +130,7 @@ void GLViewport::SetSelectMode(SelectionManager::SelectMode mode) {
 //  点击处理（根据模式分发）
 // ─────────────────────────────────────────────────────────────────────────────
 void GLViewport::HandleClick(int x, int y, Qt::KeyboardModifiers mod) {
+    if (m_sel.GetMode() == SelectionManager::MODE_NONE) return;  // ← 新增
     bool ctrl = (mod & Qt::ControlModifier) != 0;
 
     switch (m_sel.GetMode()) {
@@ -137,19 +147,28 @@ void GLViewport::HandleClick(int x, int y, Qt::KeyboardModifiers mod) {
     case SelectionManager::MODE_EDGE: {
         PickingFBO& edgeFBO = m_renderer.GetEdgePickingFBO();
 
-        // 先读精确像素
+        // 精确像素
         uint32_t raw = edgeFBO.ReadFaceID(x, y);
-
-        // 精确像素没有边 → 搜索附近 12px 内最近的边像素
         if (raw == 0) {
             QPoint nearest = edgeFBO.FindNearestPixel(x, y, 12);
             if (nearest.x() >= 0)
                 raw = edgeFBO.ReadFaceID(nearest.x(), nearest.y());
         }
 
+        // ── 若拾取到的边已经高亮，在附近区域找另一条未高亮的边 ──────
+        if (raw != 0 && m_sel.IsEdgeSelected((int)raw)) {
+            std::vector<uint32_t> regionIDs;
+            edgeFBO.ReadRegion(x - 10, y - 10, x + 10, y + 10, regionIDs);
+            for (uint32_t id : regionIDs) {
+                if (id != 0 && id != raw && !m_sel.IsEdgeSelected((int)id)) {
+                    raw = id;   // 优先选未高亮的相邻边
+                    break;
+                }
+            }
+        }
+
         int compactID = (int)raw;
         if (compactID == 0) break;
-
         if (ctrl) m_sel.ToggleEdgeSelect(compactID);
         else      m_sel.SetEdgeSelect(compactID);
         emit EdgeClicked(compactID);
@@ -215,6 +234,7 @@ void GLViewport::keyPressEvent(QKeyEvent* e) {
 //  Hover 处理
 // ─────────────────────────────────────────────────────────────────────────────
 void GLViewport::HandleHover(int x, int y) {
+    if (m_sel.GetMode() == SelectionManager::MODE_NONE) return;  // ← 新增
     switch (m_sel.GetMode()) {
     case SelectionManager::MODE_FACE:
     case SelectionManager::MODE_ASSEMBLY: {
@@ -262,8 +282,10 @@ void GLViewport::mousePressEvent(QMouseEvent* e) {
         m_drag = DragMode::Pan;
     }
     else if (e->button() == Qt::LeftButton) {
-        // 边模式不支持框选
-        m_drag = (m_sel.GetMode() == SelectionManager::MODE_EDGE)
+        auto mode = m_sel.GetMode();
+        // MODE_NONE 和边模式不支持框选（边有专属区域选取）
+        m_drag = (mode == SelectionManager::MODE_NONE ||
+            mode == SelectionManager::MODE_EDGE)
             ? DragMode::None : DragMode::Lasso;
     }
 }
@@ -283,6 +305,8 @@ void GLViewport::mouseReleaseEvent(QMouseEvent* e) {
         if (m_drag == DragMode::Lasso && m_hasMoved) {
             makeCurrent();
             m_renderer.RenderPickingPassPublic();
+            if (m_sel.GetMode() == SelectionManager::MODE_EDGE)
+                m_renderer.RenderEdgePickingPassPublic();   // ← 边模式需要
             bool add = (e->modifiers() & Qt::ControlModifier) != 0;
             m_lasso.DragEnd(add);
             doneCurrent();
@@ -331,7 +355,12 @@ void GLViewport::mouseMoveEvent(QMouseEvent* e) {
 void GLViewport::wheelEvent(QWheelEvent* e) {
     double delta = e->angleDelta().y();
     if (std::abs(delta) < 1.0) return;
-    double factor = (delta > 0) ? 1.04 : (1.0 / 1.04);
+    // delta 比例缩放：标准鼠标一格 = 120，每格缩放 15%
+    // 触控板快速滑动 delta 更大，自动加速；慢速滑动细腻
+    double steps = delta / 120.0;
+    double factor = std::pow(1.15, steps);   // 1.15^1=15%, 1.15^2=32%...
+
+
     QPoint pos = e->position().toPoint();
     m_renderer.GetCamera().Zoom(factor, pos.x(), pos.y());
 }

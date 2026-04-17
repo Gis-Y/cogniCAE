@@ -6,6 +6,7 @@
 #include <cstdint>
 
 class PickingSystem;
+class PickingFBO;       // 边框选
 class SelectionManager;
 
 class LassoSelector : public QObject {
@@ -13,7 +14,8 @@ class LassoSelector : public QObject {
 public:
     explicit LassoSelector(QObject* parent = nullptr);
 
-    void Init(PickingSystem* ps, SelectionManager* sel);
+    void Init(PickingSystem* ps, SelectionManager* sel,
+        PickingFBO* edgeFBO = nullptr);   // ← 新增 edgeFBO 参数
 
     void  DragBegin(int x, int y);
     void  DragMove(int x, int y);
@@ -28,6 +30,7 @@ signals:
 private:
     PickingSystem* m_ps = nullptr;
     SelectionManager* m_sel = nullptr;
+    PickingFBO* m_edgeFBO = nullptr;   // ← 新增
     bool   m_active = false;
     QPoint m_start;
     QPoint m_current;

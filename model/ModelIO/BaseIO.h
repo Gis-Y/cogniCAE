@@ -1011,9 +1011,27 @@ inline void BaseIO::fillStyleColors(XCAFPrs_Style& theStyle, const Handle(XCAFDo
 	}
 	else
 	{
-		//theStyle.SetColorSurf(defaultSurfColor);
-		Quantity_Color _color = colorGen.GetColor();
-		theStyle.SetColorSurf(_color);
+		// fillStyleColors 里的 else 分支
+// 色相限定在 [0.50, 0.78]（青→蓝→紫）
+// 完全避开橙(0.05~0.12) 和绿(0.25~0.42) 高亮色
+		static int s_colorIndex = 0;
+		const float golden = 0.618033988749895f;
+		// 把 [0,1] 色相映射到 [0.50, 0.78]
+		float h = 0.50f + std::fmod(s_colorIndex * golden, 1.0f) * 0.28f;
+		++s_colorIndex;
+
+		float s = 0.55f, v = 0.88f;
+		// HSV → RGB（同之前）
+		int   hi = int(h * 6.0f) % 6;
+		float f = h * 6.0f - int(h * 6.0f);
+		float p = v * (1 - s), q = v * (1 - f * s), t = v * (1 - (1 - f) * s);
+		float r, g, b;
+		switch (hi) {
+		case 0:r = v; g = t; b = p; break; case 1:r = q; g = v; b = p; break;
+		case 2:r = p; g = v; b = t; break; case 3:r = p; g = q; b = v; break;
+		case 4:r = t; g = p; b = v; break; default:r = v; g = p; b = q; break;
+		}
+		theStyle.SetColorSurf(Quantity_Color(r, g, b, Quantity_TOC_RGB));
 	}
 
 	if (theTool->GetColor(theLabel, XCAFDoc_ColorCurv, aColor))

@@ -29,6 +29,9 @@ public:
     // 外部设置选取模式（工具栏调用）
     void SetSelectMode(SelectionManager::SelectMode mode);
 
+    //设置渲染模式
+    void SetRenderMode(GLRenderer::RenderMode mode);
+
     // 装配体选取：根据面 ID 找出同组所有面 ID
     // 由外部（CogniCAE）提供 SceneGraph 查询，这里只发 signal
 signals:

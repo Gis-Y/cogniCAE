@@ -163,15 +163,11 @@ void CameraController::Zoom(double factor, int mouseX, int mouseY) {
     }
     m_zoomCountdown = 3;
 
-    QMatrix4x4 view = ViewMatrix();
-    QMatrix4x4 proj = ProjectionMatrix();
-    QMatrix4x4 vp = proj * view;
+    QMatrix4x4 vp = ProjectionMatrix() * ViewMatrix();
 
-    // 焦点深度
+    // 以 target 深度反投影鼠标位置得到世界点 P
     QVector4D fNDC = vp * QVector4D(m_target, 1.0f);
     float fDepth = (std::abs(fNDC.w()) > 1e-8f) ? fNDC.z() / fNDC.w() : 0.0f;
-
-    // 鼠标反投影
     float ndcX = (2.0f * mouseX / m_vpW) - 1.0f;
     float ndcY = 1.0f - (2.0f * mouseY / m_vpH);
     bool ok;
@@ -181,28 +177,10 @@ void CameraController::Zoom(double factor, int mouseX, int mouseY) {
     if (std::abs(w4.w()) < 1e-8f) return;
     QVector3D P = QVector3D(w4.x(), w4.y(), w4.z()) / w4.w();
 
-    float dist = (m_eye - m_target).length();
-
-    // ── 关键修复：最小步长保证近距离仍有效 ─────────────────────────────────
+    // ── 纯比例移动，数学上完全可逆，删掉 minStep 分支 ──────────────
     float frac = float(1.0 - 1.0 / factor);
-    float rawDelta = (P - m_eye).length() * frac;
-    // 最小步长 = 场景对角线的 0.05%，保证极近时仍能移动
-    float minStep = std::max(dist * 0.005f, 0.0001f);
-    if (rawDelta < minStep) {
-        // 沿视线方向强制移动最小步长
-        QVector3D dir = (P - m_eye);
-        float len = dir.length();
-        if (len > 1e-8f) {
-            QVector3D step = dir / len * minStep * (factor > 1.0 ? 1.0f : -1.0f);
-            m_eye += step;
-            m_target += step;
-        }
-    }
-    else {
-        QVector3D delta = (P - m_eye) * frac;
-        m_eye += delta;
-        m_target += delta;
-    }
+    m_eye += (P - m_eye) * frac;
+    m_target += (P - m_target) * frac;
 
     // 更新裁剪平面
     float newDist = (m_eye - m_target).length();

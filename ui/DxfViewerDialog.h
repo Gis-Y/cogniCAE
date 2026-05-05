@@ -21,6 +21,7 @@ private slots:
 
 private:
     void LoadDxf(const QString& path);
+    void LoadDxfIntoCanvas(const QString& path);
 
     DxfCanvas* m_canvas = nullptr;
 };

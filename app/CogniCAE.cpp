@@ -9,6 +9,7 @@
 #include "render/GLRenderer.h"
 #include "picking/SelectionManager.h"
 #include "ui/DxfViewerDialog.h"
+#include"Apex_DxfRead.hxx"
 
 #include <TDocStd_Document.hxx>
 int RunSheetFlatten(const Handle(TDocStd_Document)& document, const std::string& dxfPath);
@@ -58,8 +59,10 @@ CogniCAE::CogniCAE(QWidget* parent) : QMainWindow(parent) {
     m_imgScroll->setStyleSheet("background:#1e1e1e; border:none;");
     m_imgScroll->viewport()->installEventFilter(this);  // 鼠标滚轮缩放
 
-    m_stack->addWidget(m_viewport);    // index 0 = 3D
-    m_stack->addWidget(m_imgScroll);   // index 1 = 图片
+    m_dxfCanvas = new DxfCanvas(m_stack);
+    m_stack->addWidget(m_viewport);   // 0 = 3D
+    m_stack->addWidget(m_imgScroll);  // 1 = 图片
+    m_stack->addWidget(m_dxfCanvas);  // 2 = DXF  ← 新增
     m_stack->setCurrentIndex(0);
     setCentralWidget(m_stack);
 
@@ -229,14 +232,21 @@ void CogniCAE::SetupModeToolBar() {
 
     m_actShow3D = new QAction("3D 模型", this);
     m_actShowImg = new QAction("推理图片", this);
-    m_actShow3D->setCheckable(true); m_actShow3D->setChecked(true);
-    m_actShowImg->setCheckable(true);
-    m_actShowImg->setEnabled(false);   // 没有图片时禁用
+    m_actShowDxf = new QAction("展开 DXF", this);    // ← 新增
+    m_actShow3D->setCheckable(true);  m_actShow3D->setChecked(true);
+    m_actShowImg->setCheckable(true); m_actShowImg->setEnabled(false);
+    m_actShowDxf->setCheckable(true); m_actShowDxf->setEnabled(false);   // 没展开前禁用
 
     auto* viewGroup = new QActionGroup(this);
     viewGroup->addAction(m_actShow3D);
     viewGroup->addAction(m_actShowImg);
-    tb3->addActions({ m_actShow3D, m_actShowImg });
+    viewGroup->addAction(m_actShowDxf);
+    tb3->addActions({ m_actShow3D, m_actShowImg, m_actShowDxf });
+
+    connect(m_actShowDxf, &QAction::triggered, this, [this] {
+        m_stack->setCurrentIndex(2);
+        statusBar()->showMessage("视图: 展开 DXF");
+        });
 
     connect(m_actShow3D, &QAction::triggered, this, [this] {
         m_stack->setCurrentIndex(0);
@@ -519,6 +529,10 @@ void CogniCAE::OnFlattenSheet() {
     if (ret == 0) {
         statusBar()->showMessage("展开完成：" + dxfPath);
         QMessageBox::information(this, "展开完成", "DXF 已生成：\n" + dxfPath);
+        LoadDxfIntoCanvas(dxfPath);          // ← 新增
+        m_actShowDxf->setEnabled(true);
+        m_actShowDxf->setChecked(true);
+        m_stack->setCurrentIndex(2);
     }
     else {
         statusBar()->showMessage("展开失败，错误码：" + QString::number(ret));
@@ -665,8 +679,114 @@ bool CogniCAE::eventFilter(QObject* obj, QEvent* e) {
 // ③ 新增 slot 实现（文件末尾添加）
 void CogniCAE::OnOpenDxf()
 {
-    // 非模态：允许与主窗口同时操作
-    auto* dlg = new DxfViewerDialog(this);
-    dlg->show();
-    // WA_DeleteOnClose 已在 DxfViewerDialog 构造函数中设置，无需手动 delete
+    QString path = QFileDialog::getOpenFileName(this,
+        "打开 DXF", "", "DXF Files (*.dxf)");
+    if (path.isEmpty()) return;
+    LoadDxfIntoCanvas(path);
+    m_actShowDxf->setEnabled(true);
+    m_actShowDxf->setChecked(true);
+    m_stack->setCurrentIndex(2);
+}
+
+
+void CogniCAE::LoadDxfIntoCanvas(const QString& path)
+{
+    Apex_DxfRead reader;
+    reader.Import(path.toLocal8Bit().toStdString());
+    reader.Render();
+
+    DxfScene scene;
+
+    // Lines
+    // tuple: StartPoint, EndPoint, ownerID, layerName, colorIndex, mid, sid
+    for (auto& t : reader.vec_LatestLine) {
+        auto& p1 = std::get<0>(t);
+        auto& p2 = std::get<1>(t);
+        int   col = std::get<4>(t);
+        std::string layer = std::get<3>(t);
+        scene.lines.push_back({ {p1.x, p1.y, p1.z}, {p2.x, p2.y, p2.z}, col, layer });
+    }
+
+    // Circles
+    // tuple: center, radius, ownerID, layerName, colorIndex, mid, sid
+    for (auto& t : reader.vec_LatestCircle) {
+        auto& c = std::get<0>(t);
+        double r = std::get<1>(t);
+        int   col = std::get<4>(t);
+        std::string layer = std::get<3>(t);
+        scene.circles.push_back({ {c.x, c.y, c.z}, r, col, layer });
+    }
+
+    // Arcs
+    // tuple: center, radius, startAngle, endAngle, ownerID, layerName, colorIndex, mid, sid
+    for (auto& t : reader.vec_LatestArc) {
+        auto& c = std::get<0>(t);
+        double r = std::get<1>(t);
+        double start = std::get<2>(t);
+        double end = std::get<3>(t);
+        int    col = std::get<6>(t);
+        std::string layer = std::get<5>(t);
+        scene.arcs.push_back({ {c.x, c.y, c.z}, r, start, end, col, layer });
+    }
+
+    // Polylines
+    // tuple: vector<pair<point,point>>, ownerID, layerName, colorIndex, mid, sid
+    for (auto& t : reader.vec_LatestPolyline) {
+        auto& segs = std::get<0>(t);
+        int   col = std::get<3>(t);
+        std::string layer = std::get<2>(t);
+        DxfPolyline pl;
+        pl.colorIndex = col;
+        pl.layer = layer;
+        for (auto& seg : segs) {
+            pl.segments.push_back({
+                { seg.first.x,  seg.first.y,  seg.first.z  },
+                { seg.second.x, seg.second.y, seg.second.z }
+                });
+        }
+        scene.polylines.push_back(std::move(pl));
+    }
+
+
+    // 文字
+    for (auto& [pt, height, color, tempt, _, text, rot, d7, type, layer, i10, i11, i12]
+        : reader.vec_LatestText)
+    {
+        DxfText d;
+        d.pos = { pt.x, pt.y, 0 };
+        d.height = height;
+        d.rotationRad = rot;
+        d.text = text;
+        d.colorIndex = color;
+        d.layer = layer;
+
+        scene.texts.push_back(d);
+    }
+    // 线性标注、半径标注同理
+
+    // 线性标注
+    for (auto& t : reader.vec_LatestDimAligned) {
+        auto& p1 = std::get<0>(t);
+        auto& p2 = std::get<1>(t);
+        std::string text = std::get<2>(t);
+        std::string layer = std::get<3>(t); // [提取] 图层名
+        int col = std::get<4>(t);           // [提取] 颜色
+
+        DxfDimLinear d;
+        d.ext1 = { p1.x, p1.y, p1.z };
+        d.ext2 = { p2.x, p2.y, p2.z };
+        d.text = text;
+
+        // 【最关键的赋值】：把抓到的图层名和颜色传给画布实体
+        d.layer = layer;
+        d.colorIndex = col;
+
+        // (注：如果你的 DxfDimLinear 还需要计算 textPos 或 angleDeg，请根据原逻辑补全)
+
+        scene.dimsLinear.push_back(d);
+    }
+
+
+    // …… 拷贝 Lines/Circles/Arcs/Polylines/Texts/Dims（和 DxfViewerDialog 一致）……
+    m_dxfCanvas->SetScene(scene);
 }

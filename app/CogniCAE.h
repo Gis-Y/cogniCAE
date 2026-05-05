@@ -4,6 +4,7 @@
 #include <QDir>
 #include <cstdint>
 #include <unordered_set>
+#include "ui/DxfCanvas.h"   // 或前置声明
 
 class GLViewport;
 class ModelTreeWidget;
@@ -48,6 +49,9 @@ private slots:
     void OnSetFlattenDir();   // 设置展开输出目录
     void OnFlattenSheet();    // 执行展开
     void OnOpenDxf();          // ← 新增
+
+
+    void LoadDxfIntoCanvas(const QString& path);
 
 private:
     void SetupMenus();
@@ -94,4 +98,8 @@ private:
 
     QString             m_flattenDir;          // 钣金展开输出目录
     QString             m_currentStepPath;     // 当前导入的 STEP 路径
+
+    // 成员
+    DxfCanvas* m_dxfCanvas = nullptr;   // 新增
+    QAction* m_actShowDxf = nullptr;   // 新增
 };

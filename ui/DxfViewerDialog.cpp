@@ -91,6 +91,7 @@ void DxfViewerDialog::LoadDxf(const QString& path)
     try {
         reader.Import(path.toLocal8Bit().toStdString());
         reader.Render();   // 填充 vec_LatestLine / Circle / Arc / Polyline
+        
     }
     catch (const std::exception& ex) {
         QApplication::restoreOverrideCursor();
@@ -153,6 +154,23 @@ void DxfViewerDialog::LoadDxf(const QString& path)
         }
         scene.polylines.push_back(std::move(pl));
     }
+
+
+    // 文字
+    for (auto& [pt, height, rot, color, _, text, d6, d7, layer, s9, i10, i11, i12]
+        : reader.vec_LatestText)
+    {
+        DxfText d;
+        d.pos = { pt.x, pt.y, 0 };
+        d.height = height;
+        d.rotationRad = rot;
+        d.text = text;
+        d.colorIndex = color;
+        d.layer = layer;
+
+        scene.texts.push_back(d);
+    }
+    // 线性标注、半径标注同理
 
     // ── 3. 推入画布 ─────────────────────────────────────────────────────────
     m_canvas->SetScene(scene);   // SetScene 内部自动 ComputeBounds + FitAll + update

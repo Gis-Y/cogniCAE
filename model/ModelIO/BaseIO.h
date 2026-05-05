@@ -464,66 +464,6 @@ inline void BaseIO::Perform()
 
 	DefineDataId();
 
-	//// ����ظ���Hashcode
-	//for (int idx = 1; idx <= Labels.Length(); ++idx)
-	//{
-	//	TDF_Label theLabel = Labels.ChangeValue(idx);
-	//	TopoDS_Shape objShape;
-	//	ST->GetShape(theLabel, objShape);
-
-	//	map<size_t, TopoDS_Face> mapFaces;
-
-	//	NCollection_IndexedDataMap<TopoDS_Face, int, TopTools_ShapeMapHasher>  faceIndexMap;
-
-	//	int faceCount = 0;
-
-	//	for (TopExp_Explorer faceExp(objShape, TopAbs_FACE); faceExp.More(); faceExp.Next())
-	//	{
-	//		const TopoDS_Face &objFace = TopoDS::Face(faceExp.Current());
-
-	//		faceIndexMap.Add(objFace, faceCount);
-
-	//		size_t hashcode = std::hash<TopoDS_Face>{}(objFace);
-
-	//		faceCount++;
-
-	//		if (mapFaces.find(hashcode) != mapFaces.end()) {
-	//			//�Ƚ��������������
-
-	//			GProp_GProps system;
-	//			GProp_GProps props;
-
-	//			BRepGProp::VolumeProperties(mapFaces[hashcode], system);
-	//			gp_Pnt centerOfMass = system.CentreOfMass();
-	//			Standard_Real x = centerOfMass.X();
-	//			Standard_Real y = centerOfMass.Y();
-	//			Standard_Real z = centerOfMass.Z();
-	//			BRepGProp::SurfaceProperties(mapFaces[hashcode], props);
-	//			Standard_Real area = props.Mass();
-
-	//			cout << "Origin: " << hashcode << "  " << x << "  " << y << "  " << z << "  " << area << endl;
-
-
-	//			BRepGProp::VolumeProperties(objFace, system);
-	//			centerOfMass = system.CentreOfMass();
-	//			x = centerOfMass.X();
-	//			y = centerOfMass.Y();
-	//			z = centerOfMass.Z();				
-	//			BRepGProp::SurfaceProperties(objFace, props);
-	//			area = props.Mass();
-
-	//			cout << "Repeat: " << hashcode << "  " <<  x << "  " << y << "  " << z << "  " << area << endl;
-
-
-	//			continue;
-	//		}
-	//		mapFaces.insert(make_pair(hashcode, objFace));
-	//	}
-
-	//	cout << "Face Counts:  " << faceCount << endl;
-	//	cout << "Map Size:     " << mapFaces.size() << endl;
-	//	cout << "faceIndexMap Size: " << faceIndexMap.Size() << endl;
-	//}
 
 	modelTree.get()->id = componentStartId;
 
@@ -626,9 +566,7 @@ inline void BaseIO::DefineDataId()
 				const TopoDS_Edge& objEdge = TopoDS::Edge(edgeExp.Current());
 
 				int edgeId;
-				edgeId = edgeIdMap.FindFromKey(objEdge);
-				if (edgeIdMap.FindFromKey(objEdge, edgeId))
-				{
+				if (edgeIdMap.FindFromKey(objEdge, edgeId)) { // 只查一次，如果找到，值会直接赋给 edgeId
 					edgeIds.push_back(edgeId);
 				}
 			}

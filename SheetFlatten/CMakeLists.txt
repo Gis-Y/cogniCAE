@@ -26,6 +26,7 @@ set(SHEET_FLATTEN_SOURCES
     SheetFlatten.cpp
     DxfCore/dl_dxf.cpp
     DxfCore/dl_writer_ascii.cpp
+    DxfRead/Apex_DxfRead.cpp
 )
 
 set(SHEET_FLATTEN_HEADERS

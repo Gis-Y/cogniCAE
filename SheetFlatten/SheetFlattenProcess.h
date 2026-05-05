@@ -440,7 +440,7 @@ double BendingSizeCalculate(const double angle, const double SheetThickness)
 	if (angle > 180)
 	{
 		std::map<double, double> NegativeBendingChangerules = {
-			{0.5, 0}, {0.6, 0.3}, {0.8, 0.5}, {1, 0.8}, {1.2, 1}, {1.5, 1}, {2, 1.5},
+			{0.5, 0}, {0.6, 0.3}, {0.8, 0.5}, {1, 0.8}, {1.2, 1}, {1.5, 1}, {2, 5},
 			{2.5, 2.0}, {3, 2.5}, {4, 3.0}, {5, 4.0}, {6, 5.0}, {8, 6.5}, {10, 8.0}, {12, 9.5}
 		};
 		double ThisCaseBendingSize_90 = 0;
@@ -461,7 +461,7 @@ double BendingSizeCalculate(const double angle, const double SheetThickness)
 	{
 
 		std::map<double, double> PositiveBendingChangerules = {
-			{0.5, 0}, {0.6, 0.3}, {0.8, 0.5}, {1, 0.8}, {1.2, 1}, {1.5, 1}, {2, 1.5},
+			{0.5, 0}, {0.6, 0.3}, {0.8, 0.5}, {1, 0.8}, {1.2, 1}, {1.5, 1}, {2, 5},
 			{2.5, 2.0}, {3, 2.5}, {4, 3.0}, {5, 4.0}, {6, 5.0}, {8, 6.5}, {10, 8.0}, {12, 9.5}
 		};
 		double ThisCaseBendingSize_90 = 0;
@@ -497,7 +497,7 @@ double SolttingSizeCalculate(const double angle, const double sheetThinkness)
 		{
 
 			std::map<double, double> PositiveBendingChangerules = {
-				{0.5, 0}, {0.6, 0.3}, {0.8, 0.5}, {1, 0.8}, {1.2, 1}, {1.5, 1}, {2, 1.5},
+				{0.5, 0}, {0.6, 0.3}, {0.8, 0.5}, {1, 0.8}, {1.2, 1}, {1.5, 1}, {2, 5},
 				{2.5, 2.0}, {3, 2.5}, {4, 3.0}, {5, 4.0}, {6, 5.0}, {8, 6.5}, {10, 8.0}, {12, 9.5}
 			};
 			double ThisCaseBendingSize_90 = 0;
@@ -4406,7 +4406,7 @@ void SheetFlattenProcess::AddBendAnnotation(const TopoDS_Edge& edge, const Sheet
 	if (bendDeg > 180) bendDeg = 180;
 
 	// DXF Unicode 转义：\U+2193=↓，\U+2191=↑；%%d=度符号
-	const std::string dir = item.isNegativeBend() ? "\\U+2193" : "\\U+2191";
+	const std::string dir = item.isNegativeBend() ? "\\U+53CD\\U+6298" /* 反折 */ : "\\U+6B63\\U+6298" /* 正折 */;
 	std::string angleTxt = std::to_string(bendDeg) + "%%d " + dir;
 
 	point_t abovePos(p1.X() + dx * 0.5 + nx,
@@ -5926,7 +5926,6 @@ void SheetFlattenProcess::moveEdges(vector<SheetFlattenEdgeData>& edges, SheetFl
 	}
 
 	double tempAngle = angle * 180 / M_PI;
-	double moveDis = 2.;
 	double moveBendDis = BendingSizeCalculate(tempAngle, 2.);
 	double moveSoltDis = SolttingSizeCalculate(tempAngle, 2.);
 	calTranslate(moveSoltDis, translation_slot, angle);

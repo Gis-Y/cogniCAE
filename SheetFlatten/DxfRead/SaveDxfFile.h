@@ -85,22 +85,22 @@ void SaveDxfFile::SaveDxf(const std::vector<std::tuple<point_t, point_t, std::st
     dxf.writeLinetype(*dw, DL_LinetypeData("DASHED", "Dashed _ _ _", 0, 2, 4.5, s_dashedPattern));
     dw->tableEnd();
 
-    // 定义图层
+    // ACI: 1红 2黄 3绿 4青 5蓝 6洋红 7白 30橙 (大多数 CAD 通用)
     std::vector<std::tuple<std::string, int, std::string>> layers = {
-     {"0", 0x00ff00, "CONTINUOUS"},       // 默认图层，绿色
-     {"外轮廓线", 0xffffff, "CONTINUOUS"}, // 外轮廓线图层，白色
-     {"中心线", 0xffa500, "CONTINUOUS"},   // 中心线图层，橙色
-     {"辅助线", 0xffa500, "CONTINUOUS"},   // 辅助线图层
-     {"折弯线", 0xffa500, "DASHED"},       // 折弯线图层，橙色，虚线
-     {"折弯标注", 0xffff00, "CONTINUOUS"}, // 折弯角度文字图层，黄色
-     {"尺寸标注", 0xff4444, "CONTINUOUS"}, // 尺寸标注图层，红色
+        {"0",       3,  "CONTINUOUS"},  // 绿
+        {"外轮廓线", 255,  "CONTINUOUS"},  // 白
+        {"中心线",  30, "CONTINUOUS"},  // 橙
+        {"辅助线",  30, "CONTINUOUS"},  // 橙
+        {"折弯线",  30, "DASHED"},      // 橙虚线
+        {"折弯标注", 2, "CONTINUOUS"},  // 黄
+        {"尺寸标注", 1, "CONTINUOUS"},  // 红
     };
     dw->tableLayers(layers.size());
     for (const auto& layer : layers) {
         dxf.writeLayer(
             *dw,
             DL_LayerData(std::get<0>(layer), 0),
-            DL_Attributes("", 1, std::get<1>(layer), 15, std::get<2>(layer))
+            DL_Attributes("", std::get<1>(layer), -1, 15, std::get<2>(layer))
         );
     }
     dw->tableEnd();

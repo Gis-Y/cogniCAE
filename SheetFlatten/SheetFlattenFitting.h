@@ -1205,7 +1205,17 @@ inline bool SheetFlattenFitting::FitBSpline(const Handle(TColgp_HArray1OfPnt2d)&
 
 inline bool SheetFlattenFitting::IsPointOnCurve2d(const gp_Pnt2d& pt, const Handle(Geom2d_Curve)& curve)
 {
+	if (curve.IsNull())
+	{
+		return false;
+	}
 	Geom2dAPI_ProjectPointOnCurve projectTooler(pt, curve);
+
+	// 先判断投影是否成功
+	if (projectTooler.NbPoints() == 0)
+	{
+		return false;
+	}
 
 	double dis;
 

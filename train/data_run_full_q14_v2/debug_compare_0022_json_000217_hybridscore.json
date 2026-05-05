@@ -1,0 +1,59 @@
+{
+  "gt": {
+    "path": "train\\data\\jsonnew\\0022\\json_000217.step",
+    "occ_read_ok": true,
+    "shape_valid": true,
+    "n_solids": 0,
+    "n_shells": 1,
+    "n_faces": 14,
+    "n_edges": 39,
+    "n_vertices": 26,
+    "free_edges": 0,
+    "bbox": {
+      "xmin": -732.2510000000977,
+      "ymin": -920.9490000017395,
+      "zmin": -180.81399999372982,
+      "xmax": 739.2230000000031,
+      "ymax": 1210.2976155119825,
+      "zmax": 180.78100000000097,
+      "xlen": 1471.474000000101,
+      "ylen": 2131.2466155137217,
+      "zlen": 361.59499999373077
+    }
+  },
+  "pred": {
+    "path": "train\\data_run_full_q14_v2\\roundtrip_q14_full_hybridscore\\0022\\json_000217_roundtrip.step",
+    "occ_read_ok": true,
+    "shape_valid": true,
+    "n_solids": 0,
+    "n_shells": 14,
+    "n_faces": 14,
+    "n_edges": 69,
+    "n_vertices": 69,
+    "free_edges": 0,
+    "bbox": {
+      "xmin": -731.9782701580825,
+      "ymin": -921.0523103216703,
+      "zmin": -181.16340108645363,
+      "xmax": 738.8146249160758,
+      "ymax": 927.3026918148153,
+      "zmax": 181.16340108653193,
+      "xlen": 1470.7928950741584,
+      "ylen": 1848.3550021364856,
+      "zlen": 362.3268021729856
+    }
+  },
+  "diff": {
+    "face_count_error": 0,
+    "edge_count_error": 30,
+    "vertex_count_error": 43,
+    "bbox_span_error": {
+      "xlen": -0.681105,
+      "ylen": -282.891613,
+      "zlen": 0.731802
+    },
+    "both_occ_read_ok": true,
+    "both_shape_valid": true,
+    "gt_step_source": "canonical_from_normalized_json"
+  }
+}

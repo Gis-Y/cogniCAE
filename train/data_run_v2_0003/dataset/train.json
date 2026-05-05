@@ -1,0 +1,1362 @@
+[
+  {
+    "id": "0003__json_000071",
+    "image": "train\\data\\snipastenew\\0003\\sheet_71.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8110 8823 8182 <v> 2 8110 8823 8223 <v> 3 8110 9576 8182 <v> 4 8110 9576 8223 <v> 5 8130 8823 8182 <v> 6 8130 8823 8203 <v> 7 8130 9576 8182 <v> 8 8130 9576 8203 <v> 9 8253 8823 8160 <v> 10 8253 8823 8203 <v> 11 8253 9576 8160 <v> 12 8253 9576 8203 <v> 13 8273 8823 8160 <v> 14 8273 8823 8223 <v> 15 8273 9576 8160 <v> 16 8273 9576 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 2 4 <e> 5 <ln> 2 6 <e> 6 <ln> 2 14 <e> 7 <ln> 3 4 <e> 8 <ln> 3 7 <e> 9 <ln> 4 8 <e> 10 <ln> 4 16 <e> 11 <ln> 5 6 <e> 12 <ln> 5 7 <e> 13 <ln> 6 10 <e> 14 <ln> 7 8 <e> 15 <ln> 8 12 <e> 16 <ln> 9 10 <e> 17 <ln> 9 13 <e> 18 <ln> 10 14 <e> 19 <ln> 11 12 <e> 20 <ln> 11 15 <e> 21 <ln> 12 16 <e> 22 <ln> 13 14 <e> 23 <ln> 13 15 <e> 24 <ln> 14 16 <e> 25 <ln> 15 16 <ee> <fs> <fn> 0 8192 8192 <loop> -7 -2 +1 +4 <fe> <fs> <fn> 8192 0 8192 <loop> -6 +5 +13 +18 <fe> <fs> <fn> 8192 0 8208 <loop> -1 +3 +11 -5 <fe> <fs> <fn> 8192 0 8208 <loop> +22 -18 -16 +17 <fe> <fs> <fn> 8192 8192 0 <loop> +2 +8 -12 -3 <fe> <fs> <fn> 8192 8192 16383 <loop> -4 +6 +24 -10 <fe> <fs> <fn> 8192 16383 8175 <loop> +7 +9 -14 -8 <fe> <fs> <fn> 8192 16383 8175 <loop> -25 -20 +19 +21 <fe> <fs> <fn> 8192 16383 8192 <loop> +10 -21 -15 -9 <fe> <fs> <fn> 16383 8192 8192 <loop> +25 -24 -22 +23 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000083",
+    "image": "train\\data\\snipastenew\\0003\\sheet_83.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8110 7464 8051 <v> 2 8110 7488 8018 <v> 3 8110 8865 8012 <v> 4 8110 8878 8030 <v> 5 8110 8882 8000 <v> 6 8110 8895 8018 <v> 7 8110 8919 8051 <v> 8 8130 7476 8035 <v> 9 8130 7488 8018 <v> 10 8130 8895 8018 <v> 11 8130 8919 8051 <v> 12 8253 7476 8035 <v> 13 8253 7502 8000 <v> 14 8253 8865 8012 <v> 15 8273 7464 8051 <v> 16 8273 7502 8000 <v> 17 8273 8882 8000 <v> 18 8273 8919 8051 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 8 <e> 3 <ln> 1 15 <e> 4 <ln> 2 9 <e> 5 <ln> 3 4 <e> 6 <ln> 3 5 <e> 7 <ln> 3 14 <e> 8 <ln> 4 6 <e> 9 <ln> 5 6 <e> 10 <ln> 5 17 <e> 11 <ln> 6 7 <e> 12 <ln> 6 10 <e> 13 <ln> 7 11 <e> 14 <ln> 7 18 <e> 15 <ln> 8 9 <e> 16 <ln> 8 12 <e> 17 <ln> 10 11 <e> 18 <ln> 12 13 <e> 19 <ln> 12 15 <e> 20 <ln> 13 16 <e> 21 <ln> 14 17 <e> 22 <ln> 15 16 <e> 23 <ln> 17 18 <e> 24 <ac> 1 8110 8192 8290 7 <e> 25 <ac> 2 8110 8181 8249 4 <e> 26 <ac> 9 8130 8192 8249 10 <e> 27 <ac> 15 8273 8192 8290 18 <e> 28 <ac> 16 8273 8192 8226 17 <ee> <fs> <fn> 0 8192 8192 <loop> +24 -11 -8 -25 -1 <fe> <fs> <fn> 0 8192 8192 <loop> -6 +5 +8 -9 <fe> <fs> <fn> 8192 1589 3342 <loop> +2 +16 +19 -3 <fe> <fs> <fn> 8192 1625 3295 <loop> +4 -15 -2 +1 <fe> <fs> <fn> 8192 1625 3295 <loop> -19 +18 +20 -22 <fe> <fs> <fn> 8192 3342 1589 <loop> -21 -7 +6 +10 <fe> <fs> <fn> 8192 8192 0 <loop> +8 +25 -4 -26 +12 <fe> <fs> <fn> 8192 8192 16383 <loop> +3 +27 -14 -24 <fe> <fs> <fn> 8192 14794 3342 <loop> -23 -10 +9 +11 +14 <fe> <fs> <fn> 8192 14828 3390 <loop> +13 -17 -12 +11 <fe> <fs> <fn> 16383 8192 8192 <loop> +28 +23 -27 +22 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000009",
+    "image": "train\\data\\snipastenew\\0003\\sheet_09.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8133 7229 8160 <v> 2 8133 7229 8223 <v> 3 8133 9154 8160 <v> 4 8133 9154 8223 <v> 5 8153 7249 8160 <v> 6 8153 9154 8160 <v> 7 8153 9154 8203 <v> 8 8250 7229 8160 <v> 9 8250 7229 8223 <v> 10 8250 7249 8160 <v> 11 8250 7249 8203 <v> 12 8250 9154 8203 <v> 13 8250 9154 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 1 8 <e> 5 <ln> 2 4 <e> 6 <ln> 2 9 <e> 7 <ln> 3 4 <e> 8 <ln> 3 6 <e> 9 <ln> 4 7 <e> 10 <ln> 4 13 <e> 11 <ln> 5 10 <e> 12 <ln> 6 7 <e> 13 <ln> 7 12 <e> 14 <ln> 8 9 <e> 15 <ln> 8 10 <e> 16 <ln> 9 11 <e> 17 <ln> 9 13 <e> 18 <ln> 10 11 <e> 19 <ln> 11 12 <e> 20 <ln> 12 13 <ee> <fs> <fn> 0 8192 8192 <loop> -2 +1 +5 -7 <fe> <fs> <fn> 8192 0 8192 <loop> +14 -6 -1 +4 <fe> <fs> <fn> 8192 8192 0 <loop> -4 +3 +11 -15 <fe> <fs> <fn> 8192 8192 16383 <loop> +17 -10 -5 +6 <fe> <fs> <fn> 8192 16383 8192 <loop> +7 +9 -12 -8 <fe> <fs> <fn> 8192 16383 8192 <loop> +10 -20 -13 -9 <fe> <fs> <fn> 16383 8192 8192 <loop> -14 +15 +18 -16 <fe> <fs> <fn> 16383 8192 8192 <loop> -17 +16 +19 +20 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000013",
+    "image": "train\\data\\snipastenew\\0003\\sheet_13.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8148 7229 8160 <v> 2 8148 7229 8223 <v> 3 8148 9154 8160 <v> 4 8148 9154 8223 <v> 5 8168 7229 8160 <v> 6 8168 7229 8203 <v> 7 8168 9134 8160 <v> 8 8235 7229 8203 <v> 9 8235 7229 8223 <v> 10 8235 9134 8160 <v> 11 8235 9134 8203 <v> 12 8235 9154 8160 <v> 13 8235 9154 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 2 4 <e> 5 <ln> 2 6 <e> 6 <ln> 2 9 <e> 7 <ln> 3 4 <e> 8 <ln> 3 7 <e> 9 <ln> 3 12 <e> 10 <ln> 4 13 <e> 11 <ln> 5 6 <e> 12 <ln> 6 8 <e> 13 <ln> 7 10 <e> 14 <ln> 8 9 <e> 15 <ln> 8 11 <e> 16 <ln> 9 13 <e> 17 <ln> 10 11 <e> 18 <ln> 10 12 <e> 19 <ln> 11 13 <e> 20 <ln> 12 13 <ee> <fs> <fn> 0 8192 8192 <loop> +1 +4 -7 -2 <fe> <fs> <fn> 8192 0 8192 <loop> +3 +11 -5 -1 <fe> <fs> <fn> 8192 0 8192 <loop> +5 +12 +14 -6 <fe> <fs> <fn> 8192 8192 0 <loop> -18 -13 -8 +9 <fe> <fs> <fn> 8192 8192 16383 <loop> -10 -4 +6 +16 <fe> <fs> <fn> 8192 16383 8192 <loop> -20 -9 +7 +10 <fe> <fs> <fn> 16383 8192 8192 <loop> -14 +15 +19 -16 <fe> <fs> <fn> 16383 8192 8192 <loop> -19 -17 +18 +20 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000067",
+    "image": "train\\data\\snipastenew\\0003\\sheet_67.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8110 2681 8182 <v> 2 8110 2683 8223 <v> 3 8110 4048 8182 <v> 4 8110 4050 8223 <v> 5 8130 2681 8182 <v> 6 8130 2682 8203 <v> 7 8130 2683 8203 <v> 8 8130 4048 8182 <v> 9 8130 4049 8203 <v> 10 8130 4050 8203 <v> 11 8253 2680 8160 <v> 12 8253 2682 8203 <v> 13 8253 2683 8203 <v> 14 8253 4047 8160 <v> 15 8253 4049 8203 <v> 16 8253 4050 8203 <v> 17 8273 2680 8160 <v> 18 8273 2683 8223 <v> 19 8273 4047 8160 <v> 20 8273 4050 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 2 4 <e> 5 <ln> 2 6 <e> 6 <ln> 2 7 <e> 7 <ln> 2 18 <e> 8 <ln> 3 4 <e> 9 <ln> 3 8 <e> 10 <ln> 4 9 <e> 11 <ln> 4 10 <e> 12 <ln> 4 20 <e> 13 <ln> 5 6 <e> 14 <ln> 5 8 <e> 15 <ln> 7 13 <e> 16 <ln> 8 9 <e> 17 <ln> 10 16 <e> 18 <ln> 11 12 <e> 19 <ln> 11 17 <e> 20 <ln> 12 18 <e> 21 <ln> 13 18 <e> 22 <ln> 14 15 <e> 23 <ln> 14 19 <e> 24 <ln> 15 20 <e> 25 <ln> 16 20 <e> 26 <ln> 17 18 <e> 27 <ln> 17 19 <e> 28 <ln> 18 20 <e> 29 <ln> 19 20 <ee> <fs> <fn> 0 8192 8192 <loop> +1 +4 -8 -2 <fe> <fs> <fn> 8192 0 8192 <loop> -7 +6 +15 +21 <fe> <fs> <fn> 8192 13 8650 <loop> -1 +3 +13 -5 <fe> <fs> <fn> 8192 13 8650 <loop> +26 -20 -18 +19 <fe> <fs> <fn> 8192 8192 0 <loop> +2 +9 -14 -3 <fe> <fs> <fn> 8192 8192 16383 <loop> +28 -12 -4 +7 <fe> <fs> <fn> 8192 16370 7733 <loop> +8 +10 -16 -9 <fe> <fs> <fn> 8192 16370 7733 <loop> -29 -23 +22 +24 <fe> <fs> <fn> 8192 16383 8192 <loop> +12 -25 -17 -11 <fe> <fs> <fn> 16383 8192 8192 <loop> -26 +27 +29 -28 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000037",
+    "image": "train\\data\\snipastenew\\0003\\sheet_37.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8130 7590 8160 <v> 2 8130 7590 8223 <v> 3 8130 8793 8160 <v> 4 8130 8793 8223 <v> 5 8151 7610 8160 <v> 6 8151 8773 8160 <v> 7 8253 7590 8160 <v> 8 8253 7590 8223 <v> 9 8253 7610 8160 <v> 10 8253 7610 8203 <v> 11 8253 8773 8160 <v> 12 8253 8773 8203 <v> 13 8253 8793 8160 <v> 14 8253 8793 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 1 7 <e> 5 <ln> 2 4 <e> 6 <ln> 2 8 <e> 7 <ln> 3 4 <e> 8 <ln> 3 6 <e> 9 <ln> 3 13 <e> 10 <ln> 4 14 <e> 11 <ln> 5 9 <e> 12 <ln> 6 11 <e> 13 <ln> 7 8 <e> 14 <ln> 7 9 <e> 15 <ln> 8 10 <e> 16 <ln> 8 14 <e> 17 <ln> 9 10 <e> 18 <ln> 10 12 <e> 19 <ln> 11 12 <e> 20 <ln> 11 13 <e> 21 <ln> 12 14 <e> 22 <ln> 13 14 <ee> <fs> <fn> 0 8192 8192 <loop> +5 -7 -2 +1 <fe> <fs> <fn> 8192 0 8192 <loop> -6 -1 +4 +13 <fe> <fs> <fn> 8192 8192 0 <loop> -4 +3 +11 -14 <fe> <fs> <fn> 8192 8192 0 <loop> +9 -20 -12 -8 <fe> <fs> <fn> 8192 8192 16383 <loop> -10 -5 +6 +16 <fe> <fs> <fn> 8192 16383 8192 <loop> -22 -9 +7 +10 <fe> <fs> <fn> 16383 8192 8192 <loop> -13 +14 +17 -15 <fe> <fs> <fn> 16383 8192 8192 <loop> -16 +15 +18 +21 <fe> <fs> <fn> 16383 8192 8192 <loop> +22 -21 -19 +20 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000053",
+    "image": "train\\data\\snipastenew\\0003\\sheet_53.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8110 5653 8182 <v> 2 8110 5654 8223 <v> 3 8110 7081 8182 <v> 4 8110 7082 8223 <v> 5 8130 5653 8182 <v> 6 8130 5653 8203 <v> 7 8130 5654 8203 <v> 8 8130 7081 8182 <v> 9 8130 7082 8203 <v> 10 8253 5652 8160 <v> 11 8253 5653 8203 <v> 12 8253 5654 8203 <v> 13 8253 7080 8160 <v> 14 8253 7082 8203 <v> 15 8273 5652 8160 <v> 16 8273 5654 8223 <v> 17 8273 7080 8160 <v> 18 8273 7082 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 2 4 <e> 5 <ln> 2 6 <e> 6 <ln> 2 7 <e> 7 <ln> 2 16 <e> 8 <ln> 3 4 <e> 9 <ln> 3 8 <e> 10 <ln> 4 9 <e> 11 <ln> 4 18 <e> 12 <ln> 5 6 <e> 13 <ln> 5 8 <e> 14 <ln> 7 12 <e> 15 <ln> 8 9 <e> 16 <ln> 9 14 <e> 17 <ln> 10 11 <e> 18 <ln> 10 15 <e> 19 <ln> 11 16 <e> 20 <ln> 12 16 <e> 21 <ln> 13 14 <e> 22 <ln> 13 17 <e> 23 <ln> 14 18 <e> 24 <ln> 15 16 <e> 25 <ln> 15 17 <e> 26 <ln> 16 18 <e> 27 <ln> 17 18 <ee> <fs> <fn> 0 8192 8192 <loop> -8 -2 +1 +4 <fe> <fs> <fn> 8192 0 8192 <loop> -7 +6 +14 +20 <fe> <fs> <fn> 8192 3 8429 <loop> -1 +3 +12 -5 <fe> <fs> <fn> 8192 3 8429 <loop> +24 -19 -17 +18 <fe> <fs> <fn> 8192 8192 0 <loop> +2 +9 -13 -3 <fe> <fs> <fn> 8192 8192 16383 <loop> -4 +7 +26 -11 <fe> <fs> <fn> 8192 16380 7954 <loop> +8 +10 -15 -9 <fe> <fs> <fn> 8192 16380 7954 <loop> -27 -22 +21 +23 <fe> <fs> <fn> 8192 16383 8192 <loop> +11 -23 -16 -10 <fe> <fs> <fn> 16383 8192 8192 <loop> +27 -26 -24 +25 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000050",
+    "image": "train\\data\\snipastenew\\0003\\sheet_50.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8156 7707 8161 <v> 2 8156 7707 8222 <v> 3 8156 8676 8161 <v> 4 8156 8676 8222 <v> 5 8157 7728 8161 <v> 6 8157 7728 8202 <v> 7 8157 8655 8161 <v> 8 8157 8655 8202 <v> 9 8200 7727 8161 <v> 10 8200 8656 8161 <v> 11 8220 7706 8161 <v> 12 8220 7706 8222 <v> 13 8220 8677 8161 <v> 14 8220 8677 8222 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 5 <e> 3 <ln> 1 11 <e> 4 <ln> 2 6 <e> 5 <ln> 2 12 <e> 6 <ln> 3 4 <e> 7 <ln> 3 7 <e> 8 <ln> 3 13 <e> 9 <ln> 4 8 <e> 10 <ln> 4 14 <e> 11 <ln> 5 6 <e> 12 <ln> 5 9 <e> 13 <ln> 7 8 <e> 14 <ln> 7 10 <e> 15 <ln> 9 11 <e> 16 <ln> 10 13 <e> 17 <ln> 11 12 <e> 18 <ln> 13 14 <e> 19 <ac> 2 8163 8191 8222 4 <e> 20 <ac> 9 8206 8191 8161 10 <e> 21 <ac> 11 8226 8191 8161 13 <e> 22 <ac> 12 8226 8191 8222 14 <ee> <fs> <fn> 3 7970 8192 <loop> -6 +7 +13 -9 <fe> <fs> <fn> 3 8404 8192 <loop> +1 +4 -11 -2 <fe> <fs> <fn> 7970 16380 8192 <loop> -8 +6 +10 -18 <fe> <fs> <fn> 7979 3 8192 <loop> +17 -5 -1 +3 <fe> <fs> <fn> 8192 8192 0 <loop> -3 +2 +12 +15 <fe> <fs> <fn> 8192 8192 0 <loop> +8 -16 -14 -7 <fe> <fs> <fn> 8192 8192 0 <loop> -21 -15 +20 +16 <fe> <fs> <fn> 8192 8192 16383 <loop> +22 -10 -19 +5 <fe> <fs> <fn> 16383 8192 8192 <loop> +18 -22 -17 +21 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000081",
+    "image": "train\\data\\snipastenew\\0003\\sheet_81.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8110 7840 8182 <v> 2 8110 7840 8223 <v> 3 8110 8523 8160 <v> 4 8110 8523 8182 <v> 5 8110 8543 8160 <v> 6 8110 8543 8182 <v> 7 8110 8543 8223 <v> 8 8130 7840 8182 <v> 9 8130 7840 8203 <v> 10 8130 8543 8182 <v> 11 8253 7840 8160 <v> 12 8253 7840 8203 <v> 13 8253 8523 8160 <v> 14 8273 7840 8160 <v> 15 8273 7840 8223 <v> 16 8273 8543 8160 <v> 17 8273 8543 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 4 <e> 3 <ln> 1 8 <e> 4 <ln> 2 7 <e> 5 <ln> 2 9 <e> 6 <ln> 2 15 <e> 7 <ln> 3 4 <e> 8 <ln> 3 5 <e> 9 <ln> 3 13 <e> 10 <ln> 4 6 <e> 11 <ln> 5 6 <e> 12 <ln> 5 16 <e> 13 <ln> 6 7 <e> 14 <ln> 6 10 <e> 15 <ln> 7 17 <e> 16 <ln> 8 9 <e> 17 <ln> 8 10 <e> 18 <ln> 9 12 <e> 19 <ln> 11 12 <e> 20 <ln> 11 14 <e> 21 <ln> 12 15 <e> 22 <ln> 13 16 <e> 23 <ln> 14 15 <e> 24 <ln> 14 16 <e> 25 <ln> 15 17 <e> 26 <ln> 16 17 <ee> <fs> <fn> 0 8192 8192 <loop> -10 -2 +1 +4 -13 <fe> <fs> <fn> 0 8192 8192 <loop> -8 +7 +10 -11 <fe> <fs> <fn> 8192 0 8192 <loop> +3 +16 -5 -1 <fe> <fs> <fn> 8192 0 8192 <loop> +5 +18 +21 -6 <fe> <fs> <fn> 8192 0 8192 <loop> -21 -19 +20 +23 <fe> <fs> <fn> 8192 8192 0 <loop> +14 -17 -3 +2 +10 <fe> <fs> <fn> 8192 8192 0 <loop> -22 -9 +8 +12 <fe> <fs> <fn> 8192 8192 16383 <loop> +25 -15 -4 +6 <fe> <fs> <fn> 8192 16383 8192 <loop> -26 -12 +11 +13 +15 <fe> <fs> <fn> 16383 8192 8192 <loop> -23 +24 +26 -25 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000048",
+    "image": "train\\data\\snipastenew\\0003\\sheet_48.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8138 7523 8215 <v> 2 8138 7529 8152 <v> 3 8138 8854 8152 <v> 4 8138 8860 8215 <v> 5 8158 7550 8154 <v> 6 8158 8834 8154 <v> 7 8245 7523 8215 <v> 8 8245 7529 8152 <v> 9 8245 7545 8196 <v> 10 8245 7550 8154 <v> 11 8245 8834 8154 <v> 12 8245 8838 8196 <v> 13 8245 8854 8152 <v> 14 8245 8860 8215 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 7 <e> 3 <ln> 2 5 <e> 4 <ln> 2 8 <e> 5 <ln> 3 4 <e> 6 <ln> 3 6 <e> 7 <ln> 3 13 <e> 8 <ln> 4 14 <e> 9 <ln> 5 10 <e> 10 <ln> 6 11 <e> 11 <ln> 7 8 <e> 12 <ln> 7 9 <e> 13 <ln> 8 10 <e> 14 <ln> 9 10 <e> 15 <ln> 11 12 <e> 16 <ln> 11 13 <e> 17 <ln> 12 14 <e> 18 <ln> 13 14 <e> 19 <ac> 1 8138 8192 8230 4 <e> 20 <ac> 2 8138 8192 8167 3 <e> 21 <ac> 7 8245 8192 8230 14 <e> 22 <ac> 9 8245 8192 8210 12 <ee> <fs> <fn> 0 8192 8192 <loop> -20 -1 +19 -5 <fe> <fs> <fn> 8192 42 7364 <loop> +1 +4 -11 -2 <fe> <fs> <fn> 8192 7413 37 <loop> +7 -16 -10 -6 <fe> <fs> <fn> 8192 8192 16383 <loop> -19 +2 +21 -8 <fe> <fs> <fn> 8192 9019 42 <loop> -4 +3 +9 -13 <fe> <fs> <fn> 8192 16346 7413 <loop> +8 -18 -7 +5 <fe> <fs> <fn> 16383 8192 8192 <loop> +11 +13 -14 -12 <fe> <fs> <fn> 16383 8192 8192 <loop> -21 +12 +22 +17 <fe> <fs> <fn> 16383 8192 8192 <loop> +18 -17 -15 +16 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000002",
+    "image": "train\\data\\snipastenew\\0003\\sheet_02.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 7767 8133 8160 <v> 2 7767 8133 8223 <v> 3 7767 8153 8160 <v> 4 7767 8153 8203 <v> 5 7767 8250 8203 <v> 6 7767 8250 8223 <v> 7 8596 8153 8160 <v> 8 8596 8250 8160 <v> 9 8596 8250 8203 <v> 10 8616 8133 8160 <v> 11 8616 8133 8223 <v> 12 8616 8250 8160 <v> 13 8616 8250 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 10 <e> 4 <ln> 2 4 <e> 5 <ln> 2 6 <e> 6 <ln> 2 11 <e> 7 <ln> 3 4 <e> 8 <ln> 4 5 <e> 9 <ln> 5 6 <e> 10 <ln> 5 9 <e> 11 <ln> 6 13 <e> 12 <ln> 7 8 <e> 13 <ln> 7 10 <e> 14 <ln> 8 9 <e> 15 <ln> 8 12 <e> 16 <ln> 9 13 <e> 17 <ln> 10 11 <e> 18 <ln> 10 12 <e> 19 <ln> 11 13 <e> 20 <ln> 12 13 <ee> <fs> <fn> 0 8192 8192 <loop> +4 -7 -2 +1 <fe> <fs> <fn> 0 8192 8192 <loop> -9 -8 -4 +5 <fe> <fs> <fn> 8192 0 8192 <loop> -1 +3 +17 -6 <fe> <fs> <fn> 8192 8192 0 <loop> -13 +12 +15 -18 <fe> <fs> <fn> 8192 8192 16383 <loop> -5 +6 +19 -11 <fe> <fs> <fn> 8192 16383 8192 <loop> -16 -10 +9 +11 <fe> <fs> <fn> 8192 16383 8192 <loop> -15 +14 +16 -20 <fe> <fs> <fn> 16383 8192 8192 <loop> +20 -19 -17 +18 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000041",
+    "image": "train\\data\\snipastenew\\0003\\sheet_41.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8150 7368 8202 <v> 2 8150 7368 8222 <v> 3 8150 7386 8222 <v> 4 8151 9012 8202 <v> 5 8151 9012 8222 <v> 6 8171 7385 8222 <v> 7 8194 9014 8161 <v> 8 8194 9014 8202 <v> 9 8195 7420 8161 <v> 10 8195 7420 8207 <v> 11 8199 7406 8202 <v> 12 8214 9015 8161 <v> 13 8214 9015 8222 <v> 14 8216 7419 8161 <v> 15 8216 7419 8222 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 11 <e> 3 <ln> 2 3 <e> 4 <ln> 2 6 <e> 5 <ln> 3 6 <e> 6 <ln> 4 5 <e> 7 <ln> 4 8 <e> 8 <ln> 5 13 <e> 9 <ln> 6 15 <e> 10 <ln> 7 8 <e> 11 <ln> 7 12 <e> 12 <ln> 8 13 <e> 13 <ln> 9 10 <e> 14 <ln> 9 14 <e> 15 <ln> 10 15 <e> 16 <ln> 11 15 <e> 17 <ln> 12 13 <e> 18 <ln> 14 15 <e> 19 <ac> 3 8169 8199 8222 5 <e> 20 <ac> 7 8212 8217 8161 9 <e> 21 <ac> 12 8233 8217 8161 14 <e> 22 <ac> 13 8233 8217 8222 15 <ee> <fs> <fn> 7823 16375 8192 <loop> -17 -11 +10 +12 <fe> <fs> <fn> 7831 8 8192 <loop> +18 -15 -13 +14 <fe> <fs> <fn> 7831 16375 8192 <loop> +8 -12 -7 +6 <fe> <fs> <fn> 8192 8192 0 <loop> +21 -14 -20 +11 <fe> <fs> <fn> 8192 8192 16383 <loop> +4 -5 -3 <fe> <fs> <fn> 8192 8192 16383 <loop> +9 -22 -8 -19 +5 <fe> <fs> <fn> 13213 1720 8192 <loop> -9 -4 -1 +2 +16 <fe> <fs> <fn> 16383 8200 8192 <loop> +17 +22 -18 -21 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000042",
+    "image": "train\\data\\snipastenew\\0003\\sheet_42.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8151 7406 8202 <v> 2 8151 7406 8222 <v> 3 8151 8977 8161 <v> 4 8151 8977 8222 <v> 5 8152 8956 8161 <v> 6 8152 8956 8202 <v> 7 8194 7404 8161 <v> 8 8194 7404 8202 <v> 9 8195 8958 8161 <v> 10 8214 7403 8161 <v> 11 8214 7403 8222 <v> 12 8214 8980 8161 <v> 13 8214 8980 8222 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 8 <e> 3 <ln> 2 11 <e> 4 <ln> 3 4 <e> 5 <ln> 3 5 <e> 6 <ln> 3 12 <e> 7 <ln> 4 6 <e> 8 <ln> 4 13 <e> 9 <ln> 5 6 <e> 10 <ln> 5 9 <e> 11 <ln> 7 8 <e> 12 <ln> 7 10 <e> 13 <ln> 8 11 <e> 14 <ln> 9 12 <e> 15 <ln> 10 11 <e> 16 <ln> 12 13 <e> 17 <ac> 2 8168 8192 8222 4 <e> 18 <ac> 7 8211 8181 8161 9 <e> 19 <ac> 10 8232 8191 8161 12 <e> 20 <ac> 11 8232 8191 8222 13 <ee> <fs> <fn> 8 7839 8192 <loop> +5 +9 -7 -4 <fe> <fs> <fn> 7823 8 8192 <loop> -1 +2 +13 -3 <fe> <fs> <fn> 7831 8 8192 <loop> -13 -11 +12 +15 <fe> <fs> <fn> 7839 16375 8192 <loop> -6 +4 +8 -16 <fe> <fs> <fn> 8192 8192 0 <loop> -14 -10 -5 +6 <fe> <fs> <fn> 8192 8192 0 <loop> -12 +18 +14 -19 <fe> <fs> <fn> 8192 8192 16383 <loop> +3 +20 -8 -17 <fe> <fs> <fn> 16383 8192 8192 <loop> +16 -20 -15 +19 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000044",
+    "image": "train\\data\\snipastenew\\0003\\sheet_44.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8150 7363 8161 <v> 2 8150 7363 8222 <v> 3 8150 9020 8202 <v> 4 8150 9020 8222 <v> 5 8151 7384 8161 <v> 6 8151 7384 8202 <v> 7 8193 9022 8161 <v> 8 8193 9022 8202 <v> 9 8194 7382 8161 <v> 10 8207 7361 8161 <v> 11 8207 7361 8222 <v> 12 8213 7360 8161 <v> 13 8213 7360 8222 <v> 14 8213 9023 8161 <v> 15 8213 9023 8222 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 5 <e> 3 <ln> 1 10 <e> 4 <ln> 2 6 <e> 5 <ln> 2 11 <e> 6 <ln> 3 4 <e> 7 <ln> 3 8 <e> 8 <ln> 4 15 <e> 9 <ln> 5 6 <e> 10 <ln> 5 9 <e> 11 <ln> 7 8 <e> 12 <ln> 7 14 <e> 13 <ln> 8 15 <e> 14 <ln> 9 12 <e> 15 <ln> 10 11 <e> 16 <ln> 10 12 <e> 17 <ln> 11 13 <e> 18 <ln> 12 13 <e> 19 <ln> 14 15 <e> 20 <ac> 2 8169 8191 8222 4 <e> 21 <ac> 7 8212 8202 8161 9 <e> 22 <ac> 12 8233 8191 8161 14 <e> 23 <ac> 13 8232 8191 8222 15 <ee> <fs> <fn> 8 8560 8192 <loop> +1 +4 -9 -2 <fe> <fs> <fn> 7815 16374 8192 <loop> +8 -13 -7 +6 <fe> <fs> <fn> 7815 16374 8192 <loop> -19 -12 +11 +13 <fe> <fs> <fn> 7823 8 8192 <loop> +3 +15 -5 -1 <fe> <fs> <fn> 7823 8 8192 <loop> +16 +18 -17 -15 <fe> <fs> <fn> 8192 8192 0 <loop> -16 -3 +2 +10 +14 <fe> <fs> <fn> 8192 8192 0 <loop> -22 -14 -21 +12 <fe> <fs> <fn> 8192 8192 16383 <loop> -20 +5 +17 +23 -8 <fe> <fs> <fn> 16383 8192 8192 <loop> +19 -23 -18 +22 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000033",
+    "image": "train\\data\\snipastenew\\0003\\sheet_33.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8130 7744 8160 <v> 2 8130 7744 8223 <v> 3 8130 8639 8160 <v> 4 8130 8639 8223 <v> 5 8151 7764 8160 <v> 6 8151 8619 8160 <v> 7 8253 7744 8160 <v> 8 8253 7744 8223 <v> 9 8253 7764 8160 <v> 10 8253 7764 8203 <v> 11 8253 8619 8160 <v> 12 8253 8619 8203 <v> 13 8253 8639 8160 <v> 14 8253 8639 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 1 7 <e> 5 <ln> 2 4 <e> 6 <ln> 2 8 <e> 7 <ln> 3 4 <e> 8 <ln> 3 6 <e> 9 <ln> 3 13 <e> 10 <ln> 4 14 <e> 11 <ln> 5 9 <e> 12 <ln> 6 11 <e> 13 <ln> 7 8 <e> 14 <ln> 7 9 <e> 15 <ln> 8 10 <e> 16 <ln> 8 14 <e> 17 <ln> 9 10 <e> 18 <ln> 10 12 <e> 19 <ln> 11 12 <e> 20 <ln> 11 13 <e> 21 <ln> 12 14 <e> 22 <ln> 13 14 <ee> <fs> <fn> 0 8192 8192 <loop> +5 -7 -2 +1 <fe> <fs> <fn> 8192 0 8192 <loop> -6 -1 +4 +13 <fe> <fs> <fn> 8192 8192 0 <loop> -4 +3 +11 -14 <fe> <fs> <fn> 8192 8192 0 <loop> +9 -20 -12 -8 <fe> <fs> <fn> 8192 8192 16383 <loop> -10 -5 +6 +16 <fe> <fs> <fn> 8192 16383 8192 <loop> -22 -9 +7 +10 <fe> <fs> <fn> 16383 8192 8192 <loop> -13 +14 +17 -15 <fe> <fs> <fn> 16383 8192 8192 <loop> -16 +15 +18 +21 <fe> <fs> <fn> 16383 8192 8192 <loop> +22 -21 -19 +20 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000024",
+    "image": "train\\data\\snipastenew\\0003\\sheet_24.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8007 7255 8160 <v> 2 8007 7255 8223 <v> 3 8007 9128 8160 <v> 4 8007 9128 8166 <v> 5 8007 9128 8223 <v> 6 8027 7255 8160 <v> 7 8027 7255 8203 <v> 8 8027 9108 8160 <v> 9 8212 9108 8160 <v> 10 8212 9128 8160 <v> 11 8376 7255 8203 <v> 12 8376 7255 8223 <v> 13 8376 9108 8166 <v> 14 8376 9108 8203 <v> 15 8376 9128 8166 <v> 16 8376 9128 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 6 <e> 4 <ln> 2 5 <e> 5 <ln> 2 7 <e> 6 <ln> 2 12 <e> 7 <ln> 3 4 <e> 8 <ln> 3 8 <e> 9 <ln> 3 10 <e> 10 <ln> 4 5 <e> 11 <ln> 4 15 <e> 12 <ln> 5 16 <e> 13 <ln> 6 7 <e> 14 <ln> 7 11 <e> 15 <ln> 8 9 <e> 16 <ln> 9 10 <e> 17 <ln> 9 13 <e> 18 <ln> 10 15 <e> 19 <ln> 11 12 <e> 20 <ln> 11 14 <e> 21 <ln> 12 16 <e> 22 <ln> 13 14 <e> 23 <ln> 13 15 <e> 24 <ln> 14 16 <e> 25 <ln> 15 16 <ee> <fs> <fn> 0 8192 8192 <loop> +4 -10 -7 -2 +1 <fe> <fs> <fn> 8192 0 8192 <loop> -1 +3 +13 -5 <fe> <fs> <fn> 8192 0 8192 <loop> -6 +5 +14 +19 <fe> <fs> <fn> 8192 8192 0 <loop> +9 -16 -15 -8 <fe> <fs> <fn> 8192 8192 16383 <loop> +21 -12 -4 +6 <fe> <fs> <fn> 8192 16383 8192 <loop> +11 -18 -9 +7 <fe> <fs> <fn> 8192 16383 8192 <loop> +10 +12 -25 -11 <fe> <fs> <fn> 8503 8192 6 <loop> +18 -23 -17 +16 <fe> <fs> <fn> 16383 8192 8192 <loop> -21 -19 +20 +24 <fe> <fs> <fn> 16383 8192 8192 <loop> +25 -24 -22 +23 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000019",
+    "image": "train\\data\\snipastenew\\0003\\sheet_19.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 7430 8148 8160 <v> 2 7430 8148 8217 <v> 3 7430 8148 8223 <v> 4 7430 8235 8160 <v> 5 7430 8235 8217 <v> 6 7430 8235 8223 <v> 7 7450 8168 8160 <v> 8 7450 8235 8160 <v> 9 7450 8235 8203 <v> 10 8933 8168 8160 <v> 11 8933 8235 8160 <v> 12 8933 8235 8203 <v> 13 8953 8148 8160 <v> 14 8953 8148 8223 <v> 15 8953 8235 8160 <v> 16 8953 8235 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 4 <e> 3 <ln> 1 7 <e> 4 <ln> 1 13 <e> 5 <ln> 2 3 <e> 6 <ln> 2 5 <e> 7 <ln> 3 6 <e> 8 <ln> 3 14 <e> 9 <ln> 4 5 <e> 10 <ln> 4 8 <e> 11 <ln> 5 6 <e> 12 <ln> 6 9 <e> 13 <ln> 6 16 <e> 14 <ln> 7 8 <e> 15 <ln> 8 9 <e> 16 <ln> 9 12 <e> 17 <ln> 10 11 <e> 18 <ln> 10 13 <e> 19 <ln> 11 12 <e> 20 <ln> 11 15 <e> 21 <ln> 12 16 <e> 22 <ln> 13 14 <e> 23 <ln> 13 15 <e> 24 <ln> 14 16 <e> 25 <ln> 15 16 <ee> <fs> <fn> 0 8192 8192 <loop> -2 +1 +6 -9 <fe> <fs> <fn> 0 8192 8192 <loop> -6 +5 +7 -11 <fe> <fs> <fn> 8192 0 8192 <loop> +22 -8 -5 -1 +4 <fe> <fs> <fn> 8192 8192 0 <loop> +2 +10 -14 -3 <fe> <fs> <fn> 8192 8192 0 <loop> -23 -18 +17 +20 <fe> <fs> <fn> 8192 8192 16383 <loop> -13 -7 +8 +24 <fe> <fs> <fn> 8192 16383 8192 <loop> +9 +11 +12 -15 -10 <fe> <fs> <fn> 8192 16383 8192 <loop> +13 -21 -16 -12 <fe> <fs> <fn> 8192 16383 8192 <loop> -25 -20 +19 +21 <fe> <fs> <fn> 16383 8192 8192 <loop> -24 -22 +23 +25 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000046",
+    "image": "train\\data\\snipastenew\\0003\\sheet_46.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8138 6889 8273 <v> 2 8138 6895 8209 <v> 3 8138 8191 8209 <v> 4 8138 8194 8273 <v> 5 8138 9482 8096 <v> 6 8138 9494 8158 <v> 7 8158 6916 8211 <v> 8 8158 9462 8100 <v> 9 8245 6889 8273 <v> 10 8245 6895 8209 <v> 11 8245 6912 8253 <v> 12 8245 6916 8211 <v> 13 8245 8193 8252 <v> 14 8245 8194 8273 <v> 15 8245 9462 8100 <v> 16 8245 9470 8141 <v> 17 8245 9482 8096 <v> 18 8245 9494 8158 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 9 <e> 3 <ln> 2 7 <e> 4 <ln> 2 10 <e> 5 <ln> 3 4 <e> 6 <ln> 4 14 <e> 7 <ln> 5 6 <e> 8 <ln> 5 8 <e> 9 <ln> 5 17 <e> 10 <ln> 6 18 <e> 11 <ln> 7 12 <e> 12 <ln> 8 15 <e> 13 <ln> 9 10 <e> 14 <ln> 9 11 <e> 15 <ln> 10 12 <e> 16 <ln> 11 12 <e> 17 <ln> 13 14 <e> 18 <ln> 15 16 <e> 19 <ln> 15 17 <e> 20 <ln> 16 18 <e> 21 <ln> 17 18 <e> 22 <ac> 1 8138 7542 8287 4 <e> 23 <ac> 2 8138 7543 8223 3 <e> 24 <ac> 3 8138 8838 8167 5 <e> 25 <ac> 4 8138 8845 8230 6 <e> 26 <ac> 9 8245 7542 8287 14 <e> 27 <ac> 11 8245 7552 8266 13 <e> 28 <ac> 13 8245 8833 8210 16 <e> 29 <ac> 14 8245 8845 8230 18 <ee> <fs> <fn> 0 8192 8192 <loop> -5 -23 -1 +22 <fe> <fs> <fn> 0 8192 8192 <loop> +25 -7 -24 +5 <fe> <fs> <fn> 8192 42 7364 <loop> +1 +4 -13 -2 <fe> <fs> <fn> 8192 6669 143 <loop> -19 -12 -8 +9 <fe> <fs> <fn> 8192 8192 16383 <loop> -6 -22 +2 +26 <fe> <fs> <fn> 8192 8912 16351 <loop> +29 -10 -25 +6 <fe> <fs> <fn> 8192 9019 42 <loop> +3 +11 -15 -4 <fe> <fs> <fn> 8192 16240 6669 <loop> +10 -21 -9 +7 <fe> <fs> <fn> 16383 8192 8192 <loop> +15 -16 -14 +13 <fe> <fs> <fn> 16383 8192 8192 <loop> +14 +27 +17 -26 <fe> <fs> <fn> 16383 8192 8192 <loop> -17 +28 +20 -29 <fe> <fs> <fn> 16383 8192 8192 <loop> -20 -18 +19 +21 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000068",
+    "image": "train\\data\\snipastenew\\0003\\sheet_68.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8110 4063 8182 <v> 2 8110 4066 8223 <v> 3 8110 5429 8182 <v> 4 8110 5429 8223 <v> 5 8130 4063 8182 <v> 6 8130 4064 8203 <v> 7 8130 4066 8203 <v> 8 8130 5429 8182 <v> 9 8130 5429 8203 <v> 10 8253 4062 8160 <v> 11 8253 4064 8203 <v> 12 8253 4066 8203 <v> 13 8253 5429 8160 <v> 14 8253 5429 8203 <v> 15 8273 4062 8160 <v> 16 8273 4066 8223 <v> 17 8273 5429 8160 <v> 18 8273 5429 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 2 4 <e> 5 <ln> 2 6 <e> 6 <ln> 2 7 <e> 7 <ln> 2 16 <e> 8 <ln> 3 4 <e> 9 <ln> 3 8 <e> 10 <ln> 4 9 <e> 11 <ln> 4 18 <e> 12 <ln> 5 6 <e> 13 <ln> 5 8 <e> 14 <ln> 7 12 <e> 15 <ln> 8 9 <e> 16 <ln> 9 14 <e> 17 <ln> 10 11 <e> 18 <ln> 10 15 <e> 19 <ln> 11 16 <e> 20 <ln> 12 16 <e> 21 <ln> 13 14 <e> 22 <ln> 13 17 <e> 23 <ln> 14 18 <e> 24 <ln> 15 16 <e> 25 <ln> 15 17 <e> 26 <ln> 16 18 <e> 27 <ln> 17 18 <ee> <fs> <fn> 0 8192 8192 <loop> +1 +4 -8 -2 <fe> <fs> <fn> 8192 0 8192 <loop> -7 +6 +14 +20 <fe> <fs> <fn> 8192 13 8650 <loop> -1 +3 +12 -5 <fe> <fs> <fn> 8192 13 8650 <loop> +24 -19 -17 +18 <fe> <fs> <fn> 8192 8192 0 <loop> +2 +9 -13 -3 <fe> <fs> <fn> 8192 8192 16383 <loop> +26 -11 -4 +7 <fe> <fs> <fn> 8192 16383 8175 <loop> +8 +10 -15 -9 <fe> <fs> <fn> 8192 16383 8175 <loop> -27 -22 +21 +23 <fe> <fs> <fn> 8192 16383 8192 <loop> +11 -23 -16 -10 <fe> <fs> <fn> 16383 8192 8192 <loop> -24 +25 +27 -26 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000008",
+    "image": "train\\data\\snipastenew\\0003\\sheet_08.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8133 7408 8160 <v> 2 8133 7408 8223 <v> 3 8133 8975 8160 <v> 4 8133 8975 8223 <v> 5 8153 7408 8160 <v> 6 8153 7408 8203 <v> 7 8153 8954 8160 <v> 8 8250 7408 8203 <v> 9 8250 7408 8223 <v> 10 8250 8954 8160 <v> 11 8250 8954 8203 <v> 12 8250 8975 8160 <v> 13 8250 8975 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 2 4 <e> 5 <ln> 2 6 <e> 6 <ln> 2 9 <e> 7 <ln> 3 4 <e> 8 <ln> 3 7 <e> 9 <ln> 3 12 <e> 10 <ln> 4 13 <e> 11 <ln> 5 6 <e> 12 <ln> 6 8 <e> 13 <ln> 7 10 <e> 14 <ln> 8 9 <e> 15 <ln> 8 11 <e> 16 <ln> 9 13 <e> 17 <ln> 10 11 <e> 18 <ln> 10 12 <e> 19 <ln> 11 13 <e> 20 <ln> 12 13 <ee> <fs> <fn> 0 8192 8192 <loop> +1 +4 -7 -2 <fe> <fs> <fn> 8192 0 8192 <loop> +3 +11 -5 -1 <fe> <fs> <fn> 8192 0 8192 <loop> +5 +12 +14 -6 <fe> <fs> <fn> 8192 8192 0 <loop> -18 -13 -8 +9 <fe> <fs> <fn> 8192 8192 16383 <loop> +16 -10 -4 +6 <fe> <fs> <fn> 8192 16383 8192 <loop> -9 +7 +10 -20 <fe> <fs> <fn> 16383 8192 8192 <loop> -14 +15 +19 -16 <fe> <fs> <fn> 16383 8192 8192 <loop> -19 -17 +18 +20 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000035",
+    "image": "train\\data\\snipastenew\\0003\\sheet_35.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8130 7583 8160 <v> 2 8130 7583 8223 <v> 3 8130 8800 8160 <v> 4 8130 8800 8223 <v> 5 8151 7603 8160 <v> 6 8151 8780 8160 <v> 7 8253 7583 8160 <v> 8 8253 7583 8223 <v> 9 8253 7603 8160 <v> 10 8253 7603 8203 <v> 11 8253 8780 8160 <v> 12 8253 8780 8203 <v> 13 8253 8800 8160 <v> 14 8253 8800 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 1 7 <e> 5 <ln> 2 4 <e> 6 <ln> 2 8 <e> 7 <ln> 3 4 <e> 8 <ln> 3 6 <e> 9 <ln> 3 13 <e> 10 <ln> 4 14 <e> 11 <ln> 5 9 <e> 12 <ln> 6 11 <e> 13 <ln> 7 8 <e> 14 <ln> 7 9 <e> 15 <ln> 8 10 <e> 16 <ln> 8 14 <e> 17 <ln> 9 10 <e> 18 <ln> 10 12 <e> 19 <ln> 11 12 <e> 20 <ln> 11 13 <e> 21 <ln> 12 14 <e> 22 <ln> 13 14 <ee> <fs> <fn> 0 8192 8192 <loop> +5 -7 -2 +1 <fe> <fs> <fn> 8192 0 8232 <loop> -6 -1 +4 +13 <fe> <fs> <fn> 8192 8151 0 <loop> -4 +3 +11 -14 <fe> <fs> <fn> 8192 8192 0 <loop> +9 -20 -12 -8 <fe> <fs> <fn> 8192 8192 16383 <loop> -10 -5 +6 +16 <fe> <fs> <fn> 8192 16383 8192 <loop> -22 -9 +7 +10 <fe> <fs> <fn> 16383 8192 8192 <loop> -13 +14 +17 -15 <fe> <fs> <fn> 16383 8192 8192 <loop> -16 +15 +18 +21 <fe> <fs> <fn> 16383 8192 8192 <loop> +22 -21 -19 +20 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000069",
+    "image": "train\\data\\snipastenew\\0003\\sheet_69.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8110 5445 8182 <v> 2 8110 5445 8223 <v> 3 8110 7119 8182 <v> 4 8110 7119 8223 <v> 5 8130 5445 8182 <v> 6 8130 5445 8203 <v> 7 8130 7119 8182 <v> 8 8130 7119 8203 <v> 9 8253 5445 8160 <v> 10 8253 5445 8203 <v> 11 8253 7119 8160 <v> 12 8253 7119 8203 <v> 13 8273 5445 8160 <v> 14 8273 5445 8223 <v> 15 8273 7119 8160 <v> 16 8273 7119 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 2 4 <e> 5 <ln> 2 6 <e> 6 <ln> 2 14 <e> 7 <ln> 3 4 <e> 8 <ln> 3 7 <e> 9 <ln> 4 8 <e> 10 <ln> 4 16 <e> 11 <ln> 5 6 <e> 12 <ln> 5 7 <e> 13 <ln> 6 10 <e> 14 <ln> 7 8 <e> 15 <ln> 8 12 <e> 16 <ln> 9 10 <e> 17 <ln> 9 13 <e> 18 <ln> 10 14 <e> 19 <ln> 11 12 <e> 20 <ln> 11 15 <e> 21 <ln> 12 16 <e> 22 <ln> 13 14 <e> 23 <ln> 13 15 <e> 24 <ln> 14 16 <e> 25 <ln> 15 16 <ee> <fs> <fn> 0 8192 8192 <loop> -7 -2 +1 +4 <fe> <fs> <fn> 8192 0 8192 <loop> -6 +5 +13 +18 <fe> <fs> <fn> 8192 0 8208 <loop> -1 +3 +11 -5 <fe> <fs> <fn> 8192 0 8208 <loop> +22 -18 -16 +17 <fe> <fs> <fn> 8192 8192 0 <loop> +2 +8 -12 -3 <fe> <fs> <fn> 8192 8192 16383 <loop> -4 +6 +24 -10 <fe> <fs> <fn> 8192 16383 8175 <loop> +7 +9 -14 -8 <fe> <fs> <fn> 8192 16383 8175 <loop> -25 -20 +19 +21 <fe> <fs> <fn> 8192 16383 8192 <loop> +10 -21 -15 -9 <fe> <fs> <fn> 16383 8192 8192 <loop> +25 -24 -22 +23 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000003",
+    "image": "train\\data\\snipastenew\\0003\\sheet_03.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 7920 8133 8160 <v> 2 7920 8133 8217 <v> 3 7920 8133 8223 <v> 4 7920 8250 8160 <v> 5 7920 8250 8217 <v> 6 7920 8250 8223 <v> 7 7941 8153 8160 <v> 8 7941 8250 8160 <v> 9 7941 8250 8203 <v> 10 8463 8133 8160 <v> 11 8463 8133 8223 <v> 12 8463 8153 8160 <v> 13 8463 8153 8203 <v> 14 8463 8250 8203 <v> 15 8463 8250 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 4 <e> 3 <ln> 1 7 <e> 4 <ln> 1 10 <e> 5 <ln> 2 3 <e> 6 <ln> 2 5 <e> 7 <ln> 3 6 <e> 8 <ln> 3 11 <e> 9 <ln> 4 5 <e> 10 <ln> 4 8 <e> 11 <ln> 5 6 <e> 12 <ln> 6 9 <e> 13 <ln> 6 15 <e> 14 <ln> 7 8 <e> 15 <ln> 8 9 <e> 16 <ln> 9 14 <e> 17 <ln> 10 11 <e> 18 <ln> 10 12 <e> 19 <ln> 11 13 <e> 20 <ln> 11 15 <e> 21 <ln> 12 13 <e> 22 <ln> 13 14 <e> 23 <ln> 14 15 <ee> <fs> <fn> 0 8192 8192 <loop> -9 -2 +1 +6 <fe> <fs> <fn> 0 8192 8192 <loop> -11 -6 +5 +7 <fe> <fs> <fn> 8192 0 8192 <loop> -8 -5 -1 +4 +17 <fe> <fs> <fn> 8192 8192 0 <loop> +2 +10 -14 -3 <fe> <fs> <fn> 8192 8192 16383 <loop> -7 +8 +20 -13 <fe> <fs> <fn> 8192 16383 8192 <loop> +9 +11 +12 -15 -10 <fe> <fs> <fn> 8192 16383 8192 <loop> +13 -23 -16 -12 <fe> <fs> <fn> 16383 8192 8192 <loop> -17 +18 +21 -19 <fe> <fs> <fn> 16383 8192 8192 <loop> -20 +19 +22 +23 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000017",
+    "image": "train\\data\\snipastenew\\0003\\sheet_17.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8156 7437 8160 <v> 2 8156 7437 8223 <v> 3 8156 8898 8160 <v> 4 8156 8933 8205 <v> 5 8156 8933 8223 <v> 6 8156 8946 8223 <v> 7 8172 8946 8203 <v> 8 8176 7457 8160 <v> 9 8176 8898 8160 <v> 10 8176 8934 8207 <v> 11 8227 7437 8160 <v> 12 8227 7437 8223 <v> 13 8227 7457 8160 <v> 14 8227 7457 8203 <v> 15 8227 8933 8223 <v> 16 8227 8946 8203 <v> 17 8227 8946 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 8 <e> 4 <ln> 1 11 <e> 5 <ln> 2 5 <e> 6 <ln> 2 12 <e> 7 <ln> 3 4 <e> 8 <ln> 3 9 <e> 9 <ln> 4 5 <e> 10 <ln> 4 6 <e> 11 <ln> 5 6 <e> 12 <ln> 5 15 <e> 13 <ln> 6 7 <e> 14 <ln> 6 10 <e> 15 <ln> 6 17 <e> 16 <ln> 7 16 <e> 17 <ln> 8 13 <e> 18 <ln> 9 10 <e> 19 <ln> 11 12 <e> 20 <ln> 11 13 <e> 21 <ln> 12 14 <e> 22 <ln> 12 15 <e> 23 <ln> 13 14 <e> 24 <ln> 14 16 <e> 25 <ln> 15 17 <e> 26 <ln> 16 17 <ee> <fs> <fn> 0 8192 8192 <loop> -2 +1 +5 -9 -7 <fe> <fs> <fn> 0 8192 8192 <loop> +9 +11 -10 <fe> <fs> <fn> 8192 0 8192 <loop> +19 -6 -1 +4 <fe> <fs> <fn> 8192 8192 0 <loop> -4 +3 +17 -20 <fe> <fs> <fn> 8192 8192 16383 <loop> +22 -12 -5 +6 <fe> <fs> <fn> 8192 8192 16383 <loop> +25 -15 -11 +12 <fe> <fs> <fn> 8192 14713 3235 <loop> +7 +10 +14 -18 -8 <fe> <fs> <fn> 8192 16383 8192 <loop> +15 -26 -16 -13 <fe> <fs> <fn> 16383 8192 8192 <loop> -19 +20 +23 -21 <fe> <fs> <fn> 16383 8192 8192 <loop> -25 -22 +21 +24 +26 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000039",
+    "image": "train\\data\\snipastenew\\0003\\sheet_39.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8130 7410 8160 <v> 2 8130 7410 8223 <v> 3 8130 8910 8160 <v> 4 8130 8953 8203 <v> 5 8130 8953 8223 <v> 6 8130 8973 8223 <v> 7 8145 8895 8174 <v> 8 8151 7430 8160 <v> 9 8253 7410 8160 <v> 10 8253 7410 8223 <v> 11 8253 7430 8160 <v> 12 8253 7430 8203 <v> 13 8253 8895 8174 <v> 14 8253 8910 8160 <v> 15 8253 8924 8203 <v> 16 8253 8953 8223 <v> 17 8253 8973 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 8 <e> 4 <ln> 1 9 <e> 5 <ln> 2 5 <e> 6 <ln> 2 10 <e> 7 <ln> 3 4 <e> 8 <ln> 3 7 <e> 9 <ln> 3 14 <e> 10 <ln> 4 5 <e> 11 <ln> 4 6 <e> 12 <ln> 5 6 <e> 13 <ln> 5 16 <e> 14 <ln> 6 17 <e> 15 <ln> 7 13 <e> 16 <ln> 8 11 <e> 17 <ln> 9 10 <e> 18 <ln> 9 11 <e> 19 <ln> 10 12 <e> 20 <ln> 10 16 <e> 21 <ln> 11 12 <e> 22 <ln> 12 15 <e> 23 <ln> 13 14 <e> 24 <ln> 13 15 <e> 25 <ln> 14 17 <e> 26 <ln> 15 17 <e> 27 <ln> 16 17 <ee> <fs> <fn> 0 8192 8192 <loop> -2 +1 +5 -10 -7 <fe> <fs> <fn> 0 8192 8192 <loop> +10 +12 -11 <fe> <fs> <fn> 8192 0 8192 <loop> -6 -1 +4 +17 <fe> <fs> <fn> 8192 2399 2399 <loop> +9 -23 -15 -8 <fe> <fs> <fn> 8192 8192 0 <loop> -4 +3 +16 -18 <fe> <fs> <fn> 8192 8192 16383 <loop> -13 -5 +6 +20 <fe> <fs> <fn> 8192 8192 16383 <loop> -14 -12 +13 +27 <fe> <fs> <fn> 8192 13984 2399 <loop> +14 -25 -9 +7 +11 <fe> <fs> <fn> 16383 8192 8192 <loop> -17 +18 +21 -19 <fe> <fs> <fn> 16383 8192 8192 <loop> -27 -20 +19 +22 +26 <fe> <fs> <fn> 16383 8192 8192 <loop> +25 -26 -24 +23 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000043",
+    "image": "train\\data\\snipastenew\\0003\\sheet_43.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8138 7380 8212 <v> 2 8138 7384 8149 <v> 3 8138 8995 8149 <v> 4 8138 9003 8212 <v> 5 8158 7404 8150 <v> 6 8158 8975 8151 <v> 7 8245 7380 8212 <v> 8 8245 7384 8149 <v> 9 8245 7402 8193 <v> 10 8245 7404 8150 <v> 11 8245 8975 8151 <v> 12 8245 8980 8193 <v> 13 8245 8995 8149 <v> 14 8245 9003 8212 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 7 <e> 3 <ln> 2 5 <e> 4 <ln> 2 8 <e> 5 <ln> 3 4 <e> 6 <ln> 3 6 <e> 7 <ln> 3 13 <e> 8 <ln> 4 14 <e> 9 <ln> 5 10 <e> 10 <ln> 6 11 <e> 11 <ln> 7 8 <e> 12 <ln> 7 9 <e> 13 <ln> 8 10 <e> 14 <ln> 9 10 <e> 15 <ln> 11 12 <e> 16 <ln> 11 13 <e> 17 <ln> 12 14 <e> 18 <ln> 13 14 <e> 19 <ac> 1 8138 8192 8234 4 <e> 20 <ac> 2 8138 8190 8171 3 <e> 21 <ac> 7 8245 8192 8234 14 <e> 22 <ac> 9 8245 8191 8214 12 <ee> <fs> <fn> 0 8192 8192 <loop> -20 -1 +19 -5 <fe> <fs> <fn> 8192 12 7741 <loop> +1 +4 -11 -2 <fe> <fs> <fn> 8192 7266 52 <loop> +7 -16 -10 -6 <fe> <fs> <fn> 8192 8192 16383 <loop> -19 +2 +21 -8 <fe> <fs> <fn> 8192 8642 12 <loop> -4 +3 +9 -13 <fe> <fs> <fn> 8192 16331 7266 <loop> +8 -18 -7 +5 <fe> <fs> <fn> 16383 8192 8192 <loop> +11 +13 -14 -12 <fe> <fs> <fn> 16383 8192 8192 <loop> -21 +12 +22 +17 <fe> <fs> <fn> 16383 8192 8192 <loop> +18 -17 -15 +16 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000023",
+    "image": "train\\data\\snipastenew\\0003\\sheet_23.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8130 7255 8160 <v> 2 8130 7255 8223 <v> 3 8130 9128 8160 <v> 4 8130 9128 8223 <v> 5 8151 7275 8160 <v> 6 8151 9128 8160 <v> 7 8151 9128 8203 <v> 8 8253 7255 8160 <v> 9 8253 7255 8223 <v> 10 8253 7275 8160 <v> 11 8253 7275 8203 <v> 12 8253 9128 8203 <v> 13 8253 9128 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 1 8 <e> 5 <ln> 2 4 <e> 6 <ln> 2 9 <e> 7 <ln> 3 4 <e> 8 <ln> 3 6 <e> 9 <ln> 4 7 <e> 10 <ln> 4 13 <e> 11 <ln> 5 10 <e> 12 <ln> 6 7 <e> 13 <ln> 7 12 <e> 14 <ln> 8 9 <e> 15 <ln> 8 10 <e> 16 <ln> 9 11 <e> 17 <ln> 9 13 <e> 18 <ln> 10 11 <e> 19 <ln> 11 12 <e> 20 <ln> 12 13 <ee> <fs> <fn> 0 8192 8192 <loop> -7 -2 +1 +5 <fe> <fs> <fn> 8192 0 8192 <loop> -6 -1 +4 +14 <fe> <fs> <fn> 8192 8192 0 <loop> -4 +3 +11 -15 <fe> <fs> <fn> 8192 8192 16383 <loop> -10 -5 +6 +17 <fe> <fs> <fn> 8192 16383 8192 <loop> +7 +9 -12 -8 <fe> <fs> <fn> 8192 16383 8192 <loop> +10 -20 -13 -9 <fe> <fs> <fn> 16383 8192 8192 <loop> -14 +15 +18 -16 <fe> <fs> <fn> 16383 8192 8192 <loop> -17 +16 +19 +20 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000047",
+    "image": "train\\data\\snipastenew\\0003\\sheet_47.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8150 7364 8161 <v> 2 8150 7364 8222 <v> 3 8150 9019 8202 <v> 4 8150 9019 8222 <v> 5 8151 7384 8161 <v> 6 8151 7384 8202 <v> 7 8193 9021 8161 <v> 8 8193 9021 8202 <v> 9 8194 7382 8161 <v> 10 8213 7361 8161 <v> 11 8213 7361 8222 <v> 12 8213 9022 8161 <v> 13 8213 9022 8222 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 5 <e> 3 <ln> 1 10 <e> 4 <ln> 2 6 <e> 5 <ln> 2 11 <e> 6 <ln> 3 4 <e> 7 <ln> 3 8 <e> 8 <ln> 4 13 <e> 9 <ln> 5 6 <e> 10 <ln> 5 9 <e> 11 <ln> 7 8 <e> 12 <ln> 7 12 <e> 13 <ln> 8 13 <e> 14 <ln> 9 10 <e> 15 <ln> 10 11 <e> 16 <ln> 12 13 <e> 17 <ac> 2 8169 8192 8222 4 <e> 18 <ac> 7 8212 8202 8161 9 <e> 19 <ac> 10 8233 8192 8161 12 <e> 20 <ac> 11 8232 8192 8222 13 <ee> <fs> <fn> 8 8560 8192 <loop> +1 +4 -9 -2 <fe> <fs> <fn> 7815 16374 8192 <loop> -16 -12 +11 +13 <fe> <fs> <fn> 7823 8 8192 <loop> +15 -5 -1 +3 <fe> <fs> <fn> 7823 16375 8192 <loop> +8 -13 -7 +6 <fe> <fs> <fn> 8192 8192 0 <loop> -3 +2 +10 +14 <fe> <fs> <fn> 8192 8192 0 <loop> -19 -14 -18 +12 <fe> <fs> <fn> 8192 8192 16383 <loop> -17 +5 +20 -8 <fe> <fs> <fn> 16383 8192 8192 <loop> +16 -20 -15 +19 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000025",
+    "image": "train\\data\\snipastenew\\0003\\sheet_25.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8130 7339 8160 <v> 2 8130 7339 8223 <v> 3 8130 9044 8160 <v> 4 8130 9044 8223 <v> 5 8151 7359 8160 <v> 6 8151 9024 8160 <v> 7 8253 7339 8160 <v> 8 8253 7339 8223 <v> 9 8253 7359 8160 <v> 10 8253 7359 8203 <v> 11 8253 9024 8160 <v> 12 8253 9024 8203 <v> 13 8253 9044 8160 <v> 14 8253 9044 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 1 7 <e> 5 <ln> 2 4 <e> 6 <ln> 2 8 <e> 7 <ln> 3 4 <e> 8 <ln> 3 6 <e> 9 <ln> 3 13 <e> 10 <ln> 4 14 <e> 11 <ln> 5 9 <e> 12 <ln> 6 11 <e> 13 <ln> 7 8 <e> 14 <ln> 7 9 <e> 15 <ln> 8 10 <e> 16 <ln> 8 14 <e> 17 <ln> 9 10 <e> 18 <ln> 10 12 <e> 19 <ln> 11 12 <e> 20 <ln> 11 13 <e> 21 <ln> 12 14 <e> 22 <ln> 13 14 <ee> <fs> <fn> 0 8192 8192 <loop> +1 +5 -7 -2 <fe> <fs> <fn> 8192 0 8192 <loop> -6 -1 +4 +13 <fe> <fs> <fn> 8192 8192 0 <loop> -4 +3 +11 -14 <fe> <fs> <fn> 8192 8192 0 <loop> +9 -20 -12 -8 <fe> <fs> <fn> 8192 8192 16383 <loop> -10 -5 +6 +16 <fe> <fs> <fn> 8192 16383 8192 <loop> -22 -9 +7 +10 <fe> <fs> <fn> 16383 8192 8192 <loop> -13 +14 +17 -15 <fe> <fs> <fn> 16383 8192 8192 <loop> -16 +15 +18 +21 <fe> <fs> <fn> 16383 8192 8192 <loop> +22 -21 -19 +20 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000006",
+    "image": "train\\data\\snipastenew\\0003\\sheet_06.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8133 7629 8160 <v> 2 8133 7629 8223 <v> 3 8133 8754 8160 <v> 4 8133 8754 8223 <v> 5 8153 7650 8160 <v> 6 8153 8754 8160 <v> 7 8153 8754 8203 <v> 8 8250 7629 8160 <v> 9 8250 7629 8223 <v> 10 8250 7650 8160 <v> 11 8250 7650 8203 <v> 12 8250 8754 8203 <v> 13 8250 8754 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 1 8 <e> 5 <ln> 2 4 <e> 6 <ln> 2 9 <e> 7 <ln> 3 4 <e> 8 <ln> 3 6 <e> 9 <ln> 4 7 <e> 10 <ln> 4 13 <e> 11 <ln> 5 10 <e> 12 <ln> 6 7 <e> 13 <ln> 7 12 <e> 14 <ln> 8 9 <e> 15 <ln> 8 10 <e> 16 <ln> 9 11 <e> 17 <ln> 9 13 <e> 18 <ln> 10 11 <e> 19 <ln> 11 12 <e> 20 <ln> 12 13 <ee> <fs> <fn> 0 8192 8192 <loop> -2 +1 +5 -7 <fe> <fs> <fn> 8192 0 8192 <loop> +14 -6 -1 +4 <fe> <fs> <fn> 8192 8192 0 <loop> -4 +3 +11 -15 <fe> <fs> <fn> 8192 8192 16383 <loop> +17 -10 -5 +6 <fe> <fs> <fn> 8192 16383 8192 <loop> +7 +9 -12 -8 <fe> <fs> <fn> 8192 16383 8192 <loop> +10 -20 -13 -9 <fe> <fs> <fn> 16383 8192 8192 <loop> -14 +15 +18 -16 <fe> <fs> <fn> 16383 8192 8192 <loop> -17 +16 +19 +20 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000007",
+    "image": "train\\data\\snipastenew\\0003\\sheet_07.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8133 7464 8223 <v> 2 8133 7467 8215 <v> 3 8133 7467 8223 <v> 4 8133 7487 8160 <v> 5 8133 8919 8160 <v> 6 8133 8919 8223 <v> 7 8152 7464 8203 <v> 8 8153 7471 8204 <v> 9 8153 7487 8160 <v> 10 8153 8919 8160 <v> 11 8153 8919 8203 <v> 12 8250 7464 8203 <v> 13 8250 7464 8223 <v> 14 8250 7467 8223 <v> 15 8250 8919 8203 <v> 16 8250 8919 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 7 <e> 4 <ln> 1 8 <e> 5 <ln> 1 13 <e> 6 <ln> 2 3 <e> 7 <ln> 2 4 <e> 8 <ln> 3 6 <e> 9 <ln> 3 14 <e> 10 <ln> 4 5 <e> 11 <ln> 4 9 <e> 12 <ln> 5 6 <e> 13 <ln> 5 10 <e> 14 <ln> 6 11 <e> 15 <ln> 6 16 <e> 16 <ln> 7 12 <e> 17 <ln> 8 9 <e> 18 <ln> 10 11 <e> 19 <ln> 11 15 <e> 20 <ln> 12 13 <e> 21 <ln> 12 15 <e> 22 <ln> 13 14 <e> 23 <ln> 14 16 <e> 24 <ln> 15 16 <ee> <fs> <fn> 0 8192 8192 <loop> -1 +2 -6 <fe> <fs> <fn> 0 8192 8192 <loop> -7 +6 +8 -12 -10 <fe> <fs> <fn> 8192 0 8192 <loop> +3 +16 +20 -5 <fe> <fs> <fn> 8192 494 5391 <loop> +11 -17 -4 +1 +7 <fe> <fs> <fn> 8192 8192 16383 <loop> +22 -9 -2 +5 <fe> <fs> <fn> 8192 8192 16383 <loop> +23 -15 -8 +9 <fe> <fs> <fn> 8192 16383 8192 <loop> +14 -18 -13 +12 <fe> <fs> <fn> 8192 16383 8192 <loop> -24 -19 -14 +15 <fe> <fs> <fn> 16383 8192 8192 <loop> -20 +21 +24 -23 -22 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000059",
+    "image": "train\\data\\snipastenew\\0003\\sheet_59.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8110 5350 8182 <v> 2 8110 5351 8223 <v> 3 8110 7126 8182 <v> 4 8110 7128 8223 <v> 5 8130 5350 8182 <v> 6 8130 5351 8203 <v> 7 8130 7126 8182 <v> 8 8130 7127 8203 <v> 9 8130 7128 8203 <v> 10 8253 5349 8160 <v> 11 8253 5351 8203 <v> 12 8253 7125 8160 <v> 13 8253 7127 8203 <v> 14 8253 7128 8203 <v> 15 8273 5349 8160 <v> 16 8273 5351 8223 <v> 17 8273 7125 8160 <v> 18 8273 7128 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 2 4 <e> 5 <ln> 2 6 <e> 6 <ln> 2 16 <e> 7 <ln> 3 4 <e> 8 <ln> 3 7 <e> 9 <ln> 4 8 <e> 10 <ln> 4 9 <e> 11 <ln> 4 18 <e> 12 <ln> 5 6 <e> 13 <ln> 5 7 <e> 14 <ln> 6 11 <e> 15 <ln> 7 8 <e> 16 <ln> 9 14 <e> 17 <ln> 10 11 <e> 18 <ln> 10 15 <e> 19 <ln> 11 16 <e> 20 <ln> 12 13 <e> 21 <ln> 12 17 <e> 22 <ln> 13 18 <e> 23 <ln> 14 18 <e> 24 <ln> 15 16 <e> 25 <ln> 15 17 <e> 26 <ln> 16 18 <e> 27 <ln> 17 18 <ee> <fs> <fn> 0 8192 8192 <loop> -7 -2 +1 +4 <fe> <fs> <fn> 8192 0 8192 <loop> -6 +5 +14 +19 <fe> <fs> <fn> 8192 6 8503 <loop> -1 +3 +12 -5 <fe> <fs> <fn> 8192 6 8503 <loop> +24 -19 -17 +18 <fe> <fs> <fn> 8192 8192 0 <loop> +2 +8 -13 -3 <fe> <fs> <fn> 8192 8192 16383 <loop> -4 +6 +26 -11 <fe> <fs> <fn> 8192 16377 7880 <loop> +7 +9 -15 -8 <fe> <fs> <fn> 8192 16377 7880 <loop> -27 -21 +20 +22 <fe> <fs> <fn> 8192 16383 8192 <loop> +11 -23 -16 -10 <fe> <fs> <fn> 16383 8192 8192 <loop> +27 -26 -24 +25 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000077",
+    "image": "train\\data\\snipastenew\\0003\\sheet_77.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8110 7561 8182 <v> 2 8110 7561 8223 <v> 3 8110 8877 8182 <v> 4 8110 8877 8223 <v> 5 8130 7561 8182 <v> 6 8130 7561 8203 <v> 7 8130 8877 8182 <v> 8 8130 8877 8203 <v> 9 8253 7561 8160 <v> 10 8253 7561 8203 <v> 11 8253 8877 8160 <v> 12 8253 8877 8203 <v> 13 8273 7561 8160 <v> 14 8273 7561 8223 <v> 15 8273 8877 8160 <v> 16 8273 8877 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 2 4 <e> 5 <ln> 2 6 <e> 6 <ln> 2 14 <e> 7 <ln> 3 4 <e> 8 <ln> 3 7 <e> 9 <ln> 4 8 <e> 10 <ln> 4 16 <e> 11 <ln> 5 6 <e> 12 <ln> 5 7 <e> 13 <ln> 6 10 <e> 14 <ln> 7 8 <e> 15 <ln> 8 12 <e> 16 <ln> 9 10 <e> 17 <ln> 9 13 <e> 18 <ln> 10 14 <e> 19 <ln> 11 12 <e> 20 <ln> 11 15 <e> 21 <ln> 12 16 <e> 22 <ln> 13 14 <e> 23 <ln> 13 15 <e> 24 <ln> 14 16 <e> 25 <ln> 15 16 <ee> <fs> <fn> 0 8192 8192 <loop> +1 +4 -7 -2 <fe> <fs> <fn> 8192 0 8192 <loop> -6 +5 +13 +18 <fe> <fs> <fn> 8192 0 8273 <loop> -1 +3 +11 -5 <fe> <fs> <fn> 8192 0 8273 <loop> +22 -18 -16 +17 <fe> <fs> <fn> 8192 8192 0 <loop> +2 +8 -12 -3 <fe> <fs> <fn> 8192 8192 16383 <loop> +24 -10 -4 +6 <fe> <fs> <fn> 8192 16383 8110 <loop> +7 +9 -14 -8 <fe> <fs> <fn> 8192 16383 8110 <loop> -25 -20 +19 +21 <fe> <fs> <fn> 8192 16383 8192 <loop> +10 -21 -15 -9 <fe> <fs> <fn> 16383 8192 8192 <loop> -22 +23 +25 -24 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000010",
+    "image": "train\\data\\snipastenew\\0003\\sheet_10.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 7713 7252 8150 <v> 2 7713 7252 8213 <v> 3 7713 9131 8150 <v> 4 7713 9131 8213 <v> 5 7733 7252 8150 <v> 6 7733 7252 8193 <v> 7 7733 9110 8150 <v> 8 7831 7252 8193 <v> 9 7831 7252 8213 <v> 10 7831 8460 8193 <v> 11 7831 8481 8150 <v> 12 7831 8481 8213 <v> 13 7831 8501 8150 <v> 14 7831 8501 8233 <v> 15 8670 8481 8150 <v> 16 8670 8481 8213 <v> 17 8670 8501 8150 <v> 18 8670 8501 8193 <v> 19 8670 9110 8150 <v> 20 8670 9110 8193 <v> 21 8670 9131 8150 <v> 22 8670 9131 8213 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 2 4 <e> 5 <ln> 2 6 <e> 6 <ln> 2 9 <e> 7 <ln> 3 4 <e> 8 <ln> 3 7 <e> 9 <ln> 3 21 <e> 10 <ln> 4 22 <e> 11 <ln> 5 6 <e> 12 <ln> 5 7 <e> 13 <ln> 6 8 <e> 14 <ln> 8 9 <e> 15 <ln> 8 10 <e> 16 <ln> 9 12 <e> 17 <ln> 10 12 <e> 18 <ln> 11 12 <e> 19 <ln> 11 13 <e> 20 <ln> 11 15 <e> 21 <ln> 12 14 <e> 22 <ln> 12 16 <e> 23 <ln> 13 14 <e> 24 <ln> 13 17 <e> 25 <ln> 15 16 <e> 26 <ln> 15 17 <e> 27 <ln> 16 18 <e> 28 <ln> 16 22 <e> 29 <ln> 17 18 <e> 30 <ln> 18 20 <e> 31 <ln> 19 20 <e> 32 <ln> 19 21 <e> 33 <ln> 20 22 <e> 34 <ln> 21 22 <ee> <fs> <fn> 0 8192 8192 <loop> +1 +4 -7 -2 <fe> <fs> <fn> 0 8192 8192 <loop> +21 -23 -19 +18 <fe> <fs> <fn> 8192 0 8192 <loop> +3 +11 -5 -1 <fe> <fs> <fn> 8192 0 8192 <loop> +5 +13 +14 -6 <fe> <fs> <fn> 8192 0 8192 <loop> -22 -18 +20 +25 <fe> <fs> <fn> 8192 8192 0 <loop> +8 -12 -3 +2 <fe> <fs> <fn> 8192 8192 0 <loop> +19 +24 -26 -20 <fe> <fs> <fn> 8192 8192 16383 <loop> +22 +28 -10 -4 +6 +16 <fe> <fs> <fn> 8192 16383 8192 <loop> +10 -34 -9 +7 <fe> <fs> <fn> 16383 8192 8192 <loop> -14 +15 +17 -16 <fe> <fs> <fn> 16383 8192 8192 <loop> +26 +29 -27 -25 <fe> <fs> <fn> 16383 8192 8192 <loop> +27 +30 +33 -28 <fe> <fs> <fn> 16383 8192 8192 <loop> -33 -31 +32 +34 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000061",
+    "image": "train\\data\\snipastenew\\0003\\sheet_61.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8110 8678 8182 <v> 2 8110 8679 8223 <v> 3 8110 10454 8182 <v> 4 8110 10456 8223 <v> 5 8130 8678 8182 <v> 6 8130 8678 8203 <v> 7 8130 8679 8203 <v> 8 8130 10454 8182 <v> 9 8130 10455 8203 <v> 10 8130 10456 8203 <v> 11 8253 8677 8160 <v> 12 8253 8678 8203 <v> 13 8253 8679 8203 <v> 14 8253 10453 8160 <v> 15 8253 10455 8203 <v> 16 8253 10456 8203 <v> 17 8273 8677 8160 <v> 18 8273 8679 8223 <v> 19 8273 10453 8160 <v> 20 8273 10456 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 2 4 <e> 5 <ln> 2 6 <e> 6 <ln> 2 7 <e> 7 <ln> 2 18 <e> 8 <ln> 3 4 <e> 9 <ln> 3 8 <e> 10 <ln> 4 9 <e> 11 <ln> 4 10 <e> 12 <ln> 4 20 <e> 13 <ln> 5 6 <e> 14 <ln> 5 8 <e> 15 <ln> 7 13 <e> 16 <ln> 8 9 <e> 17 <ln> 10 16 <e> 18 <ln> 11 12 <e> 19 <ln> 11 17 <e> 20 <ln> 12 18 <e> 21 <ln> 13 18 <e> 22 <ln> 14 15 <e> 23 <ln> 14 19 <e> 24 <ln> 15 20 <e> 25 <ln> 16 20 <e> 26 <ln> 17 18 <e> 27 <ln> 17 19 <e> 28 <ln> 18 20 <e> 29 <ln> 19 20 <ee> <fs> <fn> 0 8192 8192 <loop> +1 +4 -8 -2 <fe> <fs> <fn> 8192 0 8192 <loop> -7 +6 +15 +21 <fe> <fs> <fn> 8192 6 8503 <loop> -1 +3 +13 -5 <fe> <fs> <fn> 8192 6 8503 <loop> +26 -20 -18 +19 <fe> <fs> <fn> 8192 8192 0 <loop> +2 +9 -14 -3 <fe> <fs> <fn> 8192 8192 16383 <loop> +28 -12 -4 +7 <fe> <fs> <fn> 8192 16377 7880 <loop> +8 +10 -16 -9 <fe> <fs> <fn> 8192 16377 7880 <loop> -29 -23 +22 +24 <fe> <fs> <fn> 8192 16383 8192 <loop> +12 -25 -17 -11 <fe> <fs> <fn> 16383 8192 8192 <loop> -26 +27 +29 -28 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000022",
+    "image": "train\\data\\snipastenew\\0003\\sheet_22.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8130 7255 8160 <v> 2 8130 7255 8223 <v> 3 8130 9128 8160 <v> 4 8130 9128 8166 <v> 5 8130 9128 8223 <v> 6 8151 7255 8160 <v> 7 8151 7255 8203 <v> 8 8151 9108 8160 <v> 9 8253 7255 8203 <v> 10 8253 7255 8223 <v> 11 8253 9108 8160 <v> 12 8253 9108 8203 <v> 13 8253 9128 8160 <v> 14 8253 9128 8166 <v> 15 8253 9128 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 6 <e> 4 <ln> 2 5 <e> 5 <ln> 2 7 <e> 6 <ln> 2 10 <e> 7 <ln> 3 4 <e> 8 <ln> 3 8 <e> 9 <ln> 3 13 <e> 10 <ln> 4 5 <e> 11 <ln> 4 14 <e> 12 <ln> 5 15 <e> 13 <ln> 6 7 <e> 14 <ln> 7 9 <e> 15 <ln> 8 11 <e> 16 <ln> 9 10 <e> 17 <ln> 9 12 <e> 18 <ln> 10 15 <e> 19 <ln> 11 12 <e> 20 <ln> 11 13 <e> 21 <ln> 12 15 <e> 22 <ln> 13 14 <e> 23 <ln> 14 15 <ee> <fs> <fn> 0 8192 8192 <loop> +4 -10 -7 -2 +1 <fe> <fs> <fn> 8192 0 8192 <loop> -1 +3 +13 -5 <fe> <fs> <fn> 8192 0 8192 <loop> -6 +5 +14 +16 <fe> <fs> <fn> 8192 8192 0 <loop> +9 -20 -15 -8 <fe> <fs> <fn> 8192 8192 16383 <loop> -12 -4 +6 +18 <fe> <fs> <fn> 8192 16383 8192 <loop> -9 +7 +11 -22 <fe> <fs> <fn> 8192 16383 8192 <loop> -11 +10 +12 -23 <fe> <fs> <fn> 16383 8192 8192 <loop> -18 -16 +17 +21 <fe> <fs> <fn> 16383 8192 8192 <loop> +22 +23 -21 -19 +20 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000076",
+    "image": "train\\data\\snipastenew\\0003\\sheet_76.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8110 5974 8182 <v> 2 8110 5974 8223 <v> 3 8110 7546 8182 <v> 4 8110 7546 8223 <v> 5 8130 5974 8182 <v> 6 8130 5974 8203 <v> 7 8130 7546 8182 <v> 8 8130 7546 8203 <v> 9 8253 5974 8160 <v> 10 8253 5974 8203 <v> 11 8253 7545 8160 <v> 12 8253 7546 8203 <v> 13 8273 5974 8160 <v> 14 8273 5974 8223 <v> 15 8273 7545 8160 <v> 16 8273 7546 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 2 4 <e> 5 <ln> 2 6 <e> 6 <ln> 2 14 <e> 7 <ln> 3 4 <e> 8 <ln> 3 7 <e> 9 <ln> 4 8 <e> 10 <ln> 4 16 <e> 11 <ln> 5 6 <e> 12 <ln> 5 7 <e> 13 <ln> 6 10 <e> 14 <ln> 7 8 <e> 15 <ln> 8 12 <e> 16 <ln> 9 10 <e> 17 <ln> 9 13 <e> 18 <ln> 10 14 <e> 19 <ln> 11 12 <e> 20 <ln> 11 15 <e> 21 <ln> 12 16 <e> 22 <ln> 13 14 <e> 23 <ln> 13 15 <e> 24 <ln> 14 16 <e> 25 <ln> 15 16 <ee> <fs> <fn> 0 8192 8192 <loop> +1 +4 -7 -2 <fe> <fs> <fn> 8192 0 8192 <loop> -6 +5 +13 +18 <fe> <fs> <fn> 8192 0 8273 <loop> -1 +3 +11 -5 <fe> <fs> <fn> 8192 0 8273 <loop> +22 -18 -16 +17 <fe> <fs> <fn> 8192 8192 0 <loop> +2 +8 -12 -3 <fe> <fs> <fn> 8192 8192 16383 <loop> +24 -10 -4 +6 <fe> <fs> <fn> 8192 16383 8110 <loop> +7 +9 -14 -8 <fe> <fs> <fn> 8192 16383 8110 <loop> -25 -20 +19 +21 <fe> <fs> <fn> 8192 16383 8192 <loop> +10 -21 -15 -9 <fe> <fs> <fn> 16383 8192 8192 <loop> -22 +23 +25 -24 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000045",
+    "image": "train\\data\\snipastenew\\0003\\sheet_45.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8150 7363 8202 <v> 2 8150 7363 8222 <v> 3 8150 9019 8161 <v> 4 8150 9019 8222 <v> 5 8151 8999 8161 <v> 6 8151 8999 8202 <v> 7 8193 7361 8161 <v> 8 8193 7361 8202 <v> 9 8194 9001 8161 <v> 10 8213 7360 8161 <v> 11 8213 7360 8222 <v> 12 8213 9023 8161 <v> 13 8213 9023 8222 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 8 <e> 3 <ln> 2 11 <e> 4 <ln> 3 4 <e> 5 <ln> 3 5 <e> 6 <ln> 3 12 <e> 7 <ln> 4 6 <e> 8 <ln> 4 13 <e> 9 <ln> 5 6 <e> 10 <ln> 5 9 <e> 11 <ln> 7 8 <e> 12 <ln> 7 10 <e> 13 <ln> 8 11 <e> 14 <ln> 9 12 <e> 15 <ln> 10 11 <e> 16 <ln> 12 13 <e> 17 <ac> 2 8169 8191 8222 4 <e> 18 <ac> 7 8212 8181 8161 9 <e> 19 <ac> 10 8233 8192 8161 12 <e> 20 <ac> 11 8232 8192 8222 13 <ee> <fs> <fn> 13 7724 8192 <loop> +5 +9 -7 -4 <fe> <fs> <fn> 7724 16370 8192 <loop> -6 +4 +8 -16 <fe> <fs> <fn> 7798 9 8192 <loop> -1 +2 +13 -3 <fe> <fs> <fn> 7815 9 8192 <loop> -13 -11 +12 +15 <fe> <fs> <fn> 8192 8192 0 <loop> -14 -10 -5 +6 <fe> <fs> <fn> 8192 8192 0 <loop> -12 +18 +14 -19 <fe> <fs> <fn> 8192 8192 16383 <loop> +3 +20 -8 -17 <fe> <fs> <fn> 16383 8192 8192 <loop> +16 -20 -15 +19 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000011",
+    "image": "train\\data\\snipastenew\\0003\\sheet_11.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8148 7229 8160 <v> 2 8148 7229 8223 <v> 3 8148 9154 8160 <v> 4 8148 9154 8217 <v> 5 8148 9154 8223 <v> 6 8168 7229 8160 <v> 7 8168 7229 8203 <v> 8 8168 9134 8160 <v> 9 8235 7229 8203 <v> 10 8235 7229 8223 <v> 11 8235 9134 8160 <v> 12 8235 9134 8203 <v> 13 8235 9154 8160 <v> 14 8235 9154 8217 <v> 15 8235 9154 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 6 <e> 4 <ln> 2 5 <e> 5 <ln> 2 7 <e> 6 <ln> 2 10 <e> 7 <ln> 3 4 <e> 8 <ln> 3 8 <e> 9 <ln> 3 13 <e> 10 <ln> 4 5 <e> 11 <ln> 4 14 <e> 12 <ln> 5 15 <e> 13 <ln> 6 7 <e> 14 <ln> 7 9 <e> 15 <ln> 8 11 <e> 16 <ln> 9 10 <e> 17 <ln> 9 12 <e> 18 <ln> 10 15 <e> 19 <ln> 11 12 <e> 20 <ln> 11 13 <e> 21 <ln> 12 15 <e> 22 <ln> 13 14 <e> 23 <ln> 14 15 <ee> <fs> <fn> 0 8192 8192 <loop> +1 +4 -10 -7 -2 <fe> <fs> <fn> 8192 0 8192 <loop> +3 +13 -5 -1 <fe> <fs> <fn> 8192 0 8192 <loop> +5 +14 +16 -6 <fe> <fs> <fn> 8192 8192 0 <loop> -20 -15 -8 +9 <fe> <fs> <fn> 8192 8192 16383 <loop> +18 -12 -4 +6 <fe> <fs> <fn> 8192 16383 8192 <loop> -22 -9 +7 +11 <fe> <fs> <fn> 8192 16383 8192 <loop> -23 -11 +10 +12 <fe> <fs> <fn> 16383 8192 8192 <loop> -16 +17 +21 -18 <fe> <fs> <fn> 16383 8192 8192 <loop> -21 -19 +20 +22 +23 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000060",
+    "image": "train\\data\\snipastenew\\0003\\sheet_60.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8110 7142 8182 <v> 2 8110 7143 8223 <v> 3 8110 8662 8182 <v> 4 8110 8664 8223 <v> 5 8130 7142 8182 <v> 6 8130 7142 8203 <v> 7 8130 7143 8203 <v> 8 8130 8662 8182 <v> 9 8130 8663 8203 <v> 10 8130 8664 8203 <v> 11 8253 7141 8160 <v> 12 8253 7142 8203 <v> 13 8253 7143 8203 <v> 14 8253 8661 8160 <v> 15 8253 8663 8203 <v> 16 8253 8664 8203 <v> 17 8273 7141 8160 <v> 18 8273 7143 8223 <v> 19 8273 8661 8160 <v> 20 8273 8664 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 2 4 <e> 5 <ln> 2 6 <e> 6 <ln> 2 7 <e> 7 <ln> 2 18 <e> 8 <ln> 3 4 <e> 9 <ln> 3 8 <e> 10 <ln> 4 9 <e> 11 <ln> 4 10 <e> 12 <ln> 4 20 <e> 13 <ln> 5 6 <e> 14 <ln> 5 8 <e> 15 <ln> 7 13 <e> 16 <ln> 8 9 <e> 17 <ln> 10 16 <e> 18 <ln> 11 12 <e> 19 <ln> 11 17 <e> 20 <ln> 12 18 <e> 21 <ln> 13 18 <e> 22 <ln> 14 15 <e> 23 <ln> 14 19 <e> 24 <ln> 15 20 <e> 25 <ln> 16 20 <e> 26 <ln> 17 18 <e> 27 <ln> 17 19 <e> 28 <ln> 18 20 <e> 29 <ln> 19 20 <ee> <fs> <fn> 0 8192 8192 <loop> -2 +1 +4 -8 <fe> <fs> <fn> 8192 0 8192 <loop> -7 +6 +15 +21 <fe> <fs> <fn> 8192 6 8503 <loop> -1 +3 +13 -5 <fe> <fs> <fn> 8192 6 8503 <loop> +26 -20 -18 +19 <fe> <fs> <fn> 8192 8192 0 <loop> +2 +9 -14 -3 <fe> <fs> <fn> 8192 8192 16383 <loop> -12 -4 +7 +28 <fe> <fs> <fn> 8192 16377 7880 <loop> +8 +10 -16 -9 <fe> <fs> <fn> 8192 16377 7880 <loop> -29 -23 +22 +24 <fe> <fs> <fn> 8192 16383 8192 <loop> +12 -25 -17 -11 <fe> <fs> <fn> 16383 8192 8192 <loop> -28 -26 +27 +29 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000049",
+    "image": "train\\data\\snipastenew\\0003\\sheet_49.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8150 7365 8202 <v> 2 8150 7365 8222 <v> 3 8150 9018 8161 <v> 4 8150 9018 8222 <v> 5 8151 8997 8161 <v> 6 8151 8997 8202 <v> 7 8193 7363 8161 <v> 8 8193 7363 8202 <v> 9 8194 8999 8161 <v> 10 8213 7362 8161 <v> 11 8213 7362 8222 <v> 12 8213 9021 8161 <v> 13 8213 9021 8222 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 8 <e> 3 <ln> 2 11 <e> 4 <ln> 3 4 <e> 5 <ln> 3 5 <e> 6 <ln> 3 12 <e> 7 <ln> 4 6 <e> 8 <ln> 4 13 <e> 9 <ln> 5 6 <e> 10 <ln> 5 9 <e> 11 <ln> 7 8 <e> 12 <ln> 7 10 <e> 13 <ln> 8 11 <e> 14 <ln> 9 12 <e> 15 <ln> 10 11 <e> 16 <ln> 12 13 <e> 17 <ac> 2 8169 8192 8222 4 <e> 18 <ac> 7 8212 8181 8161 9 <e> 19 <ac> 10 8233 8191 8161 12 <e> 20 <ac> 11 8233 8191 8222 13 <ee> <fs> <fn> 8 7839 8192 <loop> +5 +9 -7 -4 <fe> <fs> <fn> 7798 9 8192 <loop> -1 +2 +13 -3 <fe> <fs> <fn> 7815 9 8192 <loop> -13 -11 +12 +15 <fe> <fs> <fn> 7839 16375 8192 <loop> -6 +4 +8 -16 <fe> <fs> <fn> 8192 8192 0 <loop> -14 -10 -5 +6 <fe> <fs> <fn> 8192 8192 0 <loop> -12 +18 +14 -19 <fe> <fs> <fn> 8192 8192 16383 <loop> +3 +20 -8 -17 <fe> <fs> <fn> 16383 8192 8192 <loop> +16 -20 -15 +19 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000001",
+    "image": "train\\data\\snipastenew\\0003\\sheet_01.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 7690 8133 8160 <v> 2 7690 8133 8223 <v> 3 7690 8250 8160 <v> 4 7690 8250 8223 <v> 5 7710 8153 8160 <v> 6 7710 8250 8160 <v> 7 7710 8250 8203 <v> 8 8693 8133 8160 <v> 9 8693 8133 8223 <v> 10 8693 8153 8160 <v> 11 8693 8153 8203 <v> 12 8693 8250 8203 <v> 13 8693 8250 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 1 8 <e> 5 <ln> 2 4 <e> 6 <ln> 2 9 <e> 7 <ln> 3 4 <e> 8 <ln> 3 6 <e> 9 <ln> 4 7 <e> 10 <ln> 4 13 <e> 11 <ln> 5 6 <e> 12 <ln> 6 7 <e> 13 <ln> 7 12 <e> 14 <ln> 8 9 <e> 15 <ln> 8 10 <e> 16 <ln> 9 11 <e> 17 <ln> 9 13 <e> 18 <ln> 10 11 <e> 19 <ln> 11 12 <e> 20 <ln> 12 13 <ee> <fs> <fn> 0 8192 8192 <loop> -2 +1 +5 -7 <fe> <fs> <fn> 8192 0 8192 <loop> -6 -1 +4 +14 <fe> <fs> <fn> 8192 8192 0 <loop> +2 +8 -11 -3 <fe> <fs> <fn> 8192 8192 16383 <loop> -5 +6 +17 -10 <fe> <fs> <fn> 8192 16383 8192 <loop> +7 +9 -12 -8 <fe> <fs> <fn> 8192 16383 8192 <loop> +10 -20 -13 -9 <fe> <fs> <fn> 16383 8192 8192 <loop> -14 +15 +18 -16 <fe> <fs> <fn> 16383 8192 8192 <loop> -17 +16 +19 +20 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000056",
+    "image": "train\\data\\snipastenew\\0003\\sheet_56.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8110 10014 8182 <v> 2 8110 10015 8223 <v> 3 8110 11509 8182 <v> 4 8110 11511 8223 <v> 5 8130 10014 8182 <v> 6 8130 10015 8203 <v> 7 8130 11509 8182 <v> 8 8130 11510 8203 <v> 9 8130 11511 8203 <v> 10 8253 10014 8160 <v> 11 8253 10015 8203 <v> 12 8253 11509 8160 <v> 13 8253 11510 8203 <v> 14 8253 11511 8203 <v> 15 8273 10014 8160 <v> 16 8273 10015 8223 <v> 17 8273 11509 8160 <v> 18 8273 11511 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 2 4 <e> 5 <ln> 2 6 <e> 6 <ln> 2 16 <e> 7 <ln> 3 4 <e> 8 <ln> 3 7 <e> 9 <ln> 4 8 <e> 10 <ln> 4 9 <e> 11 <ln> 4 18 <e> 12 <ln> 5 6 <e> 13 <ln> 5 7 <e> 14 <ln> 6 11 <e> 15 <ln> 7 8 <e> 16 <ln> 9 14 <e> 17 <ln> 10 11 <e> 18 <ln> 10 15 <e> 19 <ln> 11 16 <e> 20 <ln> 12 13 <e> 21 <ln> 12 17 <e> 22 <ln> 13 18 <e> 23 <ln> 14 18 <e> 24 <ln> 15 16 <e> 25 <ln> 15 17 <e> 26 <ln> 16 18 <e> 27 <ln> 17 18 <ee> <fs> <fn> 0 8192 8192 <loop> +4 -7 -2 +1 <fe> <fs> <fn> 8192 0 8192 <loop> +5 +14 +19 -6 <fe> <fs> <fn> 8192 3 8429 <loop> +3 +12 -5 -1 <fe> <fs> <fn> 8192 3 8429 <loop> -19 -17 +18 +24 <fe> <fs> <fn> 8192 8192 0 <loop> +8 -13 -3 +2 <fe> <fs> <fn> 8192 8192 16383 <loop> -11 -4 +6 +26 <fe> <fs> <fn> 8192 16380 7954 <loop> +9 -15 -8 +7 <fe> <fs> <fn> 8192 16380 7954 <loop> -21 +20 +22 -27 <fe> <fs> <fn> 8192 16383 8192 <loop> -23 -16 -10 +11 <fe> <fs> <fn> 16383 8192 8192 <loop> -26 -24 +25 +27 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000052",
+    "image": "train\\data\\snipastenew\\0003\\sheet_52.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8110 4223 8160 <v> 2 8110 4223 8182 <v> 3 8110 4223 8223 <v> 4 8110 4244 8160 <v> 5 8110 5637 8182 <v> 6 8110 5638 8223 <v> 7 8130 4223 8182 <v> 8 8130 5637 8182 <v> 9 8130 5638 8203 <v> 10 8253 4244 8160 <v> 11 8253 5637 8160 <v> 12 8253 5638 8203 <v> 13 8273 4223 8160 <v> 14 8273 4223 8223 <v> 15 8273 5637 8160 <v> 16 8273 5638 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 4 <e> 3 <ln> 1 13 <e> 4 <ln> 2 3 <e> 5 <ln> 2 5 <e> 6 <ln> 2 7 <e> 7 <ln> 3 6 <e> 8 <ln> 3 14 <e> 9 <ln> 4 10 <e> 10 <ln> 5 6 <e> 11 <ln> 5 8 <e> 12 <ln> 6 9 <e> 13 <ln> 6 16 <e> 14 <ln> 7 8 <e> 15 <ln> 8 9 <e> 16 <ln> 9 12 <e> 17 <ln> 10 13 <e> 18 <ln> 11 12 <e> 19 <ln> 11 15 <e> 20 <ln> 12 16 <e> 21 <ln> 13 14 <e> 22 <ln> 13 15 <e> 23 <ln> 14 16 <e> 24 <ln> 15 16 <ee> <fs> <fn> 0 8192 8192 <loop> -10 -5 +4 +7 <fe> <fs> <fn> 8192 0 8192 <loop> -8 -4 -1 +3 +21 <fe> <fs> <fn> 8192 8192 0 <loop> +11 -14 -6 +5 <fe> <fs> <fn> 8192 8192 0 <loop> -3 +2 +9 +17 <fe> <fs> <fn> 8192 8192 16383 <loop> -7 +8 +23 -13 <fe> <fs> <fn> 8192 16380 7954 <loop> +12 -15 -11 +10 <fe> <fs> <fn> 8192 16380 7954 <loop> -20 -16 -12 +13 <fe> <fs> <fn> 8192 16380 7954 <loop> -19 +18 +20 -24 <fe> <fs> <fn> 16383 8192 8192 <loop> +24 -23 -21 +22 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000078",
+    "image": "train\\data\\snipastenew\\0003\\sheet_78.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8110 8892 8182 <v> 2 8110 8893 8223 <v> 3 8110 10290 8182 <v> 4 8110 10290 8223 <v> 5 8130 8892 8182 <v> 6 8130 8892 8203 <v> 7 8130 8893 8203 <v> 8 8130 10290 8182 <v> 9 8130 10290 8203 <v> 10 8253 8892 8160 <v> 11 8253 8892 8203 <v> 12 8253 8893 8203 <v> 13 8253 10290 8160 <v> 14 8253 10290 8203 <v> 15 8273 8892 8160 <v> 16 8273 8893 8223 <v> 17 8273 10290 8160 <v> 18 8273 10290 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 2 4 <e> 5 <ln> 2 6 <e> 6 <ln> 2 7 <e> 7 <ln> 2 16 <e> 8 <ln> 3 4 <e> 9 <ln> 3 8 <e> 10 <ln> 4 9 <e> 11 <ln> 4 18 <e> 12 <ln> 5 6 <e> 13 <ln> 5 8 <e> 14 <ln> 7 12 <e> 15 <ln> 8 9 <e> 16 <ln> 9 14 <e> 17 <ln> 10 11 <e> 18 <ln> 10 15 <e> 19 <ln> 11 16 <e> 20 <ln> 12 16 <e> 21 <ln> 13 14 <e> 22 <ln> 13 17 <e> 23 <ln> 14 18 <e> 24 <ln> 15 16 <e> 25 <ln> 15 17 <e> 26 <ln> 16 18 <e> 27 <ln> 17 18 <ee> <fs> <fn> 0 8192 8192 <loop> +1 +4 -8 -2 <fe> <fs> <fn> 8192 0 8192 <loop> -7 +6 +14 +20 <fe> <fs> <fn> 8192 0 8273 <loop> -1 +3 +12 -5 <fe> <fs> <fn> 8192 0 8273 <loop> +24 -19 -17 +18 <fe> <fs> <fn> 8192 8192 0 <loop> +2 +9 -13 -3 <fe> <fs> <fn> 8192 8192 16383 <loop> +26 -11 -4 +7 <fe> <fs> <fn> 8192 16383 8110 <loop> +8 +10 -15 -9 <fe> <fs> <fn> 8192 16383 8110 <loop> -27 -22 +21 +23 <fe> <fs> <fn> 8192 16383 8192 <loop> +11 -23 -16 -10 <fe> <fs> <fn> 16383 8192 8192 <loop> -24 +25 +27 -26 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000038",
+    "image": "train\\data\\snipastenew\\0003\\sheet_38.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8130 7590 8160 <v> 2 8130 7590 8223 <v> 3 8130 8793 8160 <v> 4 8130 8793 8223 <v> 5 8151 7610 8160 <v> 6 8151 8773 8160 <v> 7 8253 7590 8160 <v> 8 8253 7590 8223 <v> 9 8253 7610 8160 <v> 10 8253 7610 8203 <v> 11 8253 8773 8160 <v> 12 8253 8773 8203 <v> 13 8253 8793 8160 <v> 14 8253 8793 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 1 7 <e> 5 <ln> 2 4 <e> 6 <ln> 2 8 <e> 7 <ln> 3 4 <e> 8 <ln> 3 6 <e> 9 <ln> 3 13 <e> 10 <ln> 4 14 <e> 11 <ln> 5 9 <e> 12 <ln> 6 11 <e> 13 <ln> 7 8 <e> 14 <ln> 7 9 <e> 15 <ln> 8 10 <e> 16 <ln> 8 14 <e> 17 <ln> 9 10 <e> 18 <ln> 10 12 <e> 19 <ln> 11 12 <e> 20 <ln> 11 13 <e> 21 <ln> 12 14 <e> 22 <ln> 13 14 <ee> <fs> <fn> 0 8192 8192 <loop> +5 -7 -2 +1 <fe> <fs> <fn> 8192 0 8192 <loop> -6 -1 +4 +13 <fe> <fs> <fn> 8192 8192 0 <loop> -4 +3 +11 -14 <fe> <fs> <fn> 8192 8192 0 <loop> +9 -20 -12 -8 <fe> <fs> <fn> 8192 8192 16383 <loop> -10 -5 +6 +16 <fe> <fs> <fn> 8192 16383 8192 <loop> -22 -9 +7 +10 <fe> <fs> <fn> 16383 8192 8192 <loop> -13 +14 +17 -15 <fe> <fs> <fn> 16383 8192 8192 <loop> -16 +15 +18 +21 <fe> <fs> <fn> 16383 8192 8192 <loop> +22 -21 -19 +20 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000064",
+    "image": "train\\data\\snipastenew\\0003\\sheet_64.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8110 6425 8182 <v> 2 8110 6427 8223 <v> 3 8110 7741 8182 <v> 4 8110 7743 8223 <v> 5 8130 6425 8182 <v> 6 8130 6426 8203 <v> 7 8130 6427 8203 <v> 8 8130 7741 8182 <v> 9 8130 7742 8203 <v> 10 8130 7743 8203 <v> 11 8253 6424 8160 <v> 12 8253 6426 8203 <v> 13 8253 6427 8203 <v> 14 8253 7740 8160 <v> 15 8253 7742 8203 <v> 16 8253 7743 8203 <v> 17 8273 6424 8160 <v> 18 8273 6427 8223 <v> 19 8273 7740 8160 <v> 20 8273 7743 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 2 4 <e> 5 <ln> 2 6 <e> 6 <ln> 2 7 <e> 7 <ln> 2 18 <e> 8 <ln> 3 4 <e> 9 <ln> 3 8 <e> 10 <ln> 4 9 <e> 11 <ln> 4 10 <e> 12 <ln> 4 20 <e> 13 <ln> 5 6 <e> 14 <ln> 5 8 <e> 15 <ln> 7 13 <e> 16 <ln> 8 9 <e> 17 <ln> 10 16 <e> 18 <ln> 11 12 <e> 19 <ln> 11 17 <e> 20 <ln> 12 18 <e> 21 <ln> 13 18 <e> 22 <ln> 14 15 <e> 23 <ln> 14 19 <e> 24 <ln> 15 20 <e> 25 <ln> 16 20 <e> 26 <ln> 17 18 <e> 27 <ln> 17 19 <e> 28 <ln> 18 20 <e> 29 <ln> 19 20 <ee> <fs> <fn> 0 8192 8192 <loop> +1 +4 -8 -2 <fe> <fs> <fn> 8192 0 8192 <loop> -7 +6 +15 +21 <fe> <fs> <fn> 8192 8 8560 <loop> -1 +3 +13 -5 <fe> <fs> <fn> 8192 8 8560 <loop> +26 -20 -18 +19 <fe> <fs> <fn> 8192 8192 0 <loop> +2 +9 -14 -3 <fe> <fs> <fn> 8192 8192 16383 <loop> +28 -12 -4 +7 <fe> <fs> <fn> 8192 16375 7823 <loop> +8 +10 -16 -9 <fe> <fs> <fn> 8192 16375 7823 <loop> -29 -23 +22 +24 <fe> <fs> <fn> 8192 16383 8192 <loop> +12 -25 -17 -11 <fe> <fs> <fn> 16383 8192 8192 <loop> -26 +27 +29 -28 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000079",
+    "image": "train\\data\\snipastenew\\0003\\sheet_79.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8110 10305 8182 <v> 2 8110 10306 8223 <v> 3 8110 11171 8182 <v> 4 8110 11171 8223 <v> 5 8130 10305 8182 <v> 6 8130 10306 8203 <v> 7 8130 11171 8182 <v> 8 8130 11171 8203 <v> 9 8253 10305 8160 <v> 10 8253 10306 8203 <v> 11 8253 11170 8160 <v> 12 8253 11171 8203 <v> 13 8273 10305 8160 <v> 14 8273 10306 8223 <v> 15 8273 11170 8160 <v> 16 8273 11171 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 2 4 <e> 5 <ln> 2 6 <e> 6 <ln> 2 14 <e> 7 <ln> 3 4 <e> 8 <ln> 3 7 <e> 9 <ln> 4 8 <e> 10 <ln> 4 16 <e> 11 <ln> 5 6 <e> 12 <ln> 5 7 <e> 13 <ln> 6 10 <e> 14 <ln> 7 8 <e> 15 <ln> 8 12 <e> 16 <ln> 9 10 <e> 17 <ln> 9 13 <e> 18 <ln> 10 14 <e> 19 <ln> 11 12 <e> 20 <ln> 11 15 <e> 21 <ln> 12 16 <e> 22 <ln> 13 14 <e> 23 <ln> 13 15 <e> 24 <ln> 14 16 <e> 25 <ln> 15 16 <ee> <fs> <fn> 0 8192 8192 <loop> +1 +4 -7 -2 <fe> <fs> <fn> 8192 0 8192 <loop> -6 +5 +13 +18 <fe> <fs> <fn> 8192 0 8273 <loop> -1 +3 +11 -5 <fe> <fs> <fn> 8192 0 8273 <loop> +22 -18 -16 +17 <fe> <fs> <fn> 8192 8192 0 <loop> +2 +8 -12 -3 <fe> <fs> <fn> 8192 8192 16383 <loop> +24 -10 -4 +6 <fe> <fs> <fn> 8192 16383 8110 <loop> +7 +9 -14 -8 <fe> <fs> <fn> 8192 16383 8110 <loop> -25 -20 +19 +21 <fe> <fs> <fn> 8192 16383 8192 <loop> +10 -21 -15 -9 <fe> <fs> <fn> 16383 8192 8192 <loop> -22 +23 +25 -24 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000054",
+    "image": "train\\data\\snipastenew\\0003\\sheet_54.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8110 7096 8182 <v> 2 8110 7098 8223 <v> 3 8110 8924 8182 <v> 4 8110 8925 8223 <v> 5 8130 7096 8182 <v> 6 8130 7097 8203 <v> 7 8130 7098 8203 <v> 8 8130 8924 8182 <v> 9 8130 8925 8203 <v> 10 8253 7096 8160 <v> 11 8253 7097 8203 <v> 12 8253 7098 8203 <v> 13 8253 8923 8160 <v> 14 8253 8925 8203 <v> 15 8273 7096 8160 <v> 16 8273 7098 8223 <v> 17 8273 8923 8160 <v> 18 8273 8925 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 2 4 <e> 5 <ln> 2 6 <e> 6 <ln> 2 7 <e> 7 <ln> 2 16 <e> 8 <ln> 3 4 <e> 9 <ln> 3 8 <e> 10 <ln> 4 9 <e> 11 <ln> 4 18 <e> 12 <ln> 5 6 <e> 13 <ln> 5 8 <e> 14 <ln> 7 12 <e> 15 <ln> 8 9 <e> 16 <ln> 9 14 <e> 17 <ln> 10 11 <e> 18 <ln> 10 15 <e> 19 <ln> 11 16 <e> 20 <ln> 12 16 <e> 21 <ln> 13 14 <e> 22 <ln> 13 17 <e> 23 <ln> 14 18 <e> 24 <ln> 15 16 <e> 25 <ln> 15 17 <e> 26 <ln> 16 18 <e> 27 <ln> 17 18 <ee> <fs> <fn> 0 8192 8192 <loop> -8 -2 +1 +4 <fe> <fs> <fn> 8192 0 8192 <loop> -7 +6 +14 +20 <fe> <fs> <fn> 8192 3 8429 <loop> -1 +3 +12 -5 <fe> <fs> <fn> 8192 3 8429 <loop> +24 -19 -17 +18 <fe> <fs> <fn> 8192 8192 0 <loop> +2 +9 -13 -3 <fe> <fs> <fn> 8192 8192 16383 <loop> -4 +7 +26 -11 <fe> <fs> <fn> 8192 16380 7954 <loop> +8 +10 -15 -9 <fe> <fs> <fn> 8192 16380 7954 <loop> -27 -22 +21 +23 <fe> <fs> <fn> 8192 16383 8192 <loop> +11 -23 -16 -10 <fe> <fs> <fn> 16383 8192 8192 <loop> +27 -26 -24 +25 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000026",
+    "image": "train\\data\\snipastenew\\0003\\sheet_26.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8130 7255 8160 <v> 2 8130 7255 8223 <v> 3 8130 9128 8160 <v> 4 8130 9128 8223 <v> 5 8151 7275 8160 <v> 6 8151 9128 8160 <v> 7 8151 9128 8203 <v> 8 8253 7255 8160 <v> 9 8253 7255 8223 <v> 10 8253 7275 8160 <v> 11 8253 7275 8203 <v> 12 8253 9128 8203 <v> 13 8253 9128 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 1 8 <e> 5 <ln> 2 4 <e> 6 <ln> 2 9 <e> 7 <ln> 3 4 <e> 8 <ln> 3 6 <e> 9 <ln> 4 7 <e> 10 <ln> 4 13 <e> 11 <ln> 5 10 <e> 12 <ln> 6 7 <e> 13 <ln> 7 12 <e> 14 <ln> 8 9 <e> 15 <ln> 8 10 <e> 16 <ln> 9 11 <e> 17 <ln> 9 13 <e> 18 <ln> 10 11 <e> 19 <ln> 11 12 <e> 20 <ln> 12 13 <ee> <fs> <fn> 0 8192 8192 <loop> -7 -2 +1 +5 <fe> <fs> <fn> 8192 0 8192 <loop> -6 -1 +4 +14 <fe> <fs> <fn> 8192 8192 0 <loop> -4 +3 +11 -15 <fe> <fs> <fn> 8192 8192 16383 <loop> -10 -5 +6 +17 <fe> <fs> <fn> 8192 16383 8192 <loop> +7 +9 -12 -8 <fe> <fs> <fn> 8192 16383 8192 <loop> +10 -20 -13 -9 <fe> <fs> <fn> 16383 8192 8192 <loop> -14 +15 +18 -16 <fe> <fs> <fn> 16383 8192 8192 <loop> -17 +16 +19 +20 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000072",
+    "image": "train\\data\\snipastenew\\0003\\sheet_72.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8110 9591 8182 <v> 2 8110 9591 8223 <v> 3 8110 10497 8182 <v> 4 8110 10498 8223 <v> 5 8130 9591 8182 <v> 6 8130 9591 8203 <v> 7 8130 10497 8182 <v> 8 8130 10497 8203 <v> 9 8130 10498 8203 <v> 10 8253 9591 8160 <v> 11 8253 9591 8203 <v> 12 8253 10497 8160 <v> 13 8253 10497 8203 <v> 14 8253 10498 8203 <v> 15 8273 9591 8160 <v> 16 8273 9591 8223 <v> 17 8273 10497 8160 <v> 18 8273 10498 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 2 4 <e> 5 <ln> 2 6 <e> 6 <ln> 2 16 <e> 7 <ln> 3 4 <e> 8 <ln> 3 7 <e> 9 <ln> 4 8 <e> 10 <ln> 4 18 <e> 11 <ln> 5 6 <e> 12 <ln> 5 7 <e> 13 <ln> 6 11 <e> 14 <ln> 7 8 <e> 15 <ln> 9 14 <e> 16 <ln> 10 11 <e> 17 <ln> 10 15 <e> 18 <ln> 11 16 <e> 19 <ln> 12 13 <e> 20 <ln> 12 17 <e> 21 <ln> 14 18 <e> 22 <ln> 15 16 <e> 23 <ln> 15 17 <e> 24 <ln> 16 18 <e> 25 <ln> 17 18 <ee> <fs> <fn> 0 8192 8192 <loop> -7 -2 +1 +4 <fe> <fs> <fn> 8192 0 8192 <loop> -6 +5 +13 +18 <fe> <fs> <fn> 8192 0 8208 <loop> -1 +3 +11 -5 <fe> <fs> <fn> 8192 0 8208 <loop> +22 -18 -16 +17 <fe> <fs> <fn> 8192 8192 0 <loop> +2 +8 -12 -3 <fe> <fs> <fn> 8192 8192 16383 <loop> -4 +6 +24 -10 <fe> <fs> <fn> 8192 16383 8175 <loop> +7 +9 -14 -8 <fe> <fs> <fn> 8192 16383 8175 <loop> -25 -20 +19 +21 <fe> <fs> <fn> 8192 16383 8192 <loop> +10 -21 -15 -9 <fe> <fs> <fn> 16383 8192 8192 <loop> +25 -24 -22 +23 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000065",
+    "image": "train\\data\\snipastenew\\0003\\sheet_65.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8110 7757 8182 <v> 2 8110 7758 8223 <v> 3 8110 9533 8182 <v> 4 8110 9535 8223 <v> 5 8130 7757 8182 <v> 6 8130 7758 8203 <v> 7 8130 9533 8182 <v> 8 8130 9534 8203 <v> 9 8130 9535 8203 <v> 10 8253 7756 8160 <v> 11 8253 7758 8203 <v> 12 8253 9532 8160 <v> 13 8253 9534 8203 <v> 14 8253 9535 8203 <v> 15 8273 7756 8160 <v> 16 8273 7758 8223 <v> 17 8273 9532 8160 <v> 18 8273 9535 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 2 4 <e> 5 <ln> 2 6 <e> 6 <ln> 2 16 <e> 7 <ln> 3 4 <e> 8 <ln> 3 7 <e> 9 <ln> 4 8 <e> 10 <ln> 4 9 <e> 11 <ln> 4 18 <e> 12 <ln> 5 6 <e> 13 <ln> 5 7 <e> 14 <ln> 6 11 <e> 15 <ln> 7 8 <e> 16 <ln> 9 14 <e> 17 <ln> 10 11 <e> 18 <ln> 10 15 <e> 19 <ln> 11 16 <e> 20 <ln> 12 13 <e> 21 <ln> 12 17 <e> 22 <ln> 13 18 <e> 23 <ln> 14 18 <e> 24 <ln> 15 16 <e> 25 <ln> 15 17 <e> 26 <ln> 16 18 <e> 27 <ln> 17 18 <ee> <fs> <fn> 0 8192 8192 <loop> -7 -2 +1 +4 <fe> <fs> <fn> 8192 0 8192 <loop> -6 +5 +14 +19 <fe> <fs> <fn> 8192 8 8560 <loop> -1 +3 +12 -5 <fe> <fs> <fn> 8192 8 8560 <loop> +24 -19 -17 +18 <fe> <fs> <fn> 8192 8192 0 <loop> +2 +8 -13 -3 <fe> <fs> <fn> 8192 8192 16383 <loop> -4 +6 +26 -11 <fe> <fs> <fn> 8192 16375 7823 <loop> +7 +9 -15 -8 <fe> <fs> <fn> 8192 16375 7823 <loop> -27 -21 +20 +22 <fe> <fs> <fn> 8192 16383 8192 <loop> +11 -23 -16 -10 <fe> <fs> <fn> 16383 8192 8192 <loop> +27 -26 -24 +25 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000030",
+    "image": "train\\data\\snipastenew\\0003\\sheet_30.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8130 7590 8160 <v> 2 8130 7590 8223 <v> 3 8130 8793 8160 <v> 4 8130 8793 8223 <v> 5 8151 7610 8160 <v> 6 8151 8773 8160 <v> 7 8253 7590 8160 <v> 8 8253 7590 8223 <v> 9 8253 7610 8160 <v> 10 8253 7610 8203 <v> 11 8253 8773 8160 <v> 12 8253 8773 8203 <v> 13 8253 8793 8160 <v> 14 8253 8793 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 1 7 <e> 5 <ln> 2 4 <e> 6 <ln> 2 8 <e> 7 <ln> 3 4 <e> 8 <ln> 3 6 <e> 9 <ln> 3 13 <e> 10 <ln> 4 14 <e> 11 <ln> 5 9 <e> 12 <ln> 6 11 <e> 13 <ln> 7 8 <e> 14 <ln> 7 9 <e> 15 <ln> 8 10 <e> 16 <ln> 8 14 <e> 17 <ln> 9 10 <e> 18 <ln> 10 12 <e> 19 <ln> 11 12 <e> 20 <ln> 11 13 <e> 21 <ln> 12 14 <e> 22 <ln> 13 14 <ee> <fs> <fn> 0 8192 8192 <loop> +5 -7 -2 +1 <fe> <fs> <fn> 8192 0 8192 <loop> -6 -1 +4 +13 <fe> <fs> <fn> 8192 8192 0 <loop> -4 +3 +11 -14 <fe> <fs> <fn> 8192 8192 0 <loop> +9 -20 -12 -8 <fe> <fs> <fn> 8192 8192 16383 <loop> -10 -5 +6 +16 <fe> <fs> <fn> 8192 16383 8192 <loop> -22 -9 +7 +10 <fe> <fs> <fn> 16383 8192 8192 <loop> -13 +14 +17 -15 <fe> <fs> <fn> 16383 8192 8192 <loop> -16 +15 +18 +21 <fe> <fs> <fn> 16383 8192 8192 <loop> +22 -21 -19 +20 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000028",
+    "image": "train\\data\\snipastenew\\0003\\sheet_28.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "hard",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8130 7646 8259 <v> 2 8130 7647 8258 <v> 3 8130 7647 8259 <v> 4 8130 7668 8197 <v> 5 8130 8205 8196 <v> 6 8130 8208 8229 <v> 7 8130 8210 8259 <v> 8 8130 8212 8259 <v> 9 8130 8213 8259 <v> 10 8130 8727 8114 <v> 11 8130 8737 8177 <v> 12 8150 7648 8239 <v> 13 8151 7653 8240 <v> 14 8151 7668 8197 <v> 15 8151 8707 8117 <v> 16 8253 7646 8259 <v> 17 8253 7647 8259 <v> 18 8253 7648 8239 <v> 19 8253 8208 8239 <v> 20 8253 8209 8239 <v> 21 8253 8209 8244 <v> 22 8253 8210 8239 <v> 23 8253 8210 8259 <v> 24 8253 8212 8259 <v> 25 8253 8213 8259 <v> 26 8253 8707 8117 <v> 27 8253 8713 8160 <v> 28 8253 8727 8114 <v> 29 8253 8737 8177 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 12 <e> 4 <ln> 1 13 <e> 5 <ln> 1 16 <e> 6 <ln> 2 3 <e> 7 <ln> 2 4 <e> 8 <ln> 3 17 <e> 9 <ln> 4 14 <e> 10 <ln> 5 6 <e> 11 <ln> 5 10 <e> 12 <ln> 6 7 <e> 13 <ln> 6 8 <e> 14 <ln> 6 9 <e> 15 <ln> 7 8 <e> 16 <ln> 7 23 <e> 17 <ln> 8 9 <e> 18 <ln> 8 24 <e> 19 <ln> 9 11 <e> 20 <ln> 9 25 <e> 21 <ln> 10 11 <e> 22 <ln> 10 15 <e> 23 <ln> 10 28 <e> 24 <ln> 11 29 <e> 25 <ln> 12 18 <e> 26 <ln> 13 14 <e> 27 <ln> 15 26 <e> 28 <ln> 16 17 <e> 29 <ln> 16 18 <e> 30 <ln> 17 18 <e> 31 <ln> 19 20 <e> 32 <ln> 19 21 <e> 33 <ln> 20 21 <e> 34 <ln> 20 22 <e> 35 <ln> 21 23 <e> 36 <ln> 21 24 <e> 37 <ln> 22 25 <e> 38 <ln> 22 27 <e> 39 <ln> 23 24 <e> 40 <ln> 24 25 <e> 41 <ln> 25 29 <e> 42 <ln> 26 27 <e> 43 <ln> 26 28 <e> 44 <ln> 27 29 <e> 45 <ln> 28 29 <e> 46 <ac> 3 8130 7928 8269 7 <e> 47 <ac> 4 8130 7936 8205 5 <e> 48 <ac> 17 8253 7928 8269 23 <e> 49 <ac> 18 8253 7928 8248 19 <ee> <fs> <fn> 0 8192 8192 <loop> +2 -6 -1 <fe> <fs> <fn> 0 8192 8192 <loop> +6 +46 -12 -10 -47 -7 <fe> <fs> <fn> 0 8192 8192 <loop> +13 +17 -14 <fe> <fs> <fn> 0 8192 8192 <loop> +12 +15 -13 <fe> <fs> <fn> 0 8192 8192 <loop> -21 -11 +10 +14 +19 <fe> <fs> <fn> 8192 17 7659 <loop> -5 +3 +25 -29 <fe> <fs> <fn> 8192 450 5513 <loop> +1 +7 +9 -26 -4 <fe> <fs> <fn> 8192 6922 99 <loop> +23 -43 -27 -22 <fe> <fs> <fn> 8192 7659 16366 <loop> -8 -2 +5 +28 <fe> <fs> <fn> 8192 8192 16383 <loop> -16 -46 +8 +48 <fe> <fs> <fn> 8192 8724 16366 <loop> -18 -15 +16 +39 <fe> <fs> <fn> 8192 9461 16284 <loop> -20 -17 +18 +40 <fe> <fs> <fn> 8192 9461 16284 <loop> -24 -19 +20 +41 <fe> <fs> <fn> 8192 16284 6922 <loop> -45 -23 +21 +24 <fe> <fs> <fn> 16383 8192 8192 <loop> -28 +29 -30 <fe> <fs> <fn> 16383 8192 8192 <loop> -48 +30 +49 +31 +33 +35 <fe> <fs> <fn> 16383 8192 8192 <loop> -40 -36 -32 +31 +34 +37 <fe> <fs> <fn> 16383 8192 8192 <loop> -39 -35 +36 <fe> <fs> <fn> 16383 8192 8192 <loop> -41 -37 +38 +44 <fe> <fs> <fn> 16383 8192 8192 <loop> +45 -44 -42 +43 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000075",
+    "image": "train\\data\\snipastenew\\0003\\sheet_75.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8110 10497 8143 <v> 2 8110 10497 8184 <v> 3 8110 11228 8138 <v> 4 8110 11228 8179 <v> 5 8110 11987 8138 <v> 6 8110 11987 8179 <v> 7 8130 10497 8143 <v> 8 8130 10497 8163 <v> 9 8130 11987 8138 <v> 10 8130 11987 8158 <v> 11 8253 10496 8120 <v> 12 8253 10497 8163 <v> 13 8253 11986 8115 <v> 14 8253 11987 8158 <v> 15 8273 10496 8120 <v> 16 8273 10497 8184 <v> 17 8273 11228 8115 <v> 18 8273 11228 8179 <v> 19 8273 11986 8115 <v> 20 8273 11987 8179 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 7 <e> 4 <ln> 2 4 <e> 5 <ln> 2 8 <e> 6 <ln> 2 16 <e> 7 <ln> 3 4 <e> 8 <ln> 3 5 <e> 9 <ln> 4 6 <e> 10 <ln> 5 6 <e> 11 <ln> 5 9 <e> 12 <ln> 6 10 <e> 13 <ln> 6 20 <e> 14 <ln> 7 8 <e> 15 <ln> 7 9 <e> 16 <ln> 8 12 <e> 17 <ln> 9 10 <e> 18 <ln> 10 14 <e> 19 <ln> 11 12 <e> 20 <ln> 11 15 <e> 21 <ln> 12 16 <e> 22 <ln> 13 14 <e> 23 <ln> 13 19 <e> 24 <ln> 14 20 <e> 25 <ln> 15 16 <e> 26 <ln> 15 17 <e> 27 <ln> 16 18 <e> 28 <ln> 17 18 <e> 29 <ln> 17 19 <e> 30 <ln> 18 20 <e> 31 <ln> 19 20 <ee> <fs> <fn> 0 8192 8192 <loop> -7 -2 +1 +4 <fe> <fs> <fn> 0 8192 8192 <loop> +9 -10 -8 +7 <fe> <fs> <fn> 8192 0 8249 <loop> -6 +5 +16 +21 <fe> <fs> <fn> 8192 0 8273 <loop> -1 +3 +14 -5 <fe> <fs> <fn> 8192 0 8273 <loop> +25 -21 -19 +20 <fe> <fs> <fn> 8192 8167 0 <loop> +2 +8 +11 -15 -3 <fe> <fs> <fn> 8192 8192 16383 <loop> +27 +30 -13 -9 -4 +6 <fe> <fs> <fn> 8192 16383 8175 <loop> +10 +12 -17 -11 <fe> <fs> <fn> 8192 16383 8175 <loop> -31 -23 +22 +24 <fe> <fs> <fn> 8192 16383 8192 <loop> +13 -24 -18 -12 <fe> <fs> <fn> 16383 8192 8192 <loop> -27 -25 +26 +28 <fe> <fs> <fn> 16383 8192 8192 <loop> -28 +29 +31 -30 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000084",
+    "image": "train\\data\\snipastenew\\0003\\sheet_84.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8110 7761 8160 <v> 2 8110 7761 8182 <v> 3 8110 7761 8223 <v> 4 8110 7781 8160 <v> 5 8110 7781 8182 <v> 6 8110 8581 8182 <v> 7 8110 8622 8223 <v> 8 8124 8622 8203 <v> 9 8130 7761 8182 <v> 10 8130 8581 8182 <v> 11 8130 8608 8209 <v> 12 8253 7781 8160 <v> 13 8253 8559 8160 <v> 14 8253 8608 8209 <v> 15 8259 8622 8203 <v> 16 8273 7761 8160 <v> 17 8273 7761 8223 <v> 18 8273 8559 8160 <v> 19 8273 8622 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 4 <e> 3 <ln> 1 16 <e> 4 <ln> 2 3 <e> 5 <ln> 2 5 <e> 6 <ln> 2 9 <e> 7 <ln> 3 7 <e> 8 <ln> 3 17 <e> 9 <ln> 4 5 <e> 10 <ln> 4 12 <e> 11 <ln> 5 6 <e> 12 <ln> 6 7 <e> 13 <ln> 6 10 <e> 14 <ln> 7 8 <e> 15 <ln> 7 11 <e> 16 <ln> 7 19 <e> 17 <ln> 8 15 <e> 18 <ln> 9 10 <e> 19 <ln> 10 11 <e> 20 <ln> 12 16 <e> 21 <ln> 13 14 <e> 22 <ln> 13 18 <e> 23 <ln> 14 19 <e> 24 <ln> 15 19 <e> 25 <ln> 16 17 <e> 26 <ln> 16 18 <e> 27 <ln> 17 19 <e> 28 <ln> 18 19 <ee> <fs> <fn> 0 8192 8192 <loop> +5 -9 -2 +1 <fe> <fs> <fn> 0 8192 8192 <loop> -11 -5 +4 +7 -12 <fe> <fs> <fn> 8192 0 8192 <loop> -8 -4 -1 +3 +25 <fe> <fs> <fn> 8192 8192 0 <loop> +13 -18 -6 +5 +11 <fe> <fs> <fn> 8192 8192 0 <loop> +2 +10 +20 -3 <fe> <fs> <fn> 8192 8192 16383 <loop> -7 +8 +27 -16 <fe> <fs> <fn> 8192 13984 2399 <loop> +15 -19 -13 +12 <fe> <fs> <fn> 8192 13984 2399 <loop> -22 +21 +23 -28 <fe> <fs> <fn> 8192 16383 8192 <loop> -24 -17 -14 +16 <fe> <fs> <fn> 16383 8192 8192 <loop> +28 -27 -25 +26 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000005",
+    "image": "train\\data\\snipastenew\\0003\\sheet_05.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8133 7494 8160 <v> 2 8133 7494 8223 <v> 3 8133 8889 8160 <v> 4 8133 8889 8223 <v> 5 8153 7514 8160 <v> 6 8153 8869 8160 <v> 7 8250 7494 8160 <v> 8 8250 7494 8223 <v> 9 8250 7514 8160 <v> 10 8250 7514 8203 <v> 11 8250 8869 8160 <v> 12 8250 8869 8203 <v> 13 8250 8889 8160 <v> 14 8250 8889 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 1 7 <e> 5 <ln> 2 4 <e> 6 <ln> 2 8 <e> 7 <ln> 3 4 <e> 8 <ln> 3 6 <e> 9 <ln> 3 13 <e> 10 <ln> 4 14 <e> 11 <ln> 5 9 <e> 12 <ln> 6 11 <e> 13 <ln> 7 8 <e> 14 <ln> 7 9 <e> 15 <ln> 8 10 <e> 16 <ln> 8 14 <e> 17 <ln> 9 10 <e> 18 <ln> 10 12 <e> 19 <ln> 11 12 <e> 20 <ln> 11 13 <e> 21 <ln> 12 14 <e> 22 <ln> 13 14 <ee> <fs> <fn> 0 8192 8192 <loop> +5 -7 -2 +1 <fe> <fs> <fn> 8192 0 8192 <loop> +13 -6 -1 +4 <fe> <fs> <fn> 8192 8192 0 <loop> -4 +3 +11 -14 <fe> <fs> <fn> 8192 8192 0 <loop> +9 -20 -12 -8 <fe> <fs> <fn> 8192 8192 16383 <loop> +16 -10 -5 +6 <fe> <fs> <fn> 8192 16383 8192 <loop> -9 +7 +10 -22 <fe> <fs> <fn> 16383 8192 8192 <loop> -13 +14 +17 -15 <fe> <fs> <fn> 16383 8192 8192 <loop> -16 +15 +18 +21 <fe> <fs> <fn> 16383 8192 8192 <loop> +22 -21 -19 +20 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000055",
+    "image": "train\\data\\snipastenew\\0003\\sheet_55.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8110 8939 8182 <v> 2 8110 8941 8223 <v> 3 8110 9999 8182 <v> 4 8110 10000 8223 <v> 5 8130 8939 8182 <v> 6 8130 8940 8203 <v> 7 8130 8941 8203 <v> 8 8130 9999 8182 <v> 9 8130 9999 8203 <v> 10 8130 10000 8203 <v> 11 8253 8939 8160 <v> 12 8253 8940 8203 <v> 13 8253 8941 8203 <v> 14 8253 9998 8160 <v> 15 8253 9999 8203 <v> 16 8253 10000 8203 <v> 17 8273 8939 8160 <v> 18 8273 8941 8223 <v> 19 8273 9998 8160 <v> 20 8273 10000 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 2 4 <e> 5 <ln> 2 6 <e> 6 <ln> 2 7 <e> 7 <ln> 2 18 <e> 8 <ln> 3 4 <e> 9 <ln> 3 8 <e> 10 <ln> 4 9 <e> 11 <ln> 4 10 <e> 12 <ln> 4 20 <e> 13 <ln> 5 6 <e> 14 <ln> 5 8 <e> 15 <ln> 7 13 <e> 16 <ln> 8 9 <e> 17 <ln> 10 16 <e> 18 <ln> 11 12 <e> 19 <ln> 11 17 <e> 20 <ln> 12 18 <e> 21 <ln> 13 18 <e> 22 <ln> 14 15 <e> 23 <ln> 14 19 <e> 24 <ln> 15 20 <e> 25 <ln> 16 20 <e> 26 <ln> 17 18 <e> 27 <ln> 17 19 <e> 28 <ln> 18 20 <e> 29 <ln> 19 20 <ee> <fs> <fn> 0 8192 8192 <loop> -8 -2 +1 +4 <fe> <fs> <fn> 8192 0 8192 <loop> -7 +6 +15 +21 <fe> <fs> <fn> 8192 3 8429 <loop> -1 +3 +13 -5 <fe> <fs> <fn> 8192 3 8429 <loop> +26 -20 -18 +19 <fe> <fs> <fn> 8192 8192 0 <loop> +2 +9 -14 -3 <fe> <fs> <fn> 8192 8192 16383 <loop> -4 +7 +28 -12 <fe> <fs> <fn> 8192 16380 7954 <loop> +8 +10 -16 -9 <fe> <fs> <fn> 8192 16380 7954 <loop> -29 -23 +22 +24 <fe> <fs> <fn> 8192 16383 8192 <loop> +12 -25 -17 -11 <fe> <fs> <fn> 16383 8192 8192 <loop> +29 -28 -26 +27 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000012",
+    "image": "train\\data\\snipastenew\\0003\\sheet_12.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8148 7229 8160 <v> 2 8148 7229 8223 <v> 3 8148 9154 8160 <v> 4 8148 9154 8223 <v> 5 8168 7249 8160 <v> 6 8168 9154 8160 <v> 7 8168 9154 8203 <v> 8 8235 7229 8160 <v> 9 8235 7229 8223 <v> 10 8235 7249 8160 <v> 11 8235 7249 8203 <v> 12 8235 9154 8203 <v> 13 8235 9154 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 1 8 <e> 5 <ln> 2 4 <e> 6 <ln> 2 9 <e> 7 <ln> 3 4 <e> 8 <ln> 3 6 <e> 9 <ln> 4 7 <e> 10 <ln> 4 13 <e> 11 <ln> 5 10 <e> 12 <ln> 6 7 <e> 13 <ln> 7 12 <e> 14 <ln> 8 9 <e> 15 <ln> 8 10 <e> 16 <ln> 9 11 <e> 17 <ln> 9 13 <e> 18 <ln> 10 11 <e> 19 <ln> 11 12 <e> 20 <ln> 12 13 <ee> <fs> <fn> 0 8192 8192 <loop> -2 +1 +5 -7 <fe> <fs> <fn> 8192 0 8192 <loop> -6 -1 +4 +14 <fe> <fs> <fn> 8192 8192 0 <loop> -4 +3 +11 -15 <fe> <fs> <fn> 8192 8192 16383 <loop> -10 -5 +6 +17 <fe> <fs> <fn> 8192 16383 8192 <loop> +7 +9 -12 -8 <fe> <fs> <fn> 8192 16383 8192 <loop> +10 -20 -13 -9 <fe> <fs> <fn> 16383 8192 8192 <loop> -14 +15 +18 -16 <fe> <fs> <fn> 16383 8192 8192 <loop> -17 +16 +19 +20 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000070",
+    "image": "train\\data\\snipastenew\\0003\\sheet_70.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8110 7134 8182 <v> 2 8110 7134 8223 <v> 3 8110 8808 8182 <v> 4 8110 8808 8223 <v> 5 8130 7134 8182 <v> 6 8130 7134 8203 <v> 7 8130 8808 8182 <v> 8 8130 8808 8203 <v> 9 8253 7134 8160 <v> 10 8253 7134 8203 <v> 11 8253 8808 8160 <v> 12 8253 8808 8203 <v> 13 8273 7134 8160 <v> 14 8273 7134 8223 <v> 15 8273 8808 8160 <v> 16 8273 8808 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 2 4 <e> 5 <ln> 2 6 <e> 6 <ln> 2 14 <e> 7 <ln> 3 4 <e> 8 <ln> 3 7 <e> 9 <ln> 4 8 <e> 10 <ln> 4 16 <e> 11 <ln> 5 6 <e> 12 <ln> 5 7 <e> 13 <ln> 6 10 <e> 14 <ln> 7 8 <e> 15 <ln> 8 12 <e> 16 <ln> 9 10 <e> 17 <ln> 9 13 <e> 18 <ln> 10 14 <e> 19 <ln> 11 12 <e> 20 <ln> 11 15 <e> 21 <ln> 12 16 <e> 22 <ln> 13 14 <e> 23 <ln> 13 15 <e> 24 <ln> 14 16 <e> 25 <ln> 15 16 <ee> <fs> <fn> 0 8192 8192 <loop> -7 -2 +1 +4 <fe> <fs> <fn> 8192 0 8192 <loop> -6 +5 +13 +18 <fe> <fs> <fn> 8192 0 8208 <loop> -1 +3 +11 -5 <fe> <fs> <fn> 8192 0 8208 <loop> +22 -18 -16 +17 <fe> <fs> <fn> 8192 8192 0 <loop> +2 +8 -12 -3 <fe> <fs> <fn> 8192 8192 16383 <loop> -4 +6 +24 -10 <fe> <fs> <fn> 8192 16383 8175 <loop> +7 +9 -14 -8 <fe> <fs> <fn> 8192 16383 8175 <loop> -25 -20 +19 +21 <fe> <fs> <fn> 8192 16383 8192 <loop> +10 -21 -15 -9 <fe> <fs> <fn> 16383 8192 8192 <loop> +25 -24 -22 +23 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000014",
+    "image": "train\\data\\snipastenew\\0003\\sheet_14.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8153 7229 8160 <v> 2 8153 7229 8223 <v> 3 8153 9154 8160 <v> 4 8153 9154 8223 <v> 5 8174 7249 8160 <v> 6 8174 9154 8160 <v> 7 8174 9154 8203 <v> 8 8230 7229 8160 <v> 9 8230 7229 8223 <v> 10 8230 7249 8160 <v> 11 8230 7249 8203 <v> 12 8230 9154 8203 <v> 13 8230 9154 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 1 8 <e> 5 <ln> 2 4 <e> 6 <ln> 2 9 <e> 7 <ln> 3 4 <e> 8 <ln> 3 6 <e> 9 <ln> 4 7 <e> 10 <ln> 4 13 <e> 11 <ln> 5 10 <e> 12 <ln> 6 7 <e> 13 <ln> 7 12 <e> 14 <ln> 8 9 <e> 15 <ln> 8 10 <e> 16 <ln> 9 11 <e> 17 <ln> 9 13 <e> 18 <ln> 10 11 <e> 19 <ln> 11 12 <e> 20 <ln> 12 13 <ee> <fs> <fn> 0 8192 8192 <loop> -2 +1 +5 -7 <fe> <fs> <fn> 8192 0 8192 <loop> -6 -1 +4 +14 <fe> <fs> <fn> 8192 8192 0 <loop> -4 +3 +11 -15 <fe> <fs> <fn> 8192 8192 16383 <loop> -10 -5 +6 +17 <fe> <fs> <fn> 8192 16383 8192 <loop> +7 +9 -12 -8 <fe> <fs> <fn> 8192 16383 8192 <loop> +10 -20 -13 -9 <fe> <fs> <fn> 16383 8192 8192 <loop> -14 +15 +18 -16 <fe> <fs> <fn> 16383 8192 8192 <loop> -17 +16 +19 +20 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000018",
+    "image": "train\\data\\snipastenew\\0003\\sheet_18.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8156 7417 8223 <v> 2 8156 7428 8207 <v> 3 8156 7428 8223 <v> 4 8156 7458 8160 <v> 5 8156 8966 8160 <v> 6 8156 8966 8222 <v> 7 8156 8966 8223 <v> 8 8173 7417 8203 <v> 9 8176 7429 8206 <v> 10 8176 7458 8160 <v> 11 8176 8945 8160 <v> 12 8227 7417 8203 <v> 13 8227 7417 8223 <v> 14 8227 7428 8223 <v> 15 8227 8945 8160 <v> 16 8227 8945 8203 <v> 17 8227 8966 8160 <v> 18 8227 8966 8222 <v> 19 8227 8966 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 8 <e> 4 <ln> 1 9 <e> 5 <ln> 1 13 <e> 6 <ln> 2 3 <e> 7 <ln> 2 4 <e> 8 <ln> 3 7 <e> 9 <ln> 3 14 <e> 10 <ln> 4 5 <e> 11 <ln> 4 10 <e> 12 <ln> 5 6 <e> 13 <ln> 5 11 <e> 14 <ln> 5 17 <e> 15 <ln> 6 7 <e> 16 <ln> 6 18 <e> 17 <ln> 7 19 <e> 18 <ln> 8 12 <e> 19 <ln> 9 10 <e> 20 <ln> 11 15 <e> 21 <ln> 12 13 <e> 22 <ln> 12 16 <e> 23 <ln> 13 14 <e> 24 <ln> 14 19 <e> 25 <ln> 15 16 <e> 26 <ln> 15 17 <e> 27 <ln> 16 19 <e> 28 <ln> 17 18 <e> 29 <ln> 18 19 <ee> <fs> <fn> 0 8192 8192 <loop> -1 +2 -6 <fe> <fs> <fn> 0 8192 8192 <loop> -7 +6 +8 -15 -12 -10 <fe> <fs> <fn> 8192 0 8192 <loop> +3 +18 +21 -5 <fe> <fs> <fn> 8192 1302 3760 <loop> +11 -19 -4 +1 +7 <fe> <fs> <fn> 8192 8192 0 <loop> -26 -20 -13 +14 <fe> <fs> <fn> 8192 8192 16383 <loop> +23 -9 -2 +5 <fe> <fs> <fn> 8192 8192 16383 <loop> +24 -17 -8 +9 <fe> <fs> <fn> 8192 16383 8192 <loop> -28 -14 +12 +16 <fe> <fs> <fn> 8192 16383 8192 <loop> -29 -16 +15 +17 <fe> <fs> <fn> 16383 8192 8192 <loop> -21 +22 +27 -24 -23 <fe> <fs> <fn> 16383 8192 8192 <loop> -27 -25 +26 +28 +29 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000029",
+    "image": "train\\data\\snipastenew\\0003\\sheet_29.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8130 7641 8160 <v> 2 8130 7641 8223 <v> 3 8130 8742 8160 <v> 4 8130 8742 8223 <v> 5 8151 7662 8160 <v> 6 8151 8721 8160 <v> 7 8253 7641 8160 <v> 8 8253 7641 8223 <v> 9 8253 7662 8160 <v> 10 8253 7662 8203 <v> 11 8253 8721 8160 <v> 12 8253 8721 8203 <v> 13 8253 8742 8160 <v> 14 8253 8742 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 1 7 <e> 5 <ln> 2 4 <e> 6 <ln> 2 8 <e> 7 <ln> 3 4 <e> 8 <ln> 3 6 <e> 9 <ln> 3 13 <e> 10 <ln> 4 14 <e> 11 <ln> 5 9 <e> 12 <ln> 6 11 <e> 13 <ln> 7 8 <e> 14 <ln> 7 9 <e> 15 <ln> 8 10 <e> 16 <ln> 8 14 <e> 17 <ln> 9 10 <e> 18 <ln> 10 12 <e> 19 <ln> 11 12 <e> 20 <ln> 11 13 <e> 21 <ln> 12 14 <e> 22 <ln> 13 14 <ee> <fs> <fn> 0 8192 8192 <loop> +1 +5 -7 -2 <fe> <fs> <fn> 8192 0 8192 <loop> -6 -1 +4 +13 <fe> <fs> <fn> 8192 8192 0 <loop> -4 +3 +11 -14 <fe> <fs> <fn> 8192 8192 0 <loop> +9 -20 -12 -8 <fe> <fs> <fn> 8192 8192 16383 <loop> -10 -5 +6 +16 <fe> <fs> <fn> 8192 16383 8192 <loop> -22 -9 +7 +10 <fe> <fs> <fn> 16383 8192 8192 <loop> -13 +14 +17 -15 <fe> <fs> <fn> 16383 8192 8192 <loop> -16 +15 +18 +21 <fe> <fs> <fn> 16383 8192 8192 <loop> +22 -21 -19 +20 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000032",
+    "image": "train\\data\\snipastenew\\0003\\sheet_32.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8130 7242 8160 <v> 2 8130 7242 8223 <v> 3 8130 9141 8160 <v> 4 8130 9141 8223 <v> 5 8151 7262 8160 <v> 6 8151 9121 8160 <v> 7 8253 7242 8160 <v> 8 8253 7242 8223 <v> 9 8253 7262 8160 <v> 10 8253 7262 8203 <v> 11 8253 9121 8160 <v> 12 8253 9121 8203 <v> 13 8253 9141 8160 <v> 14 8253 9141 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 1 7 <e> 5 <ln> 2 4 <e> 6 <ln> 2 8 <e> 7 <ln> 3 4 <e> 8 <ln> 3 6 <e> 9 <ln> 3 13 <e> 10 <ln> 4 14 <e> 11 <ln> 5 9 <e> 12 <ln> 6 11 <e> 13 <ln> 7 8 <e> 14 <ln> 7 9 <e> 15 <ln> 8 10 <e> 16 <ln> 8 14 <e> 17 <ln> 9 10 <e> 18 <ln> 10 12 <e> 19 <ln> 11 12 <e> 20 <ln> 11 13 <e> 21 <ln> 12 14 <e> 22 <ln> 13 14 <ee> <fs> <fn> 0 8192 8192 <loop> +5 -7 -2 +1 <fe> <fs> <fn> 8192 0 8192 <loop> -6 -1 +4 +13 <fe> <fs> <fn> 8192 8192 0 <loop> -4 +3 +11 -14 <fe> <fs> <fn> 8192 8192 0 <loop> +9 -20 -12 -8 <fe> <fs> <fn> 8192 8192 16383 <loop> -10 -5 +6 +16 <fe> <fs> <fn> 8192 16383 8192 <loop> -22 -9 +7 +10 <fe> <fs> <fn> 16383 8192 8192 <loop> -13 +14 +17 -15 <fe> <fs> <fn> 16383 8192 8192 <loop> -16 +15 +18 +21 <fe> <fs> <fn> 16383 8192 8192 <loop> +22 -21 -19 +20 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000036",
+    "image": "train\\data\\snipastenew\\0003\\sheet_36.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8130 7744 8160 <v> 2 8130 7744 8223 <v> 3 8130 8639 8160 <v> 4 8130 8639 8223 <v> 5 8151 7764 8160 <v> 6 8151 8619 8160 <v> 7 8253 7744 8160 <v> 8 8253 7744 8223 <v> 9 8253 7764 8160 <v> 10 8253 7764 8203 <v> 11 8253 8619 8160 <v> 12 8253 8619 8203 <v> 13 8253 8639 8160 <v> 14 8253 8639 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 1 7 <e> 5 <ln> 2 4 <e> 6 <ln> 2 8 <e> 7 <ln> 3 4 <e> 8 <ln> 3 6 <e> 9 <ln> 3 13 <e> 10 <ln> 4 14 <e> 11 <ln> 5 9 <e> 12 <ln> 6 11 <e> 13 <ln> 7 8 <e> 14 <ln> 7 9 <e> 15 <ln> 8 10 <e> 16 <ln> 8 14 <e> 17 <ln> 9 10 <e> 18 <ln> 10 12 <e> 19 <ln> 11 12 <e> 20 <ln> 11 13 <e> 21 <ln> 12 14 <e> 22 <ln> 13 14 <ee> <fs> <fn> 0 8192 8192 <loop> +5 -7 -2 +1 <fe> <fs> <fn> 8192 0 8192 <loop> -6 -1 +4 +13 <fe> <fs> <fn> 8192 8192 0 <loop> -4 +3 +11 -14 <fe> <fs> <fn> 8192 8192 0 <loop> +9 -20 -12 -8 <fe> <fs> <fn> 8192 8192 16383 <loop> -10 -5 +6 +16 <fe> <fs> <fn> 8192 16383 8192 <loop> -22 -9 +7 +10 <fe> <fs> <fn> 16383 8192 8192 <loop> -13 +14 +17 -15 <fe> <fs> <fn> 16383 8192 8192 <loop> -16 +15 +18 +21 <fe> <fs> <fn> 16383 8192 8192 <loop> +22 -21 -19 +20 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000004",
+    "image": "train\\data\\snipastenew\\0003\\sheet_04.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 7916 8133 8160 <v> 2 7916 8133 8223 <v> 3 7916 8250 8160 <v> 4 7916 8250 8223 <v> 5 7937 8153 8160 <v> 6 7937 8250 8160 <v> 7 7937 8250 8203 <v> 8 8446 8153 8160 <v> 9 8446 8250 8160 <v> 10 8446 8250 8203 <v> 11 8467 8133 8160 <v> 12 8467 8133 8223 <v> 13 8467 8250 8160 <v> 14 8467 8250 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 1 11 <e> 5 <ln> 2 4 <e> 6 <ln> 2 12 <e> 7 <ln> 3 4 <e> 8 <ln> 3 6 <e> 9 <ln> 4 7 <e> 10 <ln> 4 14 <e> 11 <ln> 5 6 <e> 12 <ln> 6 7 <e> 13 <ln> 7 10 <e> 14 <ln> 8 9 <e> 15 <ln> 8 11 <e> 16 <ln> 9 10 <e> 17 <ln> 9 13 <e> 18 <ln> 10 14 <e> 19 <ln> 11 12 <e> 20 <ln> 11 13 <e> 21 <ln> 12 14 <e> 22 <ln> 13 14 <ee> <fs> <fn> 0 8192 8192 <loop> -2 +1 +5 -7 <fe> <fs> <fn> 8192 0 8192 <loop> +19 -6 -1 +4 <fe> <fs> <fn> 8192 8192 0 <loop> +2 +8 -11 -3 <fe> <fs> <fn> 8192 8192 0 <loop> -20 -15 +14 +17 <fe> <fs> <fn> 8192 8192 16383 <loop> -5 +6 +21 -10 <fe> <fs> <fn> 8192 16383 8192 <loop> +7 +9 -12 -8 <fe> <fs> <fn> 8192 16383 8192 <loop> +10 -18 -13 -9 <fe> <fs> <fn> 8192 16383 8192 <loop> -22 -17 +16 +18 <fe> <fs> <fn> 16383 8192 8192 <loop> +22 -21 -19 +20 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000015",
+    "image": "train\\data\\snipastenew\\0003\\sheet_15.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8153 7252 8160 <v> 2 8153 7252 8223 <v> 3 8153 9131 8160 <v> 4 8153 9131 8223 <v> 5 8174 7252 8160 <v> 6 8174 7252 8203 <v> 7 8174 9131 8160 <v> 8 8174 9131 8203 <v> 9 8230 7252 8203 <v> 10 8230 7252 8223 <v> 11 8230 9131 8203 <v> 12 8230 9131 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 3 <e> 3 <ln> 1 5 <e> 4 <ln> 2 4 <e> 5 <ln> 2 6 <e> 6 <ln> 2 10 <e> 7 <ln> 3 4 <e> 8 <ln> 3 7 <e> 9 <ln> 4 8 <e> 10 <ln> 4 12 <e> 11 <ln> 5 6 <e> 12 <ln> 6 9 <e> 13 <ln> 7 8 <e> 14 <ln> 8 11 <e> 15 <ln> 9 10 <e> 16 <ln> 9 11 <e> 17 <ln> 10 12 <e> 18 <ln> 11 12 <ee> <fs> <fn> 0 8192 8192 <loop> +1 +4 -7 -2 <fe> <fs> <fn> 8192 0 8192 <loop> -1 +3 +11 -5 <fe> <fs> <fn> 8192 0 8192 <loop> -6 +5 +12 +15 <fe> <fs> <fn> 8192 8192 16383 <loop> -10 -4 +6 +17 <fe> <fs> <fn> 8192 16383 8192 <loop> +7 +9 -13 -8 <fe> <fs> <fn> 8192 16383 8192 <loop> +10 -18 -14 -9 <fe> <fs> <fn> 16383 8192 8192 <loop> -17 -15 +16 +18 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  },
+  {
+    "id": "0003__json_000082",
+    "image": "train\\data\\snipastenew\\0003\\sheet_82.png",
+    "representation": "v2",
+    "project_id": "0003",
+    "component_family": "json",
+    "difficulty": "medium",
+    "system": "You are a curtain wall CAD reverse engineering assistant.\nInput: A 2D engineering drawing (grey background) containing orthographic views and a 3D wireframe preview.\n\nColor Semantics:\n- Yellow: Visible edges and main solid outlines.\n- Green: Hidden features and back edges.\n- Blue/Cyan: Dimensions, angles, and annotations.\n\nTask:\nReconstruct a fully closed, editable 3D BRep model from the drawing.\n\nOutput Format STRICT RULES (No plain text, topology-explicit BRep sequence ONLY):\n- <ms>/<me>: model start/end.\n- <vs>/<ve>: global vertex table; each <v> is '<v> vid x y z'.\n- <es>/<ee>: global edge table; line edge is '<e> eid <ln> v1 v2'.\n- Arc edge is '<e> eid <ac> v1 xm ym zm v2'.\n- <fs>/<fe>: face start/end; each face contains '<fn> nx ny nz <loop> signed_edge_ids'.\n- Signed edge ids use +eid or -eid to encode loop orientation.\n- Coordinates and normals are 14-bit integers in [0, 16383].",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<image>\nExtract the geometry and output the complete 3D BRep sequence."
+      },
+      {
+        "from": "gpt",
+        "value": "<ms> <vs> <v> 1 8110 7653 8223 <v> 2 8110 7694 8182 <v> 3 8110 8730 8182 <v> 4 8110 8730 8223 <v> 5 8124 7653 8203 <v> 6 8130 7667 8209 <v> 7 8130 7694 8182 <v> 8 8130 8730 8182 <v> 9 8130 8730 8203 <v> 10 8253 7667 8209 <v> 11 8253 7716 8160 <v> 12 8253 8730 8160 <v> 13 8253 8730 8203 <v> 14 8259 7653 8203 <v> 15 8273 7653 8223 <v> 16 8273 7716 8160 <v> 17 8273 8730 8160 <v> 18 8273 8730 8223 <ve> <es> <e> 1 <ln> 1 2 <e> 2 <ln> 1 4 <e> 3 <ln> 1 5 <e> 4 <ln> 1 6 <e> 5 <ln> 1 15 <e> 6 <ln> 2 3 <e> 7 <ln> 2 7 <e> 8 <ln> 3 4 <e> 9 <ln> 3 8 <e> 10 <ln> 4 9 <e> 11 <ln> 4 18 <e> 12 <ln> 5 14 <e> 13 <ln> 6 7 <e> 14 <ln> 7 8 <e> 15 <ln> 8 9 <e> 16 <ln> 9 13 <e> 17 <ln> 10 11 <e> 18 <ln> 10 15 <e> 19 <ln> 11 16 <e> 20 <ln> 12 13 <e> 21 <ln> 12 17 <e> 22 <ln> 13 18 <e> 23 <ln> 14 15 <e> 24 <ln> 15 16 <e> 25 <ln> 15 18 <e> 26 <ln> 16 17 <e> 27 <ln> 17 18 <ee> <fs> <fn> 0 8192 8192 <loop> -6 -1 +2 -8 <fe> <fs> <fn> 8192 0 8192 <loop> -5 +3 +12 +23 <fe> <fs> <fn> 8192 2399 2399 <loop> +1 +7 -13 -4 <fe> <fs> <fn> 8192 2399 2399 <loop> -24 -18 +17 +19 <fe> <fs> <fn> 8192 8192 0 <loop> +6 +9 -14 -7 <fe> <fs> <fn> 8192 8192 16383 <loop> -2 +5 +25 -11 <fe> <fs> <fn> 8192 16383 8192 <loop> +8 +10 -15 -9 <fe> <fs> <fn> 8192 16383 8192 <loop> +11 -22 -16 -10 <fe> <fs> <fn> 8192 16383 8192 <loop> -27 -21 +20 +22 <fe> <fs> <fn> 16383 8192 8192 <loop> +27 -25 +24 +26 <fe> <me>"
+      }
+    ],
+    "gt_step_source": "canonical_from_normalized_json"
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "coord_csv": "train\\data_run_full_q14_v2\\coord_range_clean_all_r8000.csv",
+  "excluded_out_of_range_samples": 59,
+  "splits": {
+    "train": {
+      "input": 4262,
+      "kept": 4249,
+      "removed": 13,
+      "kept_rate": 0.99695
+    },
+    "val": {
+      "input": 1255,
+      "kept": 1209,
+      "removed": 46,
+      "kept_rate": 0.963347
+    },
+    "test": {
+      "input": 633,
+      "kept": 633,
+      "removed": 0,
+      "kept_rate": 1.0
+    },
+    "all": {
+      "input": 6150,
+      "kept": 6091,
+      "removed": 59,
+      "kept_rate": 0.990407
+    }
+  }
+}

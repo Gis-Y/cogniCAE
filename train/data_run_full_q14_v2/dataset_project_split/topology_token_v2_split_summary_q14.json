@@ -1,0 +1,56 @@
+{
+  "summary": [
+    {
+      "split": "train",
+      "total": 4291,
+      "ok": 4291,
+      "topology_graph_exact_rate": 1.0,
+      "strict_face_loop_exact_rate": 0.965742,
+      "strict_topology_exact_rate": 0.965742,
+      "vertices_exact_rate": 1.0,
+      "edges_exact_rate": 1.0,
+      "edge_incidence_exact_rate": 1.0,
+      "signed_incidence_exact_rate": 1.0,
+      "degenerate_edges_removed": 732
+    },
+    {
+      "split": "val",
+      "total": 1264,
+      "ok": 1264,
+      "topology_graph_exact_rate": 1.0,
+      "strict_face_loop_exact_rate": 0.910601,
+      "strict_topology_exact_rate": 0.910601,
+      "vertices_exact_rate": 1.0,
+      "edges_exact_rate": 1.0,
+      "edge_incidence_exact_rate": 1.0,
+      "signed_incidence_exact_rate": 1.0,
+      "degenerate_edges_removed": 430
+    },
+    {
+      "split": "test",
+      "total": 633,
+      "ok": 633,
+      "topology_graph_exact_rate": 1.0,
+      "strict_face_loop_exact_rate": 0.993681,
+      "strict_topology_exact_rate": 0.993681,
+      "vertices_exact_rate": 1.0,
+      "edges_exact_rate": 1.0,
+      "edge_incidence_exact_rate": 1.0,
+      "signed_incidence_exact_rate": 1.0,
+      "degenerate_edges_removed": 8
+    },
+    {
+      "split": "all",
+      "total": 6188,
+      "ok": 6188,
+      "topology_graph_exact_rate": 1.0,
+      "strict_face_loop_exact_rate": 0.957337,
+      "strict_topology_exact_rate": 0.957337,
+      "vertices_exact_rate": 1.0,
+      "edges_exact_rate": 1.0,
+      "edge_incidence_exact_rate": 1.0,
+      "signed_incidence_exact_rate": 1.0,
+      "degenerate_edges_removed": 1170
+    }
+  ]
+}

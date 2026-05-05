@@ -1,0 +1,280 @@
+{
+  "summaries": [
+    {
+      "label": "clean_inrange_q14_topology_spanscore",
+      "source_report": "train\\data_run_full_q14_v2\\benchmark_v2_q14_clean_inrange_roundtrip_topology_spanscore.json",
+      "headline": {
+        "total": 6091,
+        "ok": 6091,
+        "failed": 0,
+        "occ_read_rate": 1.0,
+        "shape_valid_rate": 0.997209,
+        "avg_chamfer_mean_mm": null,
+        "avg_hausdorff_mm": null,
+        "avg_abs_face_count_error": 0.108357,
+        "avg_abs_edge_count_error": 4.719422,
+        "avg_abs_vertex_count_error": 5.858316,
+        "gt_step_source": "canonical_from_normalized_json"
+      },
+      "robust": {
+        "label": "clean_inrange_q14_topology_spanscore",
+        "total": 6091,
+        "occ_read_rate": 1.0,
+        "shape_valid_rate": 0.997209,
+        "shape_invalid_count": 17,
+        "topology_count_changed_count": 3549,
+        "topology_count_changed_rate": 0.582663,
+        "chamfer_mean_mm": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "max": null
+        },
+        "hausdorff_mm": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "p95": null,
+          "max": null
+        },
+        "bbox_max_abs_span_error_mm": {
+          "count": 6091,
+          "mean": 1.358758,
+          "median": 0.709424,
+          "p95": 0.97597,
+          "max": 282.891613
+        },
+        "abs_face_count_error": {
+          "count": 6091,
+          "mean": 0.108357,
+          "median": 0.0,
+          "p95": 1.0,
+          "max": 5.0
+        },
+        "abs_edge_count_error": {
+          "count": 6091,
+          "mean": 4.719422,
+          "median": 2.0,
+          "p95": 18.0,
+          "max": 91.0
+        },
+        "abs_vertex_count_error": {
+          "count": 6091,
+          "mean": 5.858316,
+          "median": 2.0,
+          "p95": 26.0,
+          "max": 128.0
+        }
+      },
+      "worst_hausdorff": [],
+      "worst_chamfer": []
+    }
+  ],
+  "split_summaries": [
+    {
+      "label": "train_clean_inrange",
+      "total": 4249,
+      "occ_read_rate": 1.0,
+      "shape_valid_rate": 0.99647,
+      "shape_invalid_count": 15,
+      "topology_count_changed_count": 2700,
+      "topology_count_changed_rate": 0.635444,
+      "chamfer_mean_mm": {
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      },
+      "hausdorff_mm": {
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      },
+      "bbox_max_abs_span_error_mm": {
+        "count": 4249,
+        "mean": 0.759809,
+        "median": 0.713101,
+        "p95": 0.966215,
+        "max": 44.903955
+      },
+      "abs_face_count_error": {
+        "count": 4249,
+        "mean": 0.114851,
+        "median": 0.0,
+        "p95": 1.0,
+        "max": 5.0
+      },
+      "abs_edge_count_error": {
+        "count": 4249,
+        "mean": 4.6731,
+        "median": 2.0,
+        "p95": 15.0,
+        "max": 91.0
+      },
+      "abs_vertex_count_error": {
+        "count": 4249,
+        "mean": 5.572841,
+        "median": 2.0,
+        "p95": 22.0,
+        "max": 128.0
+      }
+    },
+    {
+      "label": "val_clean_inrange",
+      "total": 1209,
+      "occ_read_rate": 1.0,
+      "shape_valid_rate": 0.999173,
+      "shape_invalid_count": 1,
+      "topology_count_changed_count": 814,
+      "topology_count_changed_rate": 0.673284,
+      "chamfer_mean_mm": {
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      },
+      "hausdorff_mm": {
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      },
+      "bbox_max_abs_span_error_mm": {
+        "count": 1209,
+        "mean": 3.803396,
+        "median": 0.689498,
+        "p95": 8.124783,
+        "max": 282.891613
+      },
+      "abs_face_count_error": {
+        "count": 1209,
+        "mean": 0.139785,
+        "median": 0.0,
+        "p95": 1.0,
+        "max": 5.0
+      },
+      "abs_edge_count_error": {
+        "count": 1209,
+        "mean": 7.257237,
+        "median": 2.0,
+        "p95": 29.6,
+        "max": 55.0
+      },
+      "abs_vertex_count_error": {
+        "count": 1209,
+        "mean": 9.801489,
+        "median": 2.0,
+        "p95": 40.0,
+        "max": 71.0
+      }
+    },
+    {
+      "label": "test_clean_inrange",
+      "total": 633,
+      "occ_read_rate": 1.0,
+      "shape_valid_rate": 0.99842,
+      "shape_invalid_count": 1,
+      "topology_count_changed_count": 35,
+      "topology_count_changed_rate": 0.055292,
+      "chamfer_mean_mm": {
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      },
+      "hausdorff_mm": {
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      },
+      "bbox_max_abs_span_error_mm": {
+        "count": 633,
+        "mean": 0.710054,
+        "median": 0.716801,
+        "p95": 0.950853,
+        "max": 1.139109
+      },
+      "abs_face_count_error": {
+        "count": 633,
+        "mean": 0.004739,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 1.0
+      },
+      "abs_edge_count_error": {
+        "count": 633,
+        "mean": 0.183254,
+        "median": 0.0,
+        "p95": 1.0,
+        "max": 38.0
+      },
+      "abs_vertex_count_error": {
+        "count": 633,
+        "mean": 0.243286,
+        "median": 0.0,
+        "p95": 1.0,
+        "max": 61.0
+      }
+    },
+    {
+      "label": "all_clean_inrange",
+      "total": 6091,
+      "occ_read_rate": 1.0,
+      "shape_valid_rate": 0.997209,
+      "shape_invalid_count": 17,
+      "topology_count_changed_count": 3549,
+      "topology_count_changed_rate": 0.582663,
+      "chamfer_mean_mm": {
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      },
+      "hausdorff_mm": {
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p95": null,
+        "max": null
+      },
+      "bbox_max_abs_span_error_mm": {
+        "count": 6091,
+        "mean": 1.358758,
+        "median": 0.709424,
+        "p95": 0.97597,
+        "max": 282.891613
+      },
+      "abs_face_count_error": {
+        "count": 6091,
+        "mean": 0.108357,
+        "median": 0.0,
+        "p95": 1.0,
+        "max": 5.0
+      },
+      "abs_edge_count_error": {
+        "count": 6091,
+        "mean": 4.719422,
+        "median": 2.0,
+        "p95": 18.0,
+        "max": 91.0
+      },
+      "abs_vertex_count_error": {
+        "count": 6091,
+        "mean": 5.858316,
+        "median": 2.0,
+        "p95": 26.0,
+        "max": 128.0
+      }
+    }
+  ]
+}

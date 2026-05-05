@@ -1,0 +1,59 @@
+{
+  "q_bits": 14,
+  "representation": "v2",
+  "split_by": "sample",
+  "gt_step_source": "canonical_from_normalized_json",
+  "limit_subdirs": [
+    "0003"
+  ],
+  "special_tokens": [
+    "<ms>",
+    "<me>",
+    "<vs>",
+    "<ve>",
+    "<v>",
+    "<es>",
+    "<ee>",
+    "<e>",
+    "<fs>",
+    "<fe>",
+    "<fn>",
+    "<loop>",
+    "<ln>",
+    "<ac>"
+  ],
+  "levels": 16384,
+  "precision_mm": 0.9766,
+  "total_samples": 84,
+  "train_samples": 68,
+  "val_samples": 8,
+  "test_samples": 8,
+  "status_counts": {
+    "ok": 84
+  },
+  "difficulty_distribution": {
+    "simple": 0,
+    "medium": 83,
+    "hard": 1
+  },
+  "project_count": 1,
+  "component_family_count": 1,
+  "split_projects": {
+    "train": [
+      "0003"
+    ],
+    "val": [
+      "0003"
+    ],
+    "test": [
+      "0003"
+    ]
+  },
+  "token_distribution": {
+    "min": 233,
+    "max": 631,
+    "mean": 317.8,
+    "median": 309
+  },
+  "max_seq_tokens_limit": 6000
+}

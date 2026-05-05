@@ -1,0 +1,4 @@
+﻿config,shape_valid_rate,invalid_count,chamfer_mean_mm,chamfer_median_mm,chamfer_p95_mm,hausdorff_mean_mm,hausdorff_median_mm,hausdorff_p95_mm,hausdorff_max_mm,avg_abs_face_count_error,avg_abs_edge_count_error,avg_abs_vertex_count_error,invalid_ids
+q12_before,0.988095,1,1.677617,1.067243,1.594929,8.079308,2.019771,17.767146,427.206453,0.071429,0.761905,0.738095,0003__json_000028
+q12_postcheck_linearized,0.988095,1,1.405619,1.067243,1.594929,4.191869,2.019771,17.767146,100.66154,0.083333,1.035714,1.083333,0003__json_000028
+q14,1.0,0,0.246757,0.282652,0.31973,1.24848,0.456329,1.857691,19.456475,0.035714,0.738095,0.761905,

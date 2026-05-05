@@ -1,0 +1,416 @@
+{
+  "total": 58,
+  "ok": 58,
+  "failed": 0,
+  "skipped": 0,
+  "duration_sec": 5.54,
+  "gt_step_source": "canonical_from_normalized_json",
+  "details": [
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000001.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000001.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000001.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000002.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000002.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000002.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000003.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000003.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000003.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000004.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000004.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000004.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000005.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000005.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000005.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000006.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000006.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000006.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000007.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000007.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000007.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000008.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000008.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000008.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000009.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000009.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000009.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000010.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000010.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000010.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000011.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000011.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000011.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000012.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000012.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000012.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000013.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000013.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000013.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000014.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000014.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000014.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000015.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000015.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000015.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000016.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000016.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000016.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000017.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000017.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000017.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000018.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000018.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000018.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000019.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000019.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000019.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000020.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000020.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000020.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000021.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000021.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000021.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000022.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000022.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000022.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000023.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000023.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000023.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000024.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000024.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000024.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000025.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000025.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000025.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000026.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000026.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000026.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000027.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000027.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000027.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000028.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000028.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000028.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000029.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000029.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000029.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000030.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000030.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000030.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000031.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000031.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000031.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000032.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000032.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000032.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000033.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000033.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000033.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000034.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000034.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000034.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000035.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000035.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000035.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000036.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000036.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000036.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000037.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000037.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000037.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000038.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000038.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000038.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000039.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000039.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000039.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000040.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000040.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000040.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000041.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000041.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000041.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000042.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000042.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000042.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000043.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000043.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000043.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000044.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000044.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000044.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000045.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000045.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000045.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000046.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000046.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000046.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000047.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000047.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000047.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000048.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000048.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000048.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000049.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000049.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000049.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000050.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000050.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000050.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000051.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000051.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000051.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000052.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000052.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000052.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000053.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000053.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000053.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000054.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000054.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000054.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000055.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000055.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000055.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000056.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000056.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000056.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000057.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000057.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000057.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    },
+    {
+      "json": "train\\data\\jsonnew\\0010\\json_000058.json",
+      "step": "train\\data\\jsonnew\\0010\\json_000058.step",
+      "log": "train\\data\\jsonnew\\0010\\json_000058.log",
+      "status": "ok",
+      "gt_step_source": "canonical_from_normalized_json"
+    }
+  ]
+}

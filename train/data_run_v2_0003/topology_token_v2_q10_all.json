@@ -1,0 +1,4142 @@
+{
+  "summary": {
+    "total": 84,
+    "ok": 84,
+    "failed": 0,
+    "topology_exact_rate": 1.0,
+    "structural_count_exact_rate": 1.0,
+    "vertices_exact_rate": 1.0,
+    "edges_exact_rate": 1.0,
+    "edge_incidence_exact_rate": 1.0,
+    "signed_incidence_exact_rate": 1.0,
+    "face_loop_exact_rate": 1.0,
+    "total_raw_degenerate_edges_removed": 54,
+    "avg_abs_vertex_count_error": 0.0,
+    "avg_abs_edge_count_error": 0.0,
+    "avg_abs_face_count_error": 0.0,
+    "avg_abs_loop_ref_count_error": 0.0
+  },
+  "settings": {
+    "representation": "v2",
+    "q_bits": 10,
+    "include_normals": true
+  },
+  "details": [
+    {
+      "id": "0003__json_000071",
+      "json": "train\\data\\jsonnew\\0003\\json_000071.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "sequence": {
+        "n_tokens": 321,
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_lines": 25,
+        "n_arcs": 0,
+        "n_edges": 25,
+        "n_loop_refs": 40
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000083",
+      "json": "train\\data\\jsonnew\\0003\\json_000083.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 18,
+        "n_global_edges": 28,
+        "n_faces": 11,
+        "n_loop_refs": 47
+      },
+      "sequence": {
+        "n_tokens": 375,
+        "n_vertices": 18,
+        "n_global_edges": 28,
+        "n_faces": 11,
+        "n_lines": 23,
+        "n_arcs": 5,
+        "n_edges": 28,
+        "n_loop_refs": 47
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 18,
+        "n_global_edges": 28,
+        "n_faces": 11,
+        "n_loop_refs": 47
+      },
+      "degenerate_edges": {
+        "raw_dropped": 2,
+        "decoded_dropped": 0,
+        "removed_by_codec": 2
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000009",
+      "json": "train\\data\\jsonnew\\0003\\json_000009.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "sequence": {
+        "n_tokens": 259,
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_lines": 20,
+        "n_arcs": 0,
+        "n_edges": 20,
+        "n_loop_refs": 32
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000013",
+      "json": "train\\data\\jsonnew\\0003\\json_000013.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "sequence": {
+        "n_tokens": 259,
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_lines": 20,
+        "n_arcs": 0,
+        "n_edges": 20,
+        "n_loop_refs": 32
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000067",
+      "json": "train\\data\\jsonnew\\0003\\json_000067.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 18,
+        "n_global_edges": 27,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "sequence": {
+        "n_tokens": 341,
+        "n_vertices": 18,
+        "n_global_edges": 27,
+        "n_faces": 10,
+        "n_lines": 27,
+        "n_arcs": 0,
+        "n_edges": 27,
+        "n_loop_refs": 40
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 18,
+        "n_global_edges": 27,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000037",
+      "json": "train\\data\\jsonnew\\0003\\json_000037.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "sequence": {
+        "n_tokens": 285,
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_lines": 22,
+        "n_arcs": 0,
+        "n_edges": 22,
+        "n_loop_refs": 36
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000053",
+      "json": "train\\data\\jsonnew\\0003\\json_000053.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "sequence": {
+        "n_tokens": 321,
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_lines": 25,
+        "n_arcs": 0,
+        "n_edges": 25,
+        "n_loop_refs": 40
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000050",
+      "json": "train\\data\\jsonnew\\0003\\json_000050.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "sequence": {
+        "n_tokens": 297,
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_lines": 18,
+        "n_arcs": 4,
+        "n_edges": 22,
+        "n_loop_refs": 36
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000081",
+      "json": "train\\data\\jsonnew\\0003\\json_000081.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 17,
+        "n_global_edges": 26,
+        "n_faces": 10,
+        "n_loop_refs": 43
+      },
+      "sequence": {
+        "n_tokens": 334,
+        "n_vertices": 17,
+        "n_global_edges": 26,
+        "n_faces": 10,
+        "n_lines": 26,
+        "n_arcs": 0,
+        "n_edges": 26,
+        "n_loop_refs": 43
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 17,
+        "n_global_edges": 26,
+        "n_faces": 10,
+        "n_loop_refs": 43
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000048",
+      "json": "train\\data\\jsonnew\\0003\\json_000048.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "sequence": {
+        "n_tokens": 297,
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_lines": 18,
+        "n_arcs": 4,
+        "n_edges": 22,
+        "n_loop_refs": 36
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000002",
+      "json": "train\\data\\jsonnew\\0003\\json_000002.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "sequence": {
+        "n_tokens": 259,
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_lines": 20,
+        "n_arcs": 0,
+        "n_edges": 20,
+        "n_loop_refs": 32
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000041",
+      "json": "train\\data\\jsonnew\\0003\\json_000041.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 15,
+        "n_global_edges": 22,
+        "n_faces": 8,
+        "n_loop_refs": 33
+      },
+      "sequence": {
+        "n_tokens": 292,
+        "n_vertices": 15,
+        "n_global_edges": 22,
+        "n_faces": 8,
+        "n_lines": 18,
+        "n_arcs": 4,
+        "n_edges": 22,
+        "n_loop_refs": 33
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 15,
+        "n_global_edges": 22,
+        "n_faces": 8,
+        "n_loop_refs": 33
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000042",
+      "json": "train\\data\\jsonnew\\0003\\json_000042.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "sequence": {
+        "n_tokens": 271,
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_lines": 16,
+        "n_arcs": 4,
+        "n_edges": 20,
+        "n_loop_refs": 32
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000044",
+      "json": "train\\data\\jsonnew\\0003\\json_000044.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 15,
+        "n_global_edges": 23,
+        "n_faces": 9,
+        "n_loop_refs": 38
+      },
+      "sequence": {
+        "n_tokens": 309,
+        "n_vertices": 15,
+        "n_global_edges": 23,
+        "n_faces": 9,
+        "n_lines": 19,
+        "n_arcs": 4,
+        "n_edges": 23,
+        "n_loop_refs": 38
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 15,
+        "n_global_edges": 23,
+        "n_faces": 9,
+        "n_loop_refs": 38
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000033",
+      "json": "train\\data\\jsonnew\\0003\\json_000033.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "sequence": {
+        "n_tokens": 285,
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_lines": 22,
+        "n_arcs": 0,
+        "n_edges": 22,
+        "n_loop_refs": 36
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000024",
+      "json": "train\\data\\jsonnew\\0003\\json_000024.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 15,
+        "n_global_edges": 24,
+        "n_faces": 10,
+        "n_loop_refs": 39
+      },
+      "sequence": {
+        "n_tokens": 310,
+        "n_vertices": 15,
+        "n_global_edges": 24,
+        "n_faces": 10,
+        "n_lines": 24,
+        "n_arcs": 0,
+        "n_edges": 24,
+        "n_loop_refs": 39
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 15,
+        "n_global_edges": 24,
+        "n_faces": 10,
+        "n_loop_refs": 39
+      },
+      "degenerate_edges": {
+        "raw_dropped": 2,
+        "decoded_dropped": 0,
+        "removed_by_codec": 2
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000019",
+      "json": "train\\data\\jsonnew\\0003\\json_000019.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 10,
+        "n_loop_refs": 38
+      },
+      "sequence": {
+        "n_tokens": 294,
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 10,
+        "n_lines": 22,
+        "n_arcs": 0,
+        "n_edges": 22,
+        "n_loop_refs": 38
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 10,
+        "n_loop_refs": 38
+      },
+      "degenerate_edges": {
+        "raw_dropped": 4,
+        "decoded_dropped": 0,
+        "removed_by_codec": 4
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000046",
+      "json": "train\\data\\jsonnew\\0003\\json_000046.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 18,
+        "n_global_edges": 29,
+        "n_faces": 12,
+        "n_loop_refs": 48
+      },
+      "sequence": {
+        "n_tokens": 397,
+        "n_vertices": 18,
+        "n_global_edges": 29,
+        "n_faces": 12,
+        "n_lines": 21,
+        "n_arcs": 8,
+        "n_edges": 29,
+        "n_loop_refs": 48
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 18,
+        "n_global_edges": 29,
+        "n_faces": 12,
+        "n_loop_refs": 48
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000068",
+      "json": "train\\data\\jsonnew\\0003\\json_000068.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "sequence": {
+        "n_tokens": 321,
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_lines": 25,
+        "n_arcs": 0,
+        "n_edges": 25,
+        "n_loop_refs": 40
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000008",
+      "json": "train\\data\\jsonnew\\0003\\json_000008.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "sequence": {
+        "n_tokens": 259,
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_lines": 20,
+        "n_arcs": 0,
+        "n_edges": 20,
+        "n_loop_refs": 32
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000035",
+      "json": "train\\data\\jsonnew\\0003\\json_000035.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "sequence": {
+        "n_tokens": 285,
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_lines": 22,
+        "n_arcs": 0,
+        "n_edges": 22,
+        "n_loop_refs": 36
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000069",
+      "json": "train\\data\\jsonnew\\0003\\json_000069.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "sequence": {
+        "n_tokens": 321,
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_lines": 25,
+        "n_arcs": 0,
+        "n_edges": 25,
+        "n_loop_refs": 40
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000003",
+      "json": "train\\data\\jsonnew\\0003\\json_000003.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 9,
+        "n_loop_refs": 34
+      },
+      "sequence": {
+        "n_tokens": 268,
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 9,
+        "n_lines": 20,
+        "n_arcs": 0,
+        "n_edges": 20,
+        "n_loop_refs": 34
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 9,
+        "n_loop_refs": 34
+      },
+      "degenerate_edges": {
+        "raw_dropped": 4,
+        "decoded_dropped": 0,
+        "removed_by_codec": 4
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000017",
+      "json": "train\\data\\jsonnew\\0003\\json_000017.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 17,
+        "n_global_edges": 26,
+        "n_faces": 10,
+        "n_loop_refs": 42
+      },
+      "sequence": {
+        "n_tokens": 333,
+        "n_vertices": 17,
+        "n_global_edges": 26,
+        "n_faces": 10,
+        "n_lines": 26,
+        "n_arcs": 0,
+        "n_edges": 26,
+        "n_loop_refs": 42
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 17,
+        "n_global_edges": 26,
+        "n_faces": 10,
+        "n_loop_refs": 42
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000039",
+      "json": "train\\data\\jsonnew\\0003\\json_000039.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 17,
+        "n_global_edges": 27,
+        "n_faces": 11,
+        "n_loop_refs": 46
+      },
+      "sequence": {
+        "n_tokens": 349,
+        "n_vertices": 17,
+        "n_global_edges": 27,
+        "n_faces": 11,
+        "n_lines": 27,
+        "n_arcs": 0,
+        "n_edges": 27,
+        "n_loop_refs": 46
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 17,
+        "n_global_edges": 27,
+        "n_faces": 11,
+        "n_loop_refs": 46
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000043",
+      "json": "train\\data\\jsonnew\\0003\\json_000043.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "sequence": {
+        "n_tokens": 297,
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_lines": 18,
+        "n_arcs": 4,
+        "n_edges": 22,
+        "n_loop_refs": 36
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000023",
+      "json": "train\\data\\jsonnew\\0003\\json_000023.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "sequence": {
+        "n_tokens": 259,
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_lines": 20,
+        "n_arcs": 0,
+        "n_edges": 20,
+        "n_loop_refs": 32
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000047",
+      "json": "train\\data\\jsonnew\\0003\\json_000047.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "sequence": {
+        "n_tokens": 271,
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_lines": 16,
+        "n_arcs": 4,
+        "n_edges": 20,
+        "n_loop_refs": 32
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000025",
+      "json": "train\\data\\jsonnew\\0003\\json_000025.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "sequence": {
+        "n_tokens": 285,
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_lines": 22,
+        "n_arcs": 0,
+        "n_edges": 22,
+        "n_loop_refs": 36
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000006",
+      "json": "train\\data\\jsonnew\\0003\\json_000006.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "sequence": {
+        "n_tokens": 259,
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_lines": 20,
+        "n_arcs": 0,
+        "n_edges": 20,
+        "n_loop_refs": 32
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000007",
+      "json": "train\\data\\jsonnew\\0003\\json_000007.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 12,
+        "n_global_edges": 18,
+        "n_faces": 8,
+        "n_loop_refs": 30
+      },
+      "sequence": {
+        "n_tokens": 242,
+        "n_vertices": 12,
+        "n_global_edges": 18,
+        "n_faces": 8,
+        "n_lines": 18,
+        "n_arcs": 0,
+        "n_edges": 18,
+        "n_loop_refs": 30
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 12,
+        "n_global_edges": 18,
+        "n_faces": 8,
+        "n_loop_refs": 30
+      },
+      "degenerate_edges": {
+        "raw_dropped": 8,
+        "decoded_dropped": 0,
+        "removed_by_codec": 8
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000059",
+      "json": "train\\data\\jsonnew\\0003\\json_000059.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "sequence": {
+        "n_tokens": 321,
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_lines": 25,
+        "n_arcs": 0,
+        "n_edges": 25,
+        "n_loop_refs": 40
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000077",
+      "json": "train\\data\\jsonnew\\0003\\json_000077.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "sequence": {
+        "n_tokens": 321,
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_lines": 25,
+        "n_arcs": 0,
+        "n_edges": 25,
+        "n_loop_refs": 40
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000010",
+      "json": "train\\data\\jsonnew\\0003\\json_000010.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 22,
+        "n_global_edges": 34,
+        "n_faces": 13,
+        "n_loop_refs": 54
+      },
+      "sequence": {
+        "n_tokens": 431,
+        "n_vertices": 22,
+        "n_global_edges": 34,
+        "n_faces": 13,
+        "n_lines": 34,
+        "n_arcs": 0,
+        "n_edges": 34,
+        "n_loop_refs": 54
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 22,
+        "n_global_edges": 34,
+        "n_faces": 13,
+        "n_loop_refs": 54
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000061",
+      "json": "train\\data\\jsonnew\\0003\\json_000061.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "sequence": {
+        "n_tokens": 321,
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_lines": 25,
+        "n_arcs": 0,
+        "n_edges": 25,
+        "n_loop_refs": 40
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000022",
+      "json": "train\\data\\jsonnew\\0003\\json_000022.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 9,
+        "n_loop_refs": 34
+      },
+      "sequence": {
+        "n_tokens": 268,
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 9,
+        "n_lines": 20,
+        "n_arcs": 0,
+        "n_edges": 20,
+        "n_loop_refs": 34
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 9,
+        "n_loop_refs": 34
+      },
+      "degenerate_edges": {
+        "raw_dropped": 4,
+        "decoded_dropped": 0,
+        "removed_by_codec": 4
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000076",
+      "json": "train\\data\\jsonnew\\0003\\json_000076.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "sequence": {
+        "n_tokens": 321,
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_lines": 25,
+        "n_arcs": 0,
+        "n_edges": 25,
+        "n_loop_refs": 40
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000045",
+      "json": "train\\data\\jsonnew\\0003\\json_000045.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "sequence": {
+        "n_tokens": 271,
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_lines": 16,
+        "n_arcs": 4,
+        "n_edges": 20,
+        "n_loop_refs": 32
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000011",
+      "json": "train\\data\\jsonnew\\0003\\json_000011.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 9,
+        "n_loop_refs": 34
+      },
+      "sequence": {
+        "n_tokens": 268,
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 9,
+        "n_lines": 20,
+        "n_arcs": 0,
+        "n_edges": 20,
+        "n_loop_refs": 34
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 9,
+        "n_loop_refs": 34
+      },
+      "degenerate_edges": {
+        "raw_dropped": 4,
+        "decoded_dropped": 0,
+        "removed_by_codec": 4
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000060",
+      "json": "train\\data\\jsonnew\\0003\\json_000060.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "sequence": {
+        "n_tokens": 321,
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_lines": 25,
+        "n_arcs": 0,
+        "n_edges": 25,
+        "n_loop_refs": 40
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000049",
+      "json": "train\\data\\jsonnew\\0003\\json_000049.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "sequence": {
+        "n_tokens": 271,
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_lines": 16,
+        "n_arcs": 4,
+        "n_edges": 20,
+        "n_loop_refs": 32
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000001",
+      "json": "train\\data\\jsonnew\\0003\\json_000001.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "sequence": {
+        "n_tokens": 259,
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_lines": 20,
+        "n_arcs": 0,
+        "n_edges": 20,
+        "n_loop_refs": 32
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000056",
+      "json": "train\\data\\jsonnew\\0003\\json_000056.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "sequence": {
+        "n_tokens": 321,
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_lines": 25,
+        "n_arcs": 0,
+        "n_edges": 25,
+        "n_loop_refs": 40
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000052",
+      "json": "train\\data\\jsonnew\\0003\\json_000052.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 24,
+        "n_faces": 9,
+        "n_loop_refs": 37
+      },
+      "sequence": {
+        "n_tokens": 306,
+        "n_vertices": 16,
+        "n_global_edges": 24,
+        "n_faces": 9,
+        "n_lines": 24,
+        "n_arcs": 0,
+        "n_edges": 24,
+        "n_loop_refs": 37
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 24,
+        "n_faces": 9,
+        "n_loop_refs": 37
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000078",
+      "json": "train\\data\\jsonnew\\0003\\json_000078.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "sequence": {
+        "n_tokens": 321,
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_lines": 25,
+        "n_arcs": 0,
+        "n_edges": 25,
+        "n_loop_refs": 40
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000038",
+      "json": "train\\data\\jsonnew\\0003\\json_000038.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "sequence": {
+        "n_tokens": 285,
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_lines": 22,
+        "n_arcs": 0,
+        "n_edges": 22,
+        "n_loop_refs": 36
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000064",
+      "json": "train\\data\\jsonnew\\0003\\json_000064.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "sequence": {
+        "n_tokens": 321,
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_lines": 25,
+        "n_arcs": 0,
+        "n_edges": 25,
+        "n_loop_refs": 40
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000079",
+      "json": "train\\data\\jsonnew\\0003\\json_000079.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "sequence": {
+        "n_tokens": 321,
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_lines": 25,
+        "n_arcs": 0,
+        "n_edges": 25,
+        "n_loop_refs": 40
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000054",
+      "json": "train\\data\\jsonnew\\0003\\json_000054.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "sequence": {
+        "n_tokens": 321,
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_lines": 25,
+        "n_arcs": 0,
+        "n_edges": 25,
+        "n_loop_refs": 40
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000026",
+      "json": "train\\data\\jsonnew\\0003\\json_000026.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "sequence": {
+        "n_tokens": 259,
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_lines": 20,
+        "n_arcs": 0,
+        "n_edges": 20,
+        "n_loop_refs": 32
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000072",
+      "json": "train\\data\\jsonnew\\0003\\json_000072.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "sequence": {
+        "n_tokens": 321,
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_lines": 25,
+        "n_arcs": 0,
+        "n_edges": 25,
+        "n_loop_refs": 40
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000065",
+      "json": "train\\data\\jsonnew\\0003\\json_000065.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "sequence": {
+        "n_tokens": 321,
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_lines": 25,
+        "n_arcs": 0,
+        "n_edges": 25,
+        "n_loop_refs": 40
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000030",
+      "json": "train\\data\\jsonnew\\0003\\json_000030.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "sequence": {
+        "n_tokens": 285,
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_lines": 22,
+        "n_arcs": 0,
+        "n_edges": 22,
+        "n_loop_refs": 36
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000028",
+      "json": "train\\data\\jsonnew\\0003\\json_000028.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 20,
+        "n_global_edges": 31,
+        "n_faces": 19,
+        "n_loop_refs": 64
+      },
+      "sequence": {
+        "n_tokens": 470,
+        "n_vertices": 20,
+        "n_global_edges": 31,
+        "n_faces": 19,
+        "n_lines": 27,
+        "n_arcs": 4,
+        "n_edges": 31,
+        "n_loop_refs": 64
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 20,
+        "n_global_edges": 31,
+        "n_faces": 19,
+        "n_loop_refs": 64
+      },
+      "degenerate_edges": {
+        "raw_dropped": 22,
+        "decoded_dropped": 0,
+        "removed_by_codec": 22
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000075",
+      "json": "train\\data\\jsonnew\\0003\\json_000075.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 20,
+        "n_global_edges": 31,
+        "n_faces": 12,
+        "n_loop_refs": 51
+      },
+      "sequence": {
+        "n_tokens": 396,
+        "n_vertices": 20,
+        "n_global_edges": 31,
+        "n_faces": 12,
+        "n_lines": 31,
+        "n_arcs": 0,
+        "n_edges": 31,
+        "n_loop_refs": 51
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 20,
+        "n_global_edges": 31,
+        "n_faces": 12,
+        "n_loop_refs": 51
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000084",
+      "json": "train\\data\\jsonnew\\0003\\json_000084.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 19,
+        "n_global_edges": 28,
+        "n_faces": 10,
+        "n_loop_refs": 43
+      },
+      "sequence": {
+        "n_tokens": 354,
+        "n_vertices": 19,
+        "n_global_edges": 28,
+        "n_faces": 10,
+        "n_lines": 28,
+        "n_arcs": 0,
+        "n_edges": 28,
+        "n_loop_refs": 43
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 19,
+        "n_global_edges": 28,
+        "n_faces": 10,
+        "n_loop_refs": 43
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000005",
+      "json": "train\\data\\jsonnew\\0003\\json_000005.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "sequence": {
+        "n_tokens": 285,
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_lines": 22,
+        "n_arcs": 0,
+        "n_edges": 22,
+        "n_loop_refs": 36
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000055",
+      "json": "train\\data\\jsonnew\\0003\\json_000055.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "sequence": {
+        "n_tokens": 321,
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_lines": 25,
+        "n_arcs": 0,
+        "n_edges": 25,
+        "n_loop_refs": 40
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000012",
+      "json": "train\\data\\jsonnew\\0003\\json_000012.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "sequence": {
+        "n_tokens": 259,
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_lines": 20,
+        "n_arcs": 0,
+        "n_edges": 20,
+        "n_loop_refs": 32
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000070",
+      "json": "train\\data\\jsonnew\\0003\\json_000070.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "sequence": {
+        "n_tokens": 321,
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_lines": 25,
+        "n_arcs": 0,
+        "n_edges": 25,
+        "n_loop_refs": 40
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000014",
+      "json": "train\\data\\jsonnew\\0003\\json_000014.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "sequence": {
+        "n_tokens": 259,
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_lines": 20,
+        "n_arcs": 0,
+        "n_edges": 20,
+        "n_loop_refs": 32
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000018",
+      "json": "train\\data\\jsonnew\\0003\\json_000018.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 17,
+        "n_global_edges": 26,
+        "n_faces": 11,
+        "n_loop_refs": 44
+      },
+      "sequence": {
+        "n_tokens": 342,
+        "n_vertices": 17,
+        "n_global_edges": 26,
+        "n_faces": 11,
+        "n_lines": 26,
+        "n_arcs": 0,
+        "n_edges": 26,
+        "n_loop_refs": 44
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 17,
+        "n_global_edges": 26,
+        "n_faces": 11,
+        "n_loop_refs": 44
+      },
+      "degenerate_edges": {
+        "raw_dropped": 4,
+        "decoded_dropped": 0,
+        "removed_by_codec": 4
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000029",
+      "json": "train\\data\\jsonnew\\0003\\json_000029.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "sequence": {
+        "n_tokens": 285,
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_lines": 22,
+        "n_arcs": 0,
+        "n_edges": 22,
+        "n_loop_refs": 36
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000032",
+      "json": "train\\data\\jsonnew\\0003\\json_000032.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "sequence": {
+        "n_tokens": 285,
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_lines": 22,
+        "n_arcs": 0,
+        "n_edges": 22,
+        "n_loop_refs": 36
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000036",
+      "json": "train\\data\\jsonnew\\0003\\json_000036.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "sequence": {
+        "n_tokens": 285,
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_lines": 22,
+        "n_arcs": 0,
+        "n_edges": 22,
+        "n_loop_refs": 36
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000004",
+      "json": "train\\data\\jsonnew\\0003\\json_000004.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "sequence": {
+        "n_tokens": 285,
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_lines": 22,
+        "n_arcs": 0,
+        "n_edges": 22,
+        "n_loop_refs": 36
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000015",
+      "json": "train\\data\\jsonnew\\0003\\json_000015.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 12,
+        "n_global_edges": 18,
+        "n_faces": 7,
+        "n_loop_refs": 28
+      },
+      "sequence": {
+        "n_tokens": 233,
+        "n_vertices": 12,
+        "n_global_edges": 18,
+        "n_faces": 7,
+        "n_lines": 18,
+        "n_arcs": 0,
+        "n_edges": 18,
+        "n_loop_refs": 28
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 12,
+        "n_global_edges": 18,
+        "n_faces": 7,
+        "n_loop_refs": 28
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000082",
+      "json": "train\\data\\jsonnew\\0003\\json_000082.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 18,
+        "n_global_edges": 27,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "sequence": {
+        "n_tokens": 341,
+        "n_vertices": 18,
+        "n_global_edges": 27,
+        "n_faces": 10,
+        "n_lines": 27,
+        "n_arcs": 0,
+        "n_edges": 27,
+        "n_loop_refs": 40
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 18,
+        "n_global_edges": 27,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000063",
+      "json": "train\\data\\jsonnew\\0003\\json_000063.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 20,
+        "n_global_edges": 32,
+        "n_faces": 12,
+        "n_loop_refs": 50
+      },
+      "sequence": {
+        "n_tokens": 400,
+        "n_vertices": 20,
+        "n_global_edges": 32,
+        "n_faces": 12,
+        "n_lines": 32,
+        "n_arcs": 0,
+        "n_edges": 32,
+        "n_loop_refs": 50
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 20,
+        "n_global_edges": 32,
+        "n_faces": 12,
+        "n_loop_refs": 50
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000027",
+      "json": "train\\data\\jsonnew\\0003\\json_000027.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 12,
+        "n_global_edges": 18,
+        "n_faces": 7,
+        "n_loop_refs": 28
+      },
+      "sequence": {
+        "n_tokens": 233,
+        "n_vertices": 12,
+        "n_global_edges": 18,
+        "n_faces": 7,
+        "n_lines": 18,
+        "n_arcs": 0,
+        "n_edges": 18,
+        "n_loop_refs": 28
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 12,
+        "n_global_edges": 18,
+        "n_faces": 7,
+        "n_loop_refs": 28
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000073",
+      "json": "train\\data\\jsonnew\\0003\\json_000073.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "sequence": {
+        "n_tokens": 321,
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_lines": 25,
+        "n_arcs": 0,
+        "n_edges": 25,
+        "n_loop_refs": 40
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000074",
+      "json": "train\\data\\jsonnew\\0003\\json_000074.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "sequence": {
+        "n_tokens": 321,
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_lines": 25,
+        "n_arcs": 0,
+        "n_edges": 25,
+        "n_loop_refs": 40
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000021",
+      "json": "train\\data\\jsonnew\\0003\\json_000021.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "sequence": {
+        "n_tokens": 259,
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_lines": 20,
+        "n_arcs": 0,
+        "n_edges": 20,
+        "n_loop_refs": 32
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000051",
+      "json": "train\\data\\jsonnew\\0003\\json_000051.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "sequence": {
+        "n_tokens": 285,
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_lines": 22,
+        "n_arcs": 0,
+        "n_edges": 22,
+        "n_loop_refs": 36
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000016",
+      "json": "train\\data\\jsonnew\\0003\\json_000016.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "sequence": {
+        "n_tokens": 259,
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_lines": 20,
+        "n_arcs": 0,
+        "n_edges": 20,
+        "n_loop_refs": 32
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000034",
+      "json": "train\\data\\jsonnew\\0003\\json_000034.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "sequence": {
+        "n_tokens": 285,
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_lines": 22,
+        "n_arcs": 0,
+        "n_edges": 22,
+        "n_loop_refs": 36
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000062",
+      "json": "train\\data\\jsonnew\\0003\\json_000062.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "sequence": {
+        "n_tokens": 321,
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_lines": 25,
+        "n_arcs": 0,
+        "n_edges": 25,
+        "n_loop_refs": 40
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000058",
+      "json": "train\\data\\jsonnew\\0003\\json_000058.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "sequence": {
+        "n_tokens": 321,
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_lines": 25,
+        "n_arcs": 0,
+        "n_edges": 25,
+        "n_loop_refs": 40
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000040",
+      "json": "train\\data\\jsonnew\\0003\\json_000040.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 19,
+        "n_global_edges": 28,
+        "n_faces": 10,
+        "n_loop_refs": 43
+      },
+      "sequence": {
+        "n_tokens": 354,
+        "n_vertices": 19,
+        "n_global_edges": 28,
+        "n_faces": 10,
+        "n_lines": 28,
+        "n_arcs": 0,
+        "n_edges": 28,
+        "n_loop_refs": 43
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 19,
+        "n_global_edges": 28,
+        "n_faces": 10,
+        "n_loop_refs": 43
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000031",
+      "json": "train\\data\\jsonnew\\0003\\json_000031.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "sequence": {
+        "n_tokens": 285,
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_lines": 22,
+        "n_arcs": 0,
+        "n_edges": 22,
+        "n_loop_refs": 36
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 14,
+        "n_global_edges": 22,
+        "n_faces": 9,
+        "n_loop_refs": 36
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000057",
+      "json": "train\\data\\jsonnew\\0003\\json_000057.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 22,
+        "n_global_edges": 34,
+        "n_faces": 12,
+        "n_loop_refs": 50
+      },
+      "sequence": {
+        "n_tokens": 420,
+        "n_vertices": 22,
+        "n_global_edges": 34,
+        "n_faces": 12,
+        "n_lines": 34,
+        "n_arcs": 0,
+        "n_edges": 34,
+        "n_loop_refs": 50
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 22,
+        "n_global_edges": 34,
+        "n_faces": 12,
+        "n_loop_refs": 50
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000066",
+      "json": "train\\data\\jsonnew\\0003\\json_000066.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 20,
+        "n_global_edges": 32,
+        "n_faces": 12,
+        "n_loop_refs": 50
+      },
+      "sequence": {
+        "n_tokens": 400,
+        "n_vertices": 20,
+        "n_global_edges": 32,
+        "n_faces": 12,
+        "n_lines": 32,
+        "n_arcs": 0,
+        "n_edges": 32,
+        "n_loop_refs": 50
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 20,
+        "n_global_edges": 32,
+        "n_faces": 12,
+        "n_loop_refs": 50
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000080",
+      "json": "train\\data\\jsonnew\\0003\\json_000080.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "sequence": {
+        "n_tokens": 336,
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_lines": 20,
+        "n_arcs": 5,
+        "n_edges": 25,
+        "n_loop_refs": 40
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 16,
+        "n_global_edges": 25,
+        "n_faces": 10,
+        "n_loop_refs": 40
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    },
+    {
+      "id": "0003__json_000020",
+      "json": "train\\data\\jsonnew\\0003\\json_000020.json",
+      "representation": "v2",
+      "q_bits": 10,
+      "raw_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "sequence": {
+        "n_tokens": 259,
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_lines": 20,
+        "n_arcs": 0,
+        "n_edges": 20,
+        "n_loop_refs": 32
+      },
+      "decode_errors": [],
+      "decoded_counts": {
+        "n_vertices": 13,
+        "n_global_edges": 20,
+        "n_faces": 8,
+        "n_loop_refs": 32
+      },
+      "degenerate_edges": {
+        "raw_dropped": 0,
+        "decoded_dropped": 0,
+        "removed_by_codec": 0
+      },
+      "metrics": {
+        "structural_count_exact": true,
+        "vertices_exact": true,
+        "edges_exact": true,
+        "edge_incidence_exact": true,
+        "signed_incidence_exact": true,
+        "face_loop_exact": true,
+        "topology_exact": true
+      },
+      "count_diff": {
+        "n_vertices": 0,
+        "n_global_edges": 0,
+        "n_faces": 0,
+        "n_loop_refs": 0
+      }
+    }
+  ]
+}

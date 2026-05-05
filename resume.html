@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>简历 — CAD/图形学开发工程师</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 10.5pt; line-height: 1.65; color: #222; background: #e8ecf1; }
+  .page { max-width: 800px; margin: 20px auto; background: #fff; padding: 40px 44px; }
+  .header { text-align: center; margin-bottom: 20px; }
+  .header h1 { font-size: 22pt; font-weight: 700; letter-spacing: 2px; margin-bottom: 6px; }
+  .header .contact { font-size: 9.5pt; color: #555; }
+  .header .contact span { margin: 0 8px; }
+  .section { margin-bottom: 18px; }
+  .section-title { font-size: 12pt; font-weight: 700; color: #1a3a5c; border-bottom: 2px solid #1a3a5c; padding-bottom: 2px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+  .entry { margin-bottom: 12px; }
+  .entry-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
+  .entry-title { font-weight: 700; font-size: 11pt; }
+  .entry-sub { color: #555; font-size: 9.5pt; }
+  .entry-date { color: #888; font-size: 9pt; white-space: nowrap; }
+  ul { padding-left: 18px; }
+  li { margin-bottom: 2px; }
+  .skill-grid { display: grid; grid-template-columns: 100px 1fr; gap: 4px 12px; }
+  .skill-cat { font-weight: 700; color: #1a3a5c; font-size: 10pt; }
+  .skill-items { color: #333; }
+  .tag { display: inline-block; background: #eaf2f9; color: #1a3a5c; padding: 1px 6px; margin: 1px 2px; border-radius: 3px; font-size: 9pt; }
+  .pub { margin-bottom: 6px; }
+  .pub-title { font-weight: 600; }
+  .pub-authors { color: #555; font-size: 9.5pt; }
+  .pub-venue { color: #888; font-size: 9pt; font-style: italic; }
+  a { color: #1a3a5c; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ========== HEADER ========== -->
+<div class="header">
+  <h1>姓名</h1>
+  <div class="contact">
+    <span>📧 email@example.com</span>
+    <span>📱 (86) 138-xxxx-xxxx</span>
+    <span>🔗 github.com/username</span>
+  </div>
+  <div class="contact">
+    <span>📍 城市</span>
+    <span>🎓 XX大学 · 机械工程/计算机 硕士 (2027届)</span>
+  </div>
+</div>
+
+<!-- ========== 求职意向 ========== -->
+<div class="section">
+  <div class="section-title">求职意向</div>
+  <div style="display:flex; gap:30px;">
+    <span><strong>岗位：</strong>CAD 软件开发 / 几何引擎开发 / 图形学工程师</span>
+    <span><strong>地点：</strong>不限</span>
+    <span><strong>状态：</strong>研二，可实习</span>
+  </div>
+</div>
+
+<!-- ========== 项目经验 ========== -->
+<div class="section">
+  <div class="section-title">项目经验</div>
+
+  <!-- CogniCAE -->
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title">CogniCAE — 幕墙 CAD 智能重建与钣金展开系统</span>
+      <span class="entry-date">2024.09 – 至今</span>
+    </div>
+    <div class="entry-sub">核心开发者（独立负责架构设计到部署）</div>
+    <ul>
+      <li>从零构建 C++ 桌面 CAD 应用（~20K 行代码），基于 <strong>Qt 5.14 + OpenCASCADE 7.5.0 + OpenGL 3.3 Core</strong>，支持 STEP/IGES/STL/BREP/GLTF 多格式导入导出与 3D 可视化</li>
+      <li>实现 <strong>GPU 颜色编码拾取系统</strong>：基于 PickingFBO 离屏渲染 + 面/边 ID 编码，支持点选、框选、套索选择，单帧拾取延迟 &lt;1ms</li>
+      <li>设计 <strong>LOD 动态细节层次管理器</strong>，根据相机距离自适应调整渲染精度，支持线框/着色/混合三种渲染模式</li>
+      <li>开发 <strong>SceneGraph 装配体层级树</strong>，基于访问者模式实现 JSON 反序列化到 OCC 拓扑结构的双向映射</li>
+      <li>集成 <strong>钣金展开子模块</strong>（静态库），基于 Eigen3 + libonestep 实现一步展开算法，输出 DXF 二维展开图</li>
+      <li>项目采用 CMake 构建系统，MSVC 2017 编译，模块化分层架构（10 个独立模块），完整客户端-服务器推理管线</li>
+    </ul>
+  </div>
+
+  <!-- AI Inference Pipeline -->
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title">CurtainWall2STEP — 2D 工程图纸到 3D BRep STEP 重建</span>
+      <span class="entry-date">2025.01 – 至今</span>
+    </div>
+    <div class="entry-sub">独立研究（SCI 一区投稿中）</div>
+    <ul>
+      <li>构建 <strong>CurtainWall2STEP-10K</strong> 开源数据集：1 万对幕墙工程图纸→STEP 模型，按项目级划分 train/val/test，标注难度等级</li>
+      <li>设计 <strong>Vertex+Edge 拓扑显式 BRep 序列化方案</strong>：自定义 15 个特殊 token，14-bit 均匀量化（坐标精度 0.977mm，范围 ±8000mm），将三维 BRep 拓扑编码为 LLM 可生成的文本序列</li>
+      <li>基于 <strong>Qwen3.5-9B VLM</strong> 实现 2D→3D 重建：LoRA 微调（r=8, alpha=16），bf16 混合精度训练，仅训练 ~0.1% 参数</li>
+      <li>开发 <strong>解码后验证 + 重试机制</strong>：对生成序列做拓扑合法性检查（面/边/顶点一致性），不合法时自动重试（最多 3 次）</li>
+      <li>实现 <strong>拓扑感知几何修复模块</strong>：端点捕捉 → 共面投影 → sewing 缝合 → ShapeFix 修复，将离散边集还原为封闭 BRep Solid</li>
+      <li>搭建 <strong>FastAPI 推理服务</strong>（上传→异步推理→WebSocket 通知→STEP 下载），与 C++ 客户端通过 HTTP/WebSocket 通信</li>
+      <li>建立完整 <strong>Benchmark 评估体系</strong>：坐标 RMSE、法线角度误差、free edge 数、STEP 生成成功率、下游钣金展开成功率</li>
+    </ul>
+  </div>
+
+  <!-- CAD Sequence Codec -->
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title">BRep 序列编解码器 + 闭环验证管线</span>
+      <span class="entry-date">2025.02 – 2025.03</span>
+    </div>
+    <ul>
+      <li>实现 BRep → Token Sequence 编解码：顶点去重与 canonical ordering（坐标字典序），有向边环表示（+eid/-eid 区分方向），面按法线+中心点排序</li>
+      <li>14-bit 均匀量化的理论误差分析：坐标最大误差 0.977mm，法线角度最大误差 0.007°，量化引入的额外自由边 &lt;1%</li>
+      <li>开发 <strong>全自动闭环验证脚本</strong>：STEP→JSON→序列编码→解码→STEP，对比原始与重建模型的边数/面数/自由边/体积误差</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ========== 技术技能 ========== -->
+<div class="section">
+  <div class="section-title">技术技能</div>
+  <div class="skill-grid">
+    <div class="skill-cat">编程语言</div>
+    <div class="skill-items"><span class="tag">C++17</span> <span class="tag">Python</span> <span class="tag">GLSL</span> <span class="tag">CMake</span></div>
+
+    <div class="skill-cat">CAD 内核</div>
+    <div class="skill-items"><span class="tag">OpenCASCADE 7.5</span> <span class="tag">STEP/IGES/BREP/STL</span> <span class="tag">cadquery</span> <span class="tag">BRep 拓扑操作</span> <span class="tag">ShapeFix/Healing</span></div>
+
+    <div class="skill-cat">图形渲染</div>
+    <div class="skill-items"><span class="tag">OpenGL 3.3 Core</span> <span class="tag">Shader 编程</span> <span class="tag">FBO/离屏渲染</span> <span class="tag">GPU Picking</span> <span class="tag">LOD 管理</span></div>
+
+    <div class="skill-cat">UI 框架</div>
+    <div class="skill-items"><span class="tag">Qt 5.14 (Widgets/OpenGL/Network/WebSockets)</span></div>
+
+    <div class="skill-cat">深度学习</div>
+    <div class="skill-items"><span class="tag">PyTorch</span> <span class="tag">LoRA/PEFT</span> <span class="tag">VLM 微调</span> <span class="tag">Unsloth</span> <span class="tag">混合精度训练</span></div>
+
+    <div class="skill-cat">数学库</div>
+    <div class="skill-items"><span class="tag">Eigen3</span> <span class="tag">计算几何</span> <span class="tag">数值优化</span></div>
+
+    <div class="skill-cat">后端/部署</div>
+    <div class="skill-items"><span class="tag">FastAPI</span> <span class="tag">HTTP/WebSocket</span> <span class="tag">多线程</span> <span class="tag">异步推理</span></div>
+
+    <div class="skill-cat">工具链</div>
+    <div class="skill-items"><span class="tag">Git</span> <span class="tag">MSVC 2017</span> <span class="tag">CMake</span> <span class="tag">Linux 服务器运维</span></div>
+  </div>
+</div>
+
+<!-- ========== 论文 / 学术产出 ========== -->
+<div class="section">
+  <div class="section-title">学术产出</div>
+  <div class="pub">
+    <div class="pub-title">[1] CurtainWall2STEP: Vision-Language Model for 2D Engineering Drawing to Explicit BRep STEP Reconstruction</div>
+    <div class="pub-authors">Author, et al.</div>
+    <div class="pub-venue">Target: Automation in Construction (JCR Q1, IF~10) — In Preparation, 2025</div>
+  </div>
+  <div class="pub">
+    <div class="pub-title">[2] CurtainWall2STEP-10K: A Large-Scale Benchmark Dataset for Architectural CAD Reverse Engineering</div>
+    <div class="pub-authors">Author, et al.</div>
+    <div class="pub-venue">Open-source dataset, 10,000 pairs of 2D drawings ↔ STEP models — To be released, 2025</div>
+  </div>
+</div>
+
+<!-- ========== 教育背景 ========== -->
+<div class="section">
+  <div class="section-title">教育背景</div>
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title">XX大学 · 机械工程 / 计算机科学与技术 硕士</span>
+      <span class="entry-date">2024.09 – 2027.06 (预期)</span>
+    </div>
+    <ul>
+      <li>研究方向：CAD 逆向工程、几何深度学习、视觉语言模型</li>
+      <li>GPA: X.X/4.0  |  相关课程：计算机图形学、计算几何、CAD/CAM、深度学习</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title">XX大学 · 机械工程 / 计算机科学与技术 学士</span>
+      <span class="entry-date">2020.09 – 2024.06</span>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 竞赛/荣誉 ========== -->
+<div class="section">
+  <div class="section-title">荣誉与竞赛</div>
+  <ul>
+    <li>（根据实际情况填写，如：国家级/省级竞赛奖项、奖学金、优秀毕业生等）</li>
+  </ul>
+</div>
+
+<!-- ========== 其他 ========== -->
+<div class="section">
+  <div class="section-title">其他</div>
+  <ul>
+    <li><strong>英语：</strong>CET-6 XXX 分，可流畅阅读英文文献与撰写技术文档</li>
+    <li><strong>开源：</strong>独立维护 CogniCAE 项目（含 ~20K 行 C++ 代码 + ~3K 行 Python 代码）</li>
+    <li><strong>自我评价：</strong>能独立完成从算法设计、系统架构到工程落地的全流程开发；对 CAD 几何引擎和图形渲染有强烈热情</li>
+  </ul>
+</div>
+
+</div>
+</body>
+</html>

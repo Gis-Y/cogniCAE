@@ -1,7 +1,6 @@
 # ==========================================
 # C++ / CMake / IDE 编译输出
 # ==========================================
-# 编译目录（常用文件夹名）
 build/
 bin/
 lib/
@@ -10,7 +9,6 @@ x64/
 Debug/
 Release/
 
-# 编译产生的中间文件
 *.o
 *.obj
 *.a
@@ -23,7 +21,6 @@ Release/
 *.ilk
 *.exp
 
-# CMake 产生的缓存和脚本
 CMakeCache.txt
 CMakeFiles/
 CMakeScripts/
@@ -32,9 +29,8 @@ install/
 Makefile
 
 # ==========================================
-# Qt / UI / MOC 相关 (针对你的 Qt 开发)
+# Qt / UI / MOC 相关
 # ==========================================
-# Qt 自动生成的代码
 moc_*.cpp
 qrc_*.cpp
 ui_*.h
@@ -42,13 +38,11 @@ ui_*.h
 *.jsc
 Makefile*
 object_script.*
-
-# Qt Creator 项目本地设置
 *.user
 *.user.*
 
 # ==========================================
-# IDE / 编辑器配置 (VSCode / Visual Studio)
+# IDE / 编辑器配置
 # ==========================================
 .vscode/
 .vs/
@@ -59,9 +53,8 @@ object_script.*
 *.suo
 
 # ==========================================
-# CAE / 仿真相关 (针对你的项目属性)
+# CAE / 仿真相关
 # ==========================================
-# 仿真结果大文件（建议使用 Git LFS 或本地保存，不建议进仓库）
 *.res
 *.op2
 *.h3d
@@ -74,12 +67,35 @@ object_script.*
 *.swp
 *~
 .DS_Store
+Thumbs.db
+desktop.ini
 
 # ==========================================
-# Python / AI 相关 (如果你有配套的 Python 脚本)
+# Python / AI 训练相关
 # ==========================================
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .venv/
-env/
+venv/
+
+# 模型权重（太大，不适合 git）
+train/checkpoint-*/
+train/final_adapter/
+*.safetensors
+*.bin
+adapters/
+
+# 生成数据 / 结果
+train/results/
+train/dataset/
+*.step
+report.json
+precision_report.json
+
+# ==========================================
+# 大文件 / 第三方库（已 bunded 的不要重复提交）
+# ==========================================
+SheetFlatten/eigen3/
+SheetFlatten/OneStep/*.dll
+SheetFlatten/OneStep/*.lib

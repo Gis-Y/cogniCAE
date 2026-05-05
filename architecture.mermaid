@@ -1,0 +1,176 @@
+graph TB
+    subgraph entry["🟦 入口"]
+        main["main.cpp<br/>Qt Application<br/>OpenGL 3.3 Core"]
+    end
+
+    subgraph app["🟦 应用层 app/"]
+        cognicae["CogniCAE : QMainWindow<br/>主窗口 | 菜单 | 工具栏 | Dock<br/>模型导入/视图切换/推理/展开"]
+        appstate["AppState<br/>应用状态管理"]
+    end
+
+    subgraph ui["🟩 UI 层 ui/"]
+        viewport["GLViewport : QOpenGLWidget<br/>3D 视口 | 鼠标交互 | 键盘事件<br/>集成渲染/拾取/LOD"]
+        modeltree["ModelTreeWidget<br/>装配体层级树"]
+        proppanel["PropertyPanel<br/>面/边属性面板"]
+        dxfcanvas["DxfCanvas<br/>DXF 二维查看"]
+        dxfdialog["DxfViewerDialog<br/>DXF 查看对话框"]
+    end
+
+    subgraph render["🟨 渲染层 render/"]
+        glrenderer["GLRenderer<br/>主渲染器<br/>Normal / Wireframe / Shaded"]
+        shadermgr["ShaderManager<br/>着色器管理<br/>面着色/边着色/拾取着色"]
+        meshbuffer["MeshBuffer<br/>GPU 网格缓冲 (VAO/VBO)"]
+        fbo["FBO<br/>离屏帧缓冲"]
+        pickingfbo["PickingFBO<br/>拾取专用帧缓冲<br/>颜色编码 ID"]
+        camera["CameraController<br/>相机控制<br/>Orbit / Pan / Zoom"]
+        axes["坐标轴渲染"]
+    end
+
+    subgraph picking["🟧 拾取层 picking/"]
+        pickingsys["PickingSystem<br/>GPU 拾取引擎<br/>点查询 / 区域查询"]
+        selmgr["SelectionManager<br/>选中状态管理<br/>面选 / 边选 / 装配体选"]
+        lasso["LassoSelector<br/>套索区域选择"]
+    end
+
+    subgraph lod["🟪 LOD 层 lod/"]
+        lodmgr["LODManager<br/>细节层次管理<br/>Quality 分级"]
+    end
+
+    subgraph scene["🟥 场景层 scene/"]
+        scenegraph["SceneGraph<br/>装配体层级树<br/>JSON → 树结构"]
+        scenenode["SceneNode<br/>场景节点<br/>Shape / Face"]
+        assemblynode["AssemblyNode<br/>装配体节点<br/>含子节点"]
+        visitor["ISceneVisitor<br/>访问者模式遍历"]
+    end
+
+    subgraph model["🟫 模型/数据层 model/"]
+        modelio["ModelIO : BaseIO<br/>CAD 文件读写<br/>STEP / IGES / STL / BREP / GLTF"]
+        baseio["BaseIO<br/>基类<br/>JSON 序列化 / 颜色 / 层级"]
+        meshdb["MeshDB<br/>网格数据库<br/>FaceData + EdgeEntry<br/>包围盒 | ID 映射"]
+        facedata["FaceData<br/>面数据<br/>顶点/法线/索引/颜色"]
+        stepreader["StepReader<br/>STEP 专用读取器"]
+        stpio["StpIO / IgsIO<br/>STEP/IGES 解析"]
+        geoapi["GeoAPIUtil<br/>FaceDataExtractor<br/>几何工具"]
+        gtrees["GTree / TreeLabel<br/>几何树结构"]
+        tcl["tcl_5.0.6<br/>Tree Container Library<br/>树容器库"]
+        jsoncpp["jsoncpp<br/>JSON 解析 (bundled)"]
+    end
+
+    subgraph net["🟦 网络层 net/"]
+        infclient["CadInferenceClient<br/>AI CAD 推理客户端<br/>HTTP 上传图片 → 轮询任务 → 下载 STEP"]
+    end
+
+    subgraph sheetflatten["🔷 SheetFlatten 子模块 SheetFlatten/"]
+        sfcore["SheetFlattenCore<br/>钣金展开核心"]
+        sfprocess["SheetFlattenProcess<br/>展开流程控制"]
+        sffitting["SheetFlattenFitting<br/>曲面拟合"]
+        sfedge["SheetFlattenEdgeData<br/>边数据处理"]
+        sfonesetp["SheetFlattenOnestep<br/>一步展开法"]
+        sftool["SheetFlattenTool<br/>工具函数"]
+        dxfcore["DxfCore<br/>DXF 文件写入"]
+        dxfread["DxfRead<br/>DXF 文件读取"]
+        onestep["libonestep.dll<br/>一步展开引擎 (预编译)"]
+        eigen3["Eigen 3<br/>线性代数库 (bundled)"]
+    end
+
+    subgraph external["🔶 外部依赖"]
+        occ["OpenCASCADE 7.5.0<br/>CAD 内核<br/>几何建模/数据交换/可视化"]
+        qt5["Qt 5.14.2<br/>Core | Gui | Widgets<br/>OpenGL | Network | WebSockets | Xml"]
+        opengl["OpenGL 3.3<br/>GPU 渲染"]
+        aiserver["AI 推理服务器<br/>图片 → STEP"]
+    end
+
+    %% ── 调用关系 ──
+    main --> cognicae
+    cognicae --> appstate
+    cognicae --> viewport
+    cognicae --> modeltree
+    cognicae --> proppanel
+    cognicae --> dxfdialog
+    cognicae --> infclient
+
+    viewport --> glrenderer
+    viewport --> pickingsys
+    viewport --> selmgr
+    viewport --> lasso
+    viewport --> lodmgr
+
+    glrenderer --> shadermgr
+    glrenderer --> meshbuffer
+    glrenderer --> fbo
+    glrenderer --> pickingfbo
+    glrenderer --> camera
+    glrenderer --> lodmgr
+    glrenderer --> meshdb
+
+    pickingsys --> pickingfbo
+    pickingsys --> meshbuffer
+    pickingsys --> shadermgr
+    pickingsys --> camera
+    pickingsys --> selmgr
+
+    dxfdialog --> dxfcanvas
+
+    %% ── 场景图构建 ──
+    modelio --> meshdb
+    modelio --> scenegraph
+    scenegraph --> scenenode
+    scenegraph --> assemblynode
+    scenegraph --> visitor
+
+    %% ── 模型层内部 ──
+    modelio --> baseio
+    modelio --> stepreader
+    modelio --> stpio
+    modelio --> geoapi
+    modelio --> gtrees
+    modelio --> tcl
+    modelio --> jsoncpp
+    meshdb --> facedata
+
+    %% ── 网络 ──
+    infclient --> aiserver
+
+    %% ── SheetFlatten ──
+    sfcore --> occ
+    sfcore --> eigen3
+    sfcore --> onestep
+    sfcore --> dxfcore
+    sfprocess --> sfcore
+    sffitting --> sfcore
+    sfonesetp --> sfcore
+    sfedge --> sfcore
+    sftool --> sfcore
+    dxfread --> dxfcore
+
+    %% ── 外部依赖 ──
+    modelio --> occ
+    glrenderer --> opengl
+    viewport --> qt5
+    cognicae --> qt5
+    modelio --> qt5
+
+    %% ── 样式 ──
+    classDef entry fill:#1a1a2e,color:#eee,stroke:#16213e
+    classDef app fill:#0f3460,color:#eee,stroke:#16213e
+    classDef ui fill:#16a085,color:#fff,stroke:#0e6655
+    classDef render fill:#d4ac0d,color:#000,stroke:#9a7d0a
+    classDef picking fill:#d35400,color:#fff,stroke:#a04000
+    classDef lod fill:#8e44ad,color:#fff,stroke:#6c3483
+    classDef scene fill:#c0392b,color:#fff,stroke:#922b21
+    classDef model fill:#5d4037,color:#fff,stroke:#3e2723
+    classDef net fill:#2471a3,color:#fff,stroke:#1a5276
+    classDef sheetflatten fill:#17a589,color:#fff,stroke:#117a65
+    classDef external fill:#7f8c8d,color:#fff,stroke:#616a6b
+
+    class main entry
+    class cognicae,appstate app
+    class viewport,modeltree,proppanel,dxfcanvas,dxfdialog ui
+    class glrenderer,shadermgr,meshbuffer,fbo,pickingfbo,camera,axes render
+    class pickingsys,selmgr,lasso picking
+    class lodmgr lod
+    class scenegraph,scenenode,assemblynode,visitor scene
+    class modelio,baseio,meshdb,facedata,stepreader,stpio,geoapi,gtrees,tcl,jsoncpp model
+    class infclient net
+    class sfcore,sfprocess,sffitting,sfedge,sfonesetp,sftool,dxfcore,dxfread,onestep,eigen3 sheetflatten
+    class occ,qt5,opengl,aiserver external

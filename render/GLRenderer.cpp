@@ -48,8 +48,6 @@ bool GLRenderer::Init(int w, int h) {
     gl->glEnable(GL_DEPTH_TEST);
     gl->glDepthFunc(GL_LEQUAL);
     gl->glDepthRange(0.0f, 1.0f);
-    gl->glEnable(GL_POLYGON_OFFSET_FILL);
-    gl->glPolygonOffset(2.0f, 4.0f);
     gl->glLineWidth(1.2f);   // 稍粗一点，高 DPI 屏不会细到看不清
 
     CreateSelTex(m_selMaskTex);
@@ -101,14 +99,21 @@ void GLRenderer::Render(const SelectionManager& sel, LODManager::Quality lod) {
         return;
     }
     RenderFacePickingPass();
-    RenderEdgePickingPass();  
+    RenderEdgePickingPass();
     if (!gl) return;
     gl->glBindFramebuffer(GL_FRAMEBUFFER, FBO::DefaultFBO());
     gl->glViewport(0, 0, m_vpW, m_vpH);
+    // ── 重置所有可能被 picking pass 污染的全局状态 ─────────────────
+    gl->glDisable(GL_BLEND);
+    gl->glDisable(GL_LINE_SMOOTH);
+    gl->glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+    gl->glDepthMask(GL_TRUE);
+    gl->glDepthFunc(GL_LEQUAL);
+    gl->glLineWidth(1.0f);
     gl->glClearColor(0.88f, 0.86f, 0.96f, 1.0f);
     gl->glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     RenderMainPass(sel);
-    RenderEdgePass(sel);      
+    RenderEdgePass(sel);
     RenderAxes();
     if (m_pivotVisible) RenderPivotMarker();
 }
@@ -116,6 +121,7 @@ void GLRenderer::Render(const SelectionManager& sel, LODManager::Quality lod) {
 void GLRenderer::RenderFacePickingPass() {
     m_faceFBO.Bind();
     auto* gl = GL(); if (!gl) return;
+    gl->glDisable(GL_POLYGON_OFFSET_FILL);  // picking only reads color, no depth offset needed
     gl->glClearColor(0, 0, 0, 1);
     gl->glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     gl->glEnable(GL_DEPTH_TEST);
@@ -135,6 +141,7 @@ void GLRenderer::RenderEdgePickingPass() {
 
     // ── 第一步：只写面的深度，颜色缓冲屏蔽 ────────────────────────
     // 这样边 FBO 里的深度和主渲染完全一致，背面边自然被遮挡
+    gl->glDisable(GL_POLYGON_OFFSET_FILL);  // picking: no offset needed, we want true depth
     gl->glColorMask(GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE);
     gl->glEnable(GL_DEPTH_TEST);
     gl->glDepthFunc(GL_LESS);
@@ -158,6 +165,8 @@ void GLRenderer::RenderEdgePickingPass() {
 }
 
 void GLRenderer::RenderMainPass(const SelectionManager& sel) {
+    auto* gl = GL(); if (!gl) return;
+    gl->glDisable(GL_BLEND);  // 安全措施：防止上一帧边缘渲染的混合状态泄漏
     m_shaders.Use(ShaderManager::PHONG);
     QMatrix4x4 id;
     QMatrix4x4 mvp = m_camera.MVPMatrix(id);
@@ -170,7 +179,6 @@ void GLRenderer::RenderMainPass(const SelectionManager& sel) {
     m_shaders.SetFloat(ShaderManager::PHONG, "uHoverIDf", (float)sel.HoverID());
     m_shaders.SetInt(ShaderManager::PHONG, "uRenderMode", (int)m_renderMode);
 
-    auto* gl = GL(); if (!gl) return;
     gl->glActiveTexture(GL_TEXTURE0);
     gl->glBindTexture(GL_TEXTURE_1D, m_selMaskTex);
     m_shaders.SetInt(ShaderManager::PHONG, "uSelMaskTex", 0);
@@ -178,8 +186,9 @@ void GLRenderer::RenderMainPass(const SelectionManager& sel) {
     m_shaders.SetInt(ShaderManager::PHONG, "uSelMaskMinID", m_selMaskMinID);
 
     gl->glEnable(GL_DEPTH_TEST);
-    gl->glEnable(GL_POLYGON_OFFSET_FILL);
-    gl->glPolygonOffset(2.0f, 4.0f);
+    gl->glDepthFunc(GL_LEQUAL);
+    gl->glDepthMask(GL_TRUE);
+    // polygon offset removed: faces at true depth, edge visibility via gl_FragDepth in shader
 
     // 线框模式：切换多边形填充方式
     if (m_renderMode == GLRenderer::RenderMode::RENDER_WIREFRAME) {
@@ -195,7 +204,6 @@ void GLRenderer::RenderMainPass(const SelectionManager& sel) {
         gl->glLineWidth(1.0f);
     }
 
-    gl->glDisable(GL_POLYGON_OFFSET_FILL);
     gl->glBindTexture(GL_TEXTURE_1D, 0);
 }
 
@@ -381,8 +389,8 @@ void GLRenderer::RenderPivotMarker() {
 
 
     gl->glDisable(GL_DEPTH_TEST);
-    gl->glBindVertexArray(m_pivotVAO); 
-    gl->glDrawArrays(GL_TRIANGLES, 0, m_pivotVertCount); 
+    gl->glBindVertexArray(m_pivotVAO);
+    gl->glDrawArrays(GL_TRIANGLES, 0, m_pivotVertCount);
     gl->glBindVertexArray(0);
     gl->glEnable(GL_DEPTH_TEST);
 }

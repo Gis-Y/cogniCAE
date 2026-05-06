@@ -240,7 +240,7 @@ void main() {
                   abs(aCompactIDf - uEdgeHoverIDf) < 0.5);
     int  et    = int(aEdgeTypef + 0.5);
 
-    vIsSel = isSel ? 1.0 : 0.0;
+    vIsSel = (isSel || isHov) ? 1.0 : 0.0;
 
     if      (isSel) vColor = vec3(1.0,  0.55, 0.0);
     else if (isHov) vColor = vec3(0.75, 0.0,  1.0);
@@ -260,7 +260,6 @@ flat in  vec3  vColor;
 flat in  float vIsSel;
 out vec4 fragColor;
 void main() {
-    // 选中边加粗：通过 gl_LineWidth 已在 C++ 里控制，这里直接输出
     fragColor = vec4(vColor, 1.0);
 }
 )GLSL";

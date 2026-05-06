@@ -52,7 +52,7 @@ add_library(SheetFlatten STATIC
 # 3. 编译选项
 # -----------------------------------------------------------------------------
 target_compile_options(SheetFlatten PRIVATE
-    $<$<CXX_COMPILER_ID:MSVC>:/bigobj /MP>
+    $<$<CXX_COMPILER_ID:MSVC>:/utf-8 /bigobj /MP>
 )
 
 target_compile_definitions(SheetFlatten PRIVATE

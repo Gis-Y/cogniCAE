@@ -2564,27 +2564,27 @@ void DL_Dxf::writeSpline(DL_WriterA& dw,
     dw.dxfInt(74, data.nFit);              // number of fit points
 
 
-    // д��ڵ㣨Knots��������
+    // Knots
     for (int i = 0; i < data.nKnots; ++i) {
-        dw.dxfReal(40, data.knots[i]);   // �ڵ�ֵ
+        dw.dxfReal(40, data.knots[i]);
     }
 
-    // д����Ƶ㣨Poles��������
+    // Control points (Poles)
     for (int i = 0; i < data.nControl; ++i) {
-        dw.coord(10, data.controlPoints[i].x, data.controlPoints[i].y, data.controlPoints[i].z);  // ���Ƶ�����
+        dw.coord(10, data.controlPoints[i].x, data.controlPoints[i].y, data.controlPoints[i].z);
     }
 
-    // д����ϵ㣨Fit Points�������꣨�������ϵ㣩
+    // Fit points
     if (data.nFit > 0) {
         for (int i = 0; i < data.nFit; ++i) {
-            dw.coord(11, data.fitPoints[i].x, data.fitPoints[i].y, data.fitPoints[i].z);  // ��ϵ�����
+            dw.coord(11, data.fitPoints[i].x, data.fitPoints[i].y, data.fitPoints[i].z);
         }
     }
 
-    // ����Ǽ�Ȩ B-Spline������Ҫд��Ȩ��
+    // Weights for weighted B-Spline
     if (data.isWeighted) {
         for (int i = 0; i < data.nControl; ++i) {
-            dw.dxfReal(42, data.weights[i]);  // ���Ƶ��Ȩ��
+            dw.dxfReal(42, data.weights[i]);
         }
     }
 
@@ -2596,8 +2596,7 @@ void DL_Dxf::writeSpline(DL_WriterA& dw,
  * Writes a single control point of a spline to the file.
  *
  * @param dw DXF writer
- * @param data Entity data from the file
- * @param attrib Attributes
+ * @param data Control point data
  */
 void DL_Dxf::writeControlPoint(DL_WriterA& dw,
                                const DL_ControlPointData& data) {

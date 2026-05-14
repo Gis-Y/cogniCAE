@@ -15,6 +15,7 @@
 
 #include <TopoDS_Shape.hxx>
 #include <TDF_Label.hxx>
+#include <TDataStd_Name.hxx>
 #include <string>
 #include <vector>
 
@@ -121,9 +122,10 @@ struct TreeLabel
 			}
 		}
 
-		char* ch = new char[str.LengthOfCString() + 1];
-		str.ToUTF8CString(ch);
-		return ch;
+		vector<char> ch(str.LengthOfCString() + 1);
+		char* utf8 = ch.data();
+		str.ToUTF8CString(utf8);
+		return string(ch.data());
 	}
 
 	string GetJsonName()

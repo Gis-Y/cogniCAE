@@ -6,6 +6,13 @@
 #include <QJsonValue>
 #include <QDebug>
 
+namespace {
+bool IsInternalXcafName(const QString& name) {
+    return name.startsWith("=>[")
+        || (name.startsWith("[") && name.endsWith("]") && name.contains(':'));
+}
+}
+
 SceneGraph::SceneGraph() {
     m_root = std::make_shared<AssemblyNode>("Scene Root");
 }
@@ -28,6 +35,7 @@ void SceneGraph::Populate(const std::string& json, const MeshDB& db) {
             m_faceNodes[fid] = node;
             m_root->AddChild(node);
         }
+        BuildFaceGroupIndex();
         return;
     }
 
@@ -67,12 +75,15 @@ void SceneGraph::ParseNode(const void* qjsonobj,
     QString type = obj.value("type").toString();
     QString name = obj.value("name").toString();
     int     id = obj.value("id").toInt(0);
+    if (IsInternalXcafName(name)) {
+        name.clear();
+    }
 
     if (type == "Face") {
         // 叶子节点：id == faceID
         const FaceData* fd = db.GetFace(id);
         QString displayName = name;
-        if (fd && !fd->name.empty())
+        if (fd && !fd->name.empty() && fd->name != "NoName")
             displayName = QString::fromStdString(fd->name);
         if (displayName.isEmpty())
             displayName = QString("Face_%1").arg(id);
@@ -84,7 +95,7 @@ void SceneGraph::ParseNode(const void* qjsonobj,
     }
     else {
         // 中间节点：Shape / Component
-        auto asmNode = std::make_shared<AssemblyNode>(name);
+        auto asmNode = std::make_shared<AssemblyNode>();
 
         if (auto* parentAsm = dynamic_cast<AssemblyNode*>(parent)) {
             asmNode->componentType =
@@ -93,6 +104,11 @@ void SceneGraph::ParseNode(const void* qjsonobj,
         else {
             asmNode->componentType = "Component";
         }
+
+        if (name.isEmpty()) {
+            name = QString("%1_%2").arg(asmNode->componentType).arg(id);
+        }
+        asmNode->SetName(name);
 
         parent->AddChild(asmNode);
 
@@ -110,6 +126,9 @@ void SceneGraph::ParseNode(const void* qjsonobj,
 void SceneGraph::Clear() {
     if (m_root) m_root->RemoveAll();
     m_faceNodes.clear();
+    m_groups.clear();
+    m_faceToGroup.clear();
+    m_faceParent.clear();
 }
 
 void SceneGraph::Traverse(ISceneVisitor& v) {

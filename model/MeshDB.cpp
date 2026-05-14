@@ -62,7 +62,7 @@ void MeshDB::Populate(ModelIO& io) {
 
         FaceData fd;
         fd.faceID = origID;
-        fd.name = fp.name;
+        fd.name = (fp.name.empty() || fp.name == "NoName") ? std::string() : fp.name;
         // 修改后
         if (fp.hasColor) {
             fd.color = { fp.red / 255.0f, fp.green / 255.0f, fp.blue / 255.0f };

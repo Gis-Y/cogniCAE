@@ -88,6 +88,7 @@ private:
 inline bool ModelIO::Read(const string &fileName, const GeomType &modelType)
 {
 	modelFormat = modelType;
+	ClearStepSolidNames();
 
 	switch (modelType)
 	{
@@ -162,6 +163,10 @@ inline bool ModelIO::ReadSTP(const string &fileName)
 	aStepReader.SetNameMode(true);
 
 	IFSelect_ReturnStatus status = aStepReader.ReadFile(fileName.c_str());
+	if (status == IFSelect_RetDone)
+	{
+		LoadStepSolidNames(fileName);
+	}
 
 
 	//--------------

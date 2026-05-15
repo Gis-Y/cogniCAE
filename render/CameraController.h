@@ -53,10 +53,13 @@ private slots:
 private:
     // ── Arcball 核心 ──────────────────────────────────────────────
     QVector3D MapToSphere(int x, int y) const;
+    void UpdateClipPlanes();
 
     QVector3D m_eye{ 0, 0, 10 };
     QVector3D m_target{ 0, 0,  0 };
     QVector3D m_up{ 0, 1,  0 };
+    QVector3D m_sceneCenter{ 0, 0, 0 };
+    float m_sceneRadius = 1.0f;
 
     float m_fovY = 45.0f;
     float m_near = 0.01f;

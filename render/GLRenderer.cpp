@@ -48,7 +48,7 @@ bool GLRenderer::Init(int w, int h) {
     gl->glEnable(GL_DEPTH_TEST);
     gl->glDepthFunc(GL_LEQUAL);
     gl->glDepthRange(0.0f, 1.0f);
-    gl->glLineWidth(1.2f);   // 稍粗一点，高 DPI 屏不会细到看不清
+    gl->glLineWidth(1.0f);
 
     CreateSelTex(m_selMaskTex);
     CreateSelTex(m_edgeSelTex);
@@ -93,7 +93,7 @@ void GLRenderer::Render(const SelectionManager& sel, LODManager::Quality lod) {
         if (gl) {
             gl->glBindFramebuffer(GL_FRAMEBUFFER, FBO::DefaultFBO());
             gl->glViewport(0, 0, m_vpW, m_vpH);
-            gl->glClearColor(0.78f, 0.83f, 0.89f, 1.0f);
+            gl->glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
             gl->glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         }
         return;
@@ -110,7 +110,7 @@ void GLRenderer::Render(const SelectionManager& sel, LODManager::Quality lod) {
     gl->glDepthMask(GL_TRUE);
     gl->glDepthFunc(GL_LEQUAL);
     gl->glLineWidth(1.0f);
-    gl->glClearColor(0.78f, 0.83f, 0.89f, 1.0f);
+    gl->glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
     gl->glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     RenderMainPass(sel);
     RenderEdgePass(sel);
@@ -189,7 +189,7 @@ void GLRenderer::RenderMainPass(const SelectionManager& sel) {
     gl->glEnable(GL_DEPTH_TEST);
     gl->glDepthFunc(GL_LEQUAL);
     gl->glDepthMask(GL_TRUE);
-    // polygon offset removed: faces at true depth, edge visibility via gl_FragDepth in shader
+    gl->glDisable(GL_POLYGON_OFFSET_FILL);
 
     // 线框模式：切换多边形填充方式
     if (m_renderMode == GLRenderer::RenderMode::RENDER_WIREFRAME) {
@@ -212,14 +212,12 @@ void GLRenderer::RenderEdgePass(const SelectionManager& sel) {
     if (m_mesh.EdgeVertCount() == 0) return;
     auto* gl = GL(); if (!gl) return;
 
-    gl->glEnable(GL_LINE_SMOOTH);
-    gl->glHint(GL_LINE_SMOOTH_HINT, GL_NICEST);
-    gl->glEnable(GL_BLEND);
-    gl->glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    gl->glDisable(GL_LINE_SMOOTH);
+    gl->glDisable(GL_BLEND);
     gl->glEnable(GL_DEPTH_TEST);
     gl->glDepthFunc(GL_LEQUAL);
     gl->glDepthMask(GL_FALSE);
-    gl->glLineWidth(1.2f);
+    gl->glLineWidth(1.0f);
 
     m_shaders.Use(ShaderManager::SHADER_EDGE);
     m_shaders.SetMat4(ShaderManager::SHADER_EDGE, "uMVP",

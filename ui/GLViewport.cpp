@@ -29,7 +29,7 @@ GLViewport::GLViewport(QWidget* parent) : QOpenGLWidget(parent) {
     QSurfaceFormat fmt;
     fmt.setVersion(3, 3);
     fmt.setProfile(QSurfaceFormat::CoreProfile);
-    fmt.setDepthBufferSize(24);
+    fmt.setDepthBufferSize(32);
     fmt.setSamples(8);   // ← 开启 8x MSAA，消除所有锯齿
     setFormat(fmt);
     setMouseTracking(true);
@@ -183,37 +183,35 @@ void GLViewport::HandleClick(int x, int y, Qt::KeyboardModifiers mod) {
             AppState::Instance().GetSceneGraph()
             .GetSiblingFaces((int)faceID);
 
-        const MeshDB& db = AppState::Instance().GetMeshDB();
-        std::unordered_set<int> edgeSet;
-
         // 没找到兄弟面则只处理当前面
         const std::vector<int> targets =
             siblings.empty()
             ? std::vector<int>{ (int)faceID }
         : siblings;
 
+        std::vector<uint32_t> faceVec;
+        faceVec.reserve(targets.size());
+
         for (int fid : targets) {
-            const FaceData* fd = db.GetFace(fid);
-            if (!fd) continue;
-            for (int id : fd->freeEdgeCompactIDs)   edgeSet.insert(id);
-            for (int id : fd->innerEdgeCompactIDs)  edgeSet.insert(id);
-            for (int id : fd->sharedEdgeCompactIDs) edgeSet.insert(id);
+            if (fid > 0) {
+                faceVec.push_back(static_cast<uint32_t>(fid));
+            }
         }
 
-        std::vector<int> edgeVec(edgeSet.begin(), edgeSet.end());
+        std::vector<uint32_t> selectedFaceVec;
 
         if (ctrl) {
             // Ctrl+点击：追加到已选
-            auto cur = m_sel.SelectedEdgeIDs();
-            for (int id : edgeVec) cur.insert(id);
-            m_sel.SetEdgeSelectMulti(
-                std::vector<int>(cur.begin(), cur.end()));
+            auto curFaces = m_sel.SelectedIDs();
+            for (uint32_t id : faceVec) curFaces.insert(id);
+            selectedFaceVec.assign(curFaces.begin(), curFaces.end());
         }
         else {
-            m_sel.SetEdgeSelectMulti(edgeVec);
+            selectedFaceVec = faceVec;
         }
 
-        m_sel.ClearSelection();   // 装配体模式不高亮面
+        m_sel.ClearEdgeSelection();
+        m_sel.SetSelectMulti(selectedFaceVec);
         emit AssemblyFaceClicked(faceID);
         break;
     }

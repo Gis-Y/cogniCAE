@@ -2,6 +2,7 @@
 #include <QtMath>
 #include <QDebug>
 #include <algorithm>
+#include <cmath>
 
 CameraController::CameraController(QObject* parent) : QObject(parent) {
     m_zoomTimer.setSingleShot(false);
@@ -23,7 +24,35 @@ void CameraController::SetProjectionMode(bool ortho) {
         float dist = (m_eye - m_target).length();
         m_orthoHalfSize = dist * std::tan(qDegreesToRadians(m_fovY * 0.5f));
     }
+    UpdateClipPlanes();
     emit NeedsRedraw();
+}
+
+void CameraController::UpdateClipPlanes() {
+    const float radius = std::max(m_sceneRadius, 1.0f);
+    QVector3D forward = m_target - m_eye;
+    if (forward.length() < 1e-6f) {
+        forward = QVector3D(0, 0, -1);
+    }
+    else {
+        forward.normalize();
+    }
+
+    const float centerDist = QVector3D::dotProduct(m_sceneCenter - m_eye, forward);
+    const float pad = radius * 1.35f;
+    const float nearCandidate = centerDist - pad;
+    const float farCandidate = centerDist + pad;
+
+    if (!std::isfinite(nearCandidate) || !std::isfinite(farCandidate) || farCandidate <= 0.0f) {
+        const float dist = std::max((m_eye - m_target).length(), 1.0f);
+        m_near = std::max(dist * 0.01f, 0.01f);
+        m_far = std::max(dist + radius * 2.0f, m_near + 1.0f);
+        return;
+    }
+
+    const float minRange = std::max(radius * 0.02f, 1.0f);
+    m_near = std::max(nearCandidate, 0.01f);
+    m_far = std::max(farCandidate, m_near + minRange);
 }
 
 void CameraController::FitAll(const float bmin[3], const float bmax[3]) {
@@ -33,6 +62,8 @@ void CameraController::FitAll(const float bmin[3], const float bmax[3]) {
     float dx = bmax[0] - bmin[0], dy = bmax[1] - bmin[1], dz = bmax[2] - bmin[2];
     float radius = 0.5f * std::sqrt(dx * dx + dy * dy + dz * dz);
     if (radius < 1e-6f) radius = 1.0f;
+    m_sceneCenter = { cx, cy, cz };
+    m_sceneRadius = radius;
     m_target = { cx, cy, cz };
 
     if (m_useOrtho) {
@@ -47,9 +78,7 @@ void CameraController::FitAll(const float bmin[3], const float bmax[3]) {
     }
 
     m_up = { 0, 1, 0 };
-    float dist2 = (m_eye - m_target).length();
-    m_near = dist2 * 0.005f;
-    m_far = dist2 * 10.0f;
+    UpdateClipPlanes();
     emit NeedsRedraw();
 }
 
@@ -138,9 +167,7 @@ void CameraController::OrbitMove(int x, int y) {
     if (m_up.length() < 0.01f) m_up = QVector3D(0, 1, 0);
 
     // 更新裁剪平面
-    float dist = (m_eye - m_target).length();
-    m_near = std::max(dist * 0.005f, 0.01f);
-    m_far = dist * 100.0f;
+    UpdateClipPlanes();
 
     m_arcballStart = arcballEnd;
 
@@ -177,6 +204,7 @@ void CameraController::PanMove(int x, int y) {
     QVector3D delta = right * (dx * upp) + m_up * (dy * upp);
     m_eye += delta;
     m_target += delta;
+    UpdateClipPlanes();
     emit NeedsRedraw();
 }
 void CameraController::PanEnd() { m_panning = false; }
@@ -213,11 +241,9 @@ void CameraController::Zoom(double factor, int mouseX, int mouseY) {
         m_eye += (P - m_eye) * frac;
         m_target += (P - m_target) * frac;
 
-        float newDist = (m_eye - m_target).length();
-        m_near = std::max(newDist * 0.005f, 0.001f);
-        m_far = newDist * 100.0f;
     }
 
+    UpdateClipPlanes();
     emit NeedsRedraw();
 }
 
@@ -236,9 +262,7 @@ void CameraController::FocusOn(const QVector3D& center, float radius) {
         m_target = center;
         m_eye = center + dir * dist;
     }
-    float dist2 = (m_eye - m_target).length();
-    m_near = dist2 * 0.005f;
-    m_far = dist2 * 10.0f;
+    UpdateClipPlanes();
     emit NeedsRedraw();
 }
 

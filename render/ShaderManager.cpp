@@ -221,7 +221,7 @@ void main() {
         else if (et == 1) vColor = vec3(0.75, 0.75, 0.78);
         else              vColor = vec3(0.65, 0.82, 0.30);
     } else {
-        vColor = vec3(0.22, 0.24, 0.28);
+        vColor = vec3(0.055, 0.065, 0.085);
     }
 }
 )GLSL";
@@ -232,8 +232,6 @@ flat in  vec3  vColor;
 flat in  float vIsSel;
 out vec4 fragColor;
 void main() {
-    float depthBias = (vIsSel > 0.5) ? 1e-4 : 0.0;
-    gl_FragDepth = clamp(gl_FragCoord.z - depthBias, 0.0, 1.0);
     fragColor = vec4(vColor, 1.0);
 }
 )GLSL";
@@ -269,7 +267,6 @@ flat in  float vCompactIDf;
 out vec4  fragColor;
 void main() {
     uint id = uint(vCompactIDf + 0.5);
-    gl_FragDepth = clamp(gl_FragCoord.z - 1e-4, 0.0, 1.0);
     fragColor = vec4(float((id>>16u)&0xFFu)/255.0,
                      float((id>> 8u)&0xFFu)/255.0,
                      float( id      &0xFFu)/255.0, 1.0);

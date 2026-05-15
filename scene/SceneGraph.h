@@ -34,6 +34,7 @@ public:
     const std::unordered_map<int, std::shared_ptr<SceneNode>>& FaceNodeMap() const {
         return m_faceNodes;
     }
+    const std::vector<std::vector<int>>& FaceGroups() const { return m_groups; }
 
     // 装配体选取：返回与 faceID 同一直接父节点下的所有面 ID
     std::vector<int> GetSiblingFaces(int faceID) const;

@@ -64,13 +64,12 @@ void MeshDB::Populate(ModelIO& io) {
         fd.faceID = origID;
         fd.name = (fp.name.empty() || fp.name == "NoName") ? std::string() : fp.name;
         // 修改后
+        fd.hasColor = fp.hasColor;
         if (fp.hasColor) {
             fd.color = { fp.red / 255.0f, fp.green / 255.0f, fp.blue / 255.0f };
         }
         else {
-            // 用 faceID 做种子，同一零件每次导入颜色一致
-            auto c = GenerateColor(origID);
-            fd.color = { c[0], c[1], c[2] };
+            fd.color = { 0.78f, 0.78f, 0.78f };
         }
 
         // ── 1. 坐标 ──────────────────────────────────────────────────────────
@@ -197,6 +196,32 @@ void MeshDB::Populate(ModelIO& io) {
         m_faces[origID] = std::move(fd);
         m_minFaceID = std::min(m_minFaceID, origID);
         m_maxFaceID = std::max(m_maxFaceID, origID);
+    }
+}
+
+void MeshDB::ApplyFallbackColorsByGroups(const std::vector<std::vector<int>>& groups) {
+    std::unordered_map<int, bool> visited;
+    visited.reserve(m_faces.size());
+
+    for (size_t groupIndex = 0; groupIndex < groups.size(); ++groupIndex) {
+        const auto& group = groups[groupIndex];
+        if (group.empty()) continue;
+
+        auto c = GenerateColor(static_cast<int>(groupIndex) + 1);
+        for (int fid : group) {
+            auto it = m_faces.find(fid);
+            if (it == m_faces.end()) continue;
+            visited[fid] = true;
+            if (!it->second.hasColor) {
+                it->second.color = { c[0], c[1], c[2] };
+            }
+        }
+    }
+
+    for (auto& [fid, fd] : m_faces) {
+        if (fd.hasColor || visited.find(fid) != visited.end()) continue;
+        auto c = GenerateColor(fid);
+        fd.color = { c[0], c[1], c[2] };
     }
 }
 

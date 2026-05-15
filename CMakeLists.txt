@@ -6,11 +6,48 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
+set(COGNICAE_QT_ROOT "" CACHE PATH "Qt 5 root directory, for example D:/Qt/Qt5.14.2/5.14.2/msvc2017_64")
+set(COGNICAE_OCC_ROOT "" CACHE PATH "OpenCASCADE root directory, for example D:/OCC/opencascade-7.5.0")
+set(COGNICAE_ONESTEP_DIR "" CACHE PATH "Directory containing libonestep.dll and libonestep.lib")
+
+if(NOT COGNICAE_QT_ROOT AND DEFINED ENV{COGNICAE_QT_ROOT})
+    set(COGNICAE_QT_ROOT "$ENV{COGNICAE_QT_ROOT}" CACHE PATH "Qt 5 root directory" FORCE)
+endif()
+if(NOT COGNICAE_OCC_ROOT AND DEFINED ENV{COGNICAE_OCC_ROOT})
+    set(COGNICAE_OCC_ROOT "$ENV{COGNICAE_OCC_ROOT}" CACHE PATH "OpenCASCADE root directory" FORCE)
+endif()
+if(NOT COGNICAE_ONESTEP_DIR AND DEFINED ENV{COGNICAE_ONESTEP_DIR})
+    set(COGNICAE_ONESTEP_DIR "$ENV{COGNICAE_ONESTEP_DIR}" CACHE PATH "OneStep binary directory" FORCE)
+endif()
+
+if(NOT COGNICAE_QT_ROOT)
+    set(COGNICAE_QT_ROOT "D:/Qt/Qt5.14.2/5.14.2/msvc2017_64" CACHE PATH "Qt 5 root directory" FORCE)
+endif()
+if(NOT COGNICAE_OCC_ROOT)
+    set(COGNICAE_OCC_ROOT "D:/OCC/opencascade-7.5.0" CACHE PATH "OpenCASCADE root directory" FORCE)
+endif()
+if(NOT COGNICAE_ONESTEP_DIR)
+    set(COGNICAE_ONESTEP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/SheetFlatten/OneStep" CACHE PATH "OneStep binary directory" FORCE)
+endif()
+
+if(WIN32)
+    foreach(_onestep_file libonestep.dll libonestep.lib)
+        if(NOT EXISTS "${COGNICAE_ONESTEP_DIR}/${_onestep_file}")
+            message(FATAL_ERROR
+                "Missing ${_onestep_file} in COGNICAE_ONESTEP_DIR='${COGNICAE_ONESTEP_DIR}'. "
+                "Set COGNICAE_ONESTEP_DIR to the preinstalled OneStep binary directory on the CI runner."
+            )
+        endif()
+    endforeach()
+endif()
+
 # ========================================================
 # 1. OCC（必须在 add_subdirectory(SheetFlatten) 之前）
 # ========================================================
-set(OCC_ROOT "D:/OCC/opencascade-7.5.0")
-set(OpenCASCADE_DIR "${OCC_ROOT}/cmake")
+set(OCC_ROOT "${COGNICAE_OCC_ROOT}")
+if(NOT OpenCASCADE_DIR)
+    set(OpenCASCADE_DIR "${COGNICAE_OCC_ROOT}/cmake" CACHE PATH "OpenCASCADE CMake package directory")
+endif()
 find_package(OpenCASCADE REQUIRED COMPONENTS
     FoundationClasses
     ModelingData
@@ -33,16 +70,16 @@ foreach(_occ_target ${OpenCASCADE_LIBRARIES})
     endif()
 endforeach()
 
-link_directories("${OCC_ROOT}/win64/vc14/lib")
-
 # ========================================================
 # 2. Qt5
 # ========================================================
 set(CMAKE_PREFIX_PATH
-    "D:/Qt/Qt5.14.2/5.14.2/msvc2017_64"
+    "${COGNICAE_QT_ROOT}"
     ${CMAKE_PREFIX_PATH}
 )
-set(Qt5_DIR "D:/Qt/Qt5.14.2/5.14.2/msvc2017_64/lib/cmake/Qt5")
+if(NOT Qt5_DIR)
+    set(Qt5_DIR "${COGNICAE_QT_ROOT}/lib/cmake/Qt5" CACHE PATH "Qt5 CMake package directory")
+endif()
 
 find_package(Qt5 REQUIRED COMPONENTS
     Core
@@ -104,7 +141,8 @@ target_include_directories(${PROJECT_NAME} PRIVATE
 # OneStep 是 SheetFlatten 静态库的运行时依赖，
 # 静态库不传递 PRIVATE link_directories，需在此处显式提供
 target_link_directories(${PROJECT_NAME} PRIVATE
-    "${CMAKE_CURRENT_SOURCE_DIR}/SheetFlatten/OneStep"
+    "${COGNICAE_ONESTEP_DIR}"
+    "${OpenCASCADE_LIBRARY_DIR}"
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
@@ -144,6 +182,39 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     opengl32
 )
 
+add_executable(StepJsonDump
+    tools/StepJsonDump.cpp
+    ${JSONCPP_SRC}
+)
+
+target_include_directories(StepJsonDump PRIVATE
+    ${SRC_ROOT}
+    ${SRC_ROOT}/model/ModelIO
+    "${OCC_ROOT}/inc"
+)
+
+target_link_directories(StepJsonDump PRIVATE
+    "${OpenCASCADE_LIBRARY_DIR}"
+)
+
+target_link_libraries(StepJsonDump PRIVATE
+    TKBin.lib TKBinL.lib TKBinTObj.lib TKBinXCAF.lib
+    TKBO.lib TKBool.lib TKBRep.lib
+    TKCAF.lib TKCDF.lib TKDCAF.lib
+    TKDraw.lib TKernel.lib TKFeat.lib TKFillet.lib
+    TKG2d.lib TKG3d.lib TKGeomAlgo.lib TKGeomBase.lib
+    TKHLR.lib TKIGES.lib TKLCAF.lib TKMath.lib TKMesh.lib
+    TKMeshVS.lib TKOffset.lib TKOpenGl.lib TKPrim.lib
+    TKQADraw.lib TKRWMesh.lib TKService.lib TKShHealing.lib
+    TKStd.lib TKStdL.lib TKSTEP.lib TKSTEP209.lib TKSTEPAttr.lib
+    TKSTEPBase.lib TKSTL.lib TKTObj.lib TKTObjDRAW.lib
+    TKTopAlgo.lib TKTopTest.lib TKV3d.lib TKVCAF.lib
+    TKViewerTest.lib TKVRML.lib TKXCAF.lib TKXDEDRAW.lib
+    TKXDEIGES.lib TKXDESTEP.lib TKXMesh.lib TKXml.lib
+    TKXmlL.lib TKXmlTObj.lib TKXmlXCAF.lib TKXSBase.lib
+    TKXSDRAW.lib
+)
+
 # ========================================================
 # 8. Windows 部署
 # ========================================================
@@ -151,13 +222,13 @@ if(WIN32)
     # 拷贝 libonestep.dll 到 exe 输出目录（运行时依赖）
     add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
-            "${CMAKE_CURRENT_SOURCE_DIR}/SheetFlatten/OneStep/libonestep.dll"
+            "${COGNICAE_ONESTEP_DIR}/libonestep.dll"
             $<TARGET_FILE_DIR:${PROJECT_NAME}>
         COMMENT "Copying libonestep.dll to output dir..."
     )
 
     # Qt 部署
-    set(WINDEPLOYQT "D:/Qt/Qt5.14.2/5.14.2/msvc2017_64/bin/windeployqt.exe")
+    set(WINDEPLOYQT "${COGNICAE_QT_ROOT}/bin/windeployqt.exe")
     if(EXISTS ${WINDEPLOYQT})
         add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
             COMMAND ${WINDEPLOYQT}
@@ -174,6 +245,13 @@ endif()
 # ========================================================
 if(MSVC)
     target_compile_options(${PROJECT_NAME} PRIVATE
+        /W3
+        /wd4100
+        /wd4251
+        /utf-8
+        /bigobj
+    )
+    target_compile_options(StepJsonDump PRIVATE
         /W3
         /wd4100
         /wd4251

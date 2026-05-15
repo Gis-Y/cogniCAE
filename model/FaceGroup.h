@@ -35,6 +35,7 @@ struct FaceData {
 
     int         faceID = 0;
     std::string name;
+    bool        hasColor = false;
 
     float bmin[3] = { FLT_MAX,  FLT_MAX,  FLT_MAX };
     float bmax[3] = { -FLT_MAX, -FLT_MAX, -FLT_MAX };

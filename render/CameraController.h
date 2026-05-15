@@ -21,7 +21,7 @@ public:
     QMatrix3x3 NormalMatrix()     const;
     QVector3D  Position()         const { return m_eye; }
     QVector3D  LightDir()         const;
-    QVector3D  Target()           const { return m_target; }   // ← 新增
+    QVector3D  Target()           const { return m_target; }
 
     void OrbitBegin(int x, int y, const QVector3D& pivot);
     void OrbitMove(int x, int y);
@@ -38,6 +38,10 @@ public:
     QVector3D Pivot()    const { return m_orbitPivot; }
     bool      IsInteracting() const { return m_orbiting || m_panning; }
 
+    // ── 投影模式切换 ──────────────────────────────────────────────
+    void SetProjectionMode(bool ortho);
+    bool IsOrtho() const { return m_useOrtho; }
+
 signals:
     void NeedsRedraw();
     void ZoomStarted();
@@ -48,7 +52,6 @@ private slots:
 
 private:
     // ── Arcball 核心 ──────────────────────────────────────────────
-    // 把屏幕坐标映射到虚拟半球面（Bell 改进版，边缘用双曲面过渡）
     QVector3D MapToSphere(int x, int y) const;
 
     QVector3D m_eye{ 0, 0, 10 };
@@ -61,10 +64,14 @@ private:
     int   m_vpW = 1280;
     int   m_vpH = 800;
 
+    // ── 正交投影参数 ─────────────────────────────────────────────
+    bool  m_useOrtho = true;
+    float m_orthoHalfSize = 4.0f;  // 视口半高（世界单位），初值由默认相机距离+FOV估算
+
     bool      m_orbiting = false;
     bool      m_hasPivot = false;
     QVector3D m_orbitPivot;
-    QVector3D m_arcballStart;   // 按下时球面交点（世界空间）
+    QVector3D m_arcballStart;
 
     bool m_panning = false;
     int  m_panLastX = 0, m_panLastY = 0;

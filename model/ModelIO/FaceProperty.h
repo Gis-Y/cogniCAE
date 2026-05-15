@@ -18,6 +18,7 @@ Poly_Connect_ex.h��
 
 #include <string>
 #include <vector>
+#include <algorithm>
 #include <TopoDS_Face.hxx>
 #include <TColgp_Array1OfPnt.hxx>
 #include <TopLoc_Location.hxx>
@@ -69,12 +70,14 @@ public:
 		red = 0;
 		green = 0;
 		blue = 255;
+		colorPriority = 0;
 		hasColor = false;   // ← 新增：默认未着色
 		label = "Null";
 		name = "NoName";
 	}
 
 	bool hasColor;          // ← 新增
+	int colorPriority;
 	int red;
 	int green;
 	int blue;
@@ -132,11 +135,21 @@ public:
 		}
 	}
 
-	void SetColor(Quantity_Color& aColor)
+	void SetColor(const Quantity_Color& aColor, int priority = 1)
 	{
-		red = int(aColor.Red() * 255);
-		green = int(aColor.Green() * 255);
-		blue = int(aColor.Blue() * 255);
+		if (hasColor && priority < colorPriority)
+		{
+			return;
+		}
+
+		Standard_Real r = 0.0;
+		Standard_Real g = 0.0;
+		Standard_Real b = 0.0;
+		aColor.Values(r, g, b, Quantity_TOC_RGB);
+		red = static_cast<int>(std::clamp(r, 0.0, 1.0) * 255.0 + 0.5);
+		green = static_cast<int>(std::clamp(g, 0.0, 1.0) * 255.0 + 0.5);
+		blue = static_cast<int>(std::clamp(b, 0.0, 1.0) * 255.0 + 0.5);
+		colorPriority = priority;
 		hasColor = true;   // ← 新增
 	}
 

@@ -19,6 +19,7 @@ std::string AppState::ImportStep(const std::string& filepath) {
 
     // 再用 JSON 建层次树（JSON 里的 id 与 MeshDB faceID 对应）
     m_sceneGraph.Populate(json, m_meshDB);
+    m_meshDB.ApplyFallbackColorsByGroups(m_sceneGraph.FaceGroups());
 
     qDebug() << "[AppState] Imported" << m_meshDB.FaceCount()
         << "faces from" << QString::fromStdString(filepath);

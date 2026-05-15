@@ -93,7 +93,7 @@ void GLRenderer::Render(const SelectionManager& sel, LODManager::Quality lod) {
         if (gl) {
             gl->glBindFramebuffer(GL_FRAMEBUFFER, FBO::DefaultFBO());
             gl->glViewport(0, 0, m_vpW, m_vpH);
-            gl->glClearColor(0.88f, 0.86f, 0.96f, 1.0f);
+            gl->glClearColor(0.78f, 0.83f, 0.89f, 1.0f);
             gl->glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         }
         return;
@@ -110,7 +110,7 @@ void GLRenderer::Render(const SelectionManager& sel, LODManager::Quality lod) {
     gl->glDepthMask(GL_TRUE);
     gl->glDepthFunc(GL_LEQUAL);
     gl->glLineWidth(1.0f);
-    gl->glClearColor(0.88f, 0.86f, 0.96f, 1.0f);
+    gl->glClearColor(0.78f, 0.83f, 0.89f, 1.0f);
     gl->glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     RenderMainPass(sel);
     RenderEdgePass(sel);
@@ -166,6 +166,7 @@ void GLRenderer::RenderEdgePickingPass() {
 
 void GLRenderer::RenderMainPass(const SelectionManager& sel) {
     auto* gl = GL(); if (!gl) return;
+    m_shaders.Use(ShaderManager::PHONG);
     gl->glDisable(GL_BLEND);  // 安全措施：防止上一帧边缘渲染的混合状态泄漏
     m_shaders.Use(ShaderManager::PHONG);
     QMatrix4x4 id;

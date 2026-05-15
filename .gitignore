@@ -89,6 +89,12 @@ adapters/
 # 生成数据 / 结果
 train/results/
 train/dataset/
+train/runs/
+train/predictions/
+train/eval_outputs/
+train/data/dxf/
+train/data_run_v2_0003/
+unsloth_compiled_cache/
 *.step
 report.json
 precision_report.json

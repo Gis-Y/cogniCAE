@@ -11,6 +11,7 @@ public:
     ~MeshDB() = default;
 
     void Populate(ModelIO& io);
+    void ApplyFallbackColorsByGroups(const std::vector<std::vector<int>>& groups);
     void Clear();
 
     // ── 面 ────────────────────────────────────────────────────────────────────

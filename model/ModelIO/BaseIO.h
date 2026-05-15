@@ -38,6 +38,7 @@
 #include <unordered_set>
 #include <algorithm>
 #include <cctype>
+#include <cstdlib>
 #include <assert.h>
 
 #include <BRepLProp_SLProps.hxx>
@@ -69,6 +70,7 @@
 #include <TDataStd_Name.hxx>
 #include <XCAFDoc_GraphNode.hxx>
 #include <XCAFPrs_Style.hxx>
+#include <XCAFPrs.hxx>
 #include <NCollection_Sequence.hxx>
 #include <Poly_Connect.hxx>
 #include <Poly.hxx>
@@ -173,6 +175,12 @@ protected:
 	typedef NCollection_IndexedDataMap<TopoDS_Face, FaceProperty, TopTools_ShapeMapHasher> IndexedDataMapOfFaceProperty;
 	typedef NCollection_IndexedDataMap<TopoDS_Edge, int, TopTools_ShapeMapHasher> IndexedDataMapOfEdgeId;
 	typedef NCollection_IndexedDataMap<TopoDS_Shape, int, TopTools_ShapeMapHasher> IndexedDataMapOfShapeId;
+	struct StepSolidInfo
+	{
+		string name;
+		bool hasColor = false;
+		Quantity_ColorRGBA color;
+	};
 	NCollection_IndexedDataMap<TopoDS_Face, vector<int>> faceEdgeMap;//new add
 	NCollection_IndexedDataMap<TopoDS_Shape, std::string> shapeNameMap;//new add
 	NCollection_IndexedDataMap<TopoDS_Shape, std::string> shapeNameMap1;
@@ -208,13 +216,24 @@ protected:
 	NCollection_IndexedDataMap<int, TopoDS_Shape> idShapeMap;
 	NCollection_Map<TopoDS_Shape, TopTools_ShapeMapHasher> parseComponentCodes;
 	vector<string> stepSolidNames;
+	vector<StepSolidInfo> stepSolidInfos;
 	size_t stepSolidNameCursor = 0;
 	map<string, vector<string>> stepSolidNamesByRepName;
+	map<string, vector<StepSolidInfo>> stepSolidInfosByRepName;
 
 	TopoDS_Shape SewModel(const TopoDS_Shape& objShape);
 	void ClearStepSolidNames();
 	void LoadStepSolidNames(const string& fileName);
 	string NextStepSolidName(const TopoDS_Shape& fallbackShape);
+	StepSolidInfo NextStepSolidInfo(const TopoDS_Shape& fallbackShape);
+	StepSolidInfo MakeStepSolidInfo(int solidEntityId,
+		const map<int, string>& solidNameByEntity,
+		const map<int, Quantity_ColorRGBA>& solidColorByEntity);
+	bool ReadStepColorRgb(const string& record, Quantity_ColorRGBA& color);
+	bool ResolveStepEntityColor(int entityId,
+		const map<int, vector<int>>& refsByEntity,
+		const map<int, Quantity_ColorRGBA>& colorByEntity,
+		Quantity_ColorRGBA& color);
 	int StepHexValue(char ch);
 	void AppendUtf8CodePoint(string& text, unsigned int codePoint);
 	string DecodeStepString(const string& value);
@@ -238,6 +257,10 @@ protected:
 	TopoDS_Face FixFace(const TopoDS_Face& face);
 	void fillStyleColors(XCAFPrs_Style& theStyle, const Handle(XCAFDoc_ColorTool)& theTool,	const TDF_Label& theLabel);
 	void BindStylePreservingColor(XCAFPrs_IndexedDataMapOfShapeStyle& theSettings, const TopoDS_Shape& theShape, const XCAFPrs_Style& theStyle);
+	int ColorPriorityForShape(const TopoDS_Shape& shape);
+	bool TryGetDirectXcafColor(const TopoDS_Shape& shape, Quantity_ColorRGBA& color);
+	bool TryGetXcafColor(const TopoDS_Shape& shape, Quantity_ColorRGBA& color);
+	void MergeOfficialStyleColors(const TDF_Label& label, const TopLoc_Location& loc, XCAFPrs_IndexedDataMapOfShapeStyle& settings);
 	Standard_Boolean getShapesOfSHUO(TopLoc_IndexedMapOfLocation& theaPrevLocMap, const Handle(XCAFDoc_ShapeTool)& theSTool, const TDF_Label& theSHUOlab, TopTools_SequenceOfShape& theSHUOShapeSeq);
 	void CollectStyleSettings(const TDF_Label& theLabel, const TopLoc_Location& theLoc,	XCAFPrs_IndexedDataMapOfShapeStyle& theSettings,
 		IndexedDataMapOfShapeTreeNode& aShapeTreeNodeMapping, CTree::iterator iter,	const Quantity_ColorRGBA& theLayerColor = Quantity_ColorRGBA(Quantity_NOC_WHITE), int level = 1);
@@ -520,6 +543,7 @@ inline void BaseIO::Perform()
 
 		IndexedDataMapOfShapeTreeNode aShapeTreeNodeMapping;
 		CollectStyleSettings(theLabel, aLoc, aSettings, aShapeTreeNodeMapping, it, Quantity_ColorRGBA(Quantity_NOC_WHITE), 1);
+		MergeOfficialStyleColors(theLabel, aLoc, aSettings);
 
 
 
@@ -809,9 +833,18 @@ inline void BaseIO::BuildFaceData(const TopoDS_Shape& shape, const XCAFPrs_Style
 		assert(pFaceProp);
 
 		pFaceProp->faceObj = objFace;
-		if (style.IsSetColorSurf())
+		Quantity_ColorRGBA faceColor;
+		if (TryGetDirectXcafColor(objFace, faceColor))
 		{
-			pFaceProp->SetColor(style.GetColorSurf());
+			pFaceProp->SetColor(faceColor.GetRGB(), ColorPriorityForShape(objFace));
+		}
+		else if (style.IsSetColorSurf())
+		{
+			pFaceProp->SetColor(style.GetColorSurf(), ColorPriorityForShape(shape));
+		}
+		else if (TryGetXcafColor(shape, faceColor))
+		{
+			pFaceProp->SetColor(faceColor.GetRGB(), ColorPriorityForShape(shape));
 		}
 		//pFaceProp->BuildPoints(triFace->Nodes(), location);
 		pFaceProp->BuildPoints(POLY_TRIGULATION_NODES(triFace), location);
@@ -925,8 +958,10 @@ inline TopoDS_Shape BaseIO::SewModel(const TopoDS_Shape& objShape)
 inline void BaseIO::ClearStepSolidNames()
 {
 	stepSolidNames.clear();
+	stepSolidInfos.clear();
 	stepSolidNameCursor = 0;
 	stepSolidNamesByRepName.clear();
+	stepSolidInfosByRepName.clear();
 }
 
 inline void BaseIO::LoadStepSolidNames(const string& fileName)
@@ -953,6 +988,11 @@ inline void BaseIO::LoadStepSolidNames(const string& fileName)
 	map<int, string> solidNameByEntity;
 	map<int, string> repNameByEntity;
 	map<int, vector<int>> advancedRepSolidsByEntity;
+	map<int, vector<int>> refsByEntity;
+	map<int, Quantity_ColorRGBA> colorByEntity;
+	map<int, Quantity_ColorRGBA> solidColorByEntity;
+	vector<int> solidOrder;
+	vector<pair<int, int>> styledItemLinks;
 	vector<pair<int, int>> repToAdvancedRepLinks;
 
 	size_t pos = 0;
@@ -991,6 +1031,18 @@ inline void BaseIO::LoadStepSolidNames(const string& fileName)
 		}
 
 		const string record = fileText.substr(recordStart, recordEnd - recordStart);
+		const vector<int> recordRefs = ExtractStepRefs(record);
+		if (!recordRefs.empty())
+		{
+			refsByEntity[entityId] = recordRefs;
+		}
+
+		Quantity_ColorRGBA rgbColor;
+		if (ReadStepColorRgb(record, rgbColor))
+		{
+			colorByEntity[entityId] = rgbColor;
+		}
+
 		if (record.rfind("MANIFOLD_SOLID_BREP", 0) == 0)
 		{
 			size_t readPos = 0;
@@ -1002,6 +1054,15 @@ inline void BaseIO::LoadStepSolidNames(const string& fileName)
 			{
 				solidNameByEntity[entityId] = solidName;
 				stepSolidNames.push_back(solidName);
+				solidOrder.push_back(entityId);
+			}
+		}
+		else if (record.rfind("STYLED_ITEM", 0) == 0 && recordRefs.size() >= 2)
+		{
+			const int styledTarget = recordRefs.back();
+			for (size_t refIndex = 0; refIndex + 1 < recordRefs.size(); ++refIndex)
+			{
+				styledItemLinks.push_back(make_pair(recordRefs[refIndex], styledTarget));
 			}
 		}
 		else if (record.rfind("SHAPE_REPRESENTATION(", 0) == 0)
@@ -1039,6 +1100,25 @@ inline void BaseIO::LoadStepSolidNames(const string& fileName)
 		pos = recordEnd + 1;
 	}
 
+	for (const pair<int, int>& styledItem : styledItemLinks)
+	{
+		if (solidNameByEntity.find(styledItem.second) == solidNameByEntity.end())
+		{
+			continue;
+		}
+
+		Quantity_ColorRGBA solidColor;
+		if (ResolveStepEntityColor(styledItem.first, refsByEntity, colorByEntity, solidColor))
+		{
+			solidColorByEntity[styledItem.second] = solidColor;
+		}
+	}
+
+	for (int solidEntityId : solidOrder)
+	{
+		stepSolidInfos.push_back(MakeStepSolidInfo(solidEntityId, solidNameByEntity, solidColorByEntity));
+	}
+
 	for (const pair<int, int>& link : repToAdvancedRepLinks)
 	{
 		map<int, string>::const_iterator repNameIt = repNameByEntity.find(link.first);
@@ -1049,6 +1129,7 @@ inline void BaseIO::LoadStepSolidNames(const string& fileName)
 		}
 
 		vector<string>& repSolidNames = stepSolidNamesByRepName[repNameIt->second];
+		vector<StepSolidInfo>& repSolidInfos = stepSolidInfosByRepName[repNameIt->second];
 		for (int solidEntityId : solidIdsIt->second)
 		{
 			map<int, string>::const_iterator solidNameIt = solidNameByEntity.find(solidEntityId);
@@ -1058,6 +1139,7 @@ inline void BaseIO::LoadStepSolidNames(const string& fileName)
 				&& !IsGenericShapeName(solidNameIt->second))
 			{
 				repSolidNames.push_back(solidNameIt->second);
+				repSolidInfos.push_back(MakeStepSolidInfo(solidEntityId, solidNameByEntity, solidColorByEntity));
 			}
 		}
 	}
@@ -1065,18 +1147,129 @@ inline void BaseIO::LoadStepSolidNames(const string& fileName)
 	stepSolidNameCursor = 0;
 }
 
-inline string BaseIO::NextStepSolidName(const TopoDS_Shape& fallbackShape)
+inline BaseIO::StepSolidInfo BaseIO::MakeStepSolidInfo(int solidEntityId,
+	const map<int, string>& solidNameByEntity,
+	const map<int, Quantity_ColorRGBA>& solidColorByEntity)
 {
-	while (stepSolidNameCursor < stepSolidNames.size())
+	StepSolidInfo info;
+	map<int, string>::const_iterator nameIt = solidNameByEntity.find(solidEntityId);
+	if (nameIt != solidNameByEntity.end())
 	{
-		const string solidName = stepSolidNames[stepSolidNameCursor++];
-		if (!IsAutoOccurrenceName(solidName) && !IsGenericShapeName(solidName))
+		info.name = nameIt->second;
+	}
+
+	map<int, Quantity_ColorRGBA>::const_iterator colorIt = solidColorByEntity.find(solidEntityId);
+	if (colorIt != solidColorByEntity.end())
+	{
+		info.hasColor = true;
+		info.color = colorIt->second;
+	}
+
+	return info;
+}
+
+inline bool BaseIO::ReadStepColorRgb(const string& record, Quantity_ColorRGBA& color)
+{
+	if (record.rfind("COLOUR_RGB", 0) != 0)
+	{
+		return false;
+	}
+
+	size_t pos = 0;
+	string unusedName;
+	if (!ReadStepQuotedString(record, pos, unusedName))
+	{
+		return false;
+	}
+
+	double values[3] = { 0.0, 0.0, 0.0 };
+	for (int i = 0; i < 3; ++i)
+	{
+		const size_t valuePos = record.find_first_of("+-0123456789.", pos);
+		if (valuePos == string::npos)
 		{
-			return solidName;
+			return false;
+		}
+
+		char* endPtr = NULL;
+		values[i] = std::strtod(record.c_str() + valuePos, &endPtr);
+		if (endPtr == record.c_str() + valuePos)
+		{
+			return false;
+		}
+		pos = static_cast<size_t>(endPtr - record.c_str());
+	}
+
+	color.SetValues(static_cast<float>(values[0]),
+		static_cast<float>(values[1]),
+		static_cast<float>(values[2]),
+		1.0f);
+	return true;
+}
+
+inline bool BaseIO::ResolveStepEntityColor(int entityId,
+	const map<int, vector<int>>& refsByEntity,
+	const map<int, Quantity_ColorRGBA>& colorByEntity,
+	Quantity_ColorRGBA& color)
+{
+	vector<int> stack;
+	set<int> visited;
+	stack.push_back(entityId);
+
+	while (!stack.empty())
+	{
+		const int current = stack.back();
+		stack.pop_back();
+
+		if (visited.find(current) != visited.end())
+		{
+			continue;
+		}
+		visited.insert(current);
+
+		map<int, Quantity_ColorRGBA>::const_iterator colorIt = colorByEntity.find(current);
+		if (colorIt != colorByEntity.end())
+		{
+			color = colorIt->second;
+			return true;
+		}
+
+		map<int, vector<int>>::const_iterator refsIt = refsByEntity.find(current);
+		if (refsIt == refsByEntity.end())
+		{
+			continue;
+		}
+
+		for (int ref : refsIt->second)
+		{
+			if (visited.find(ref) == visited.end())
+			{
+				stack.push_back(ref);
+			}
 		}
 	}
 
-	return TreeLabel(fallbackShape, TreeShape).Name;
+	return false;
+}
+
+inline BaseIO::StepSolidInfo BaseIO::NextStepSolidInfo(const TopoDS_Shape& fallbackShape)
+{
+	while (stepSolidNameCursor < stepSolidInfos.size())
+	{
+		const StepSolidInfo info = stepSolidInfos[stepSolidNameCursor++];
+		if (!IsAutoOccurrenceName(info.name) && !IsGenericShapeName(info.name))
+		{
+			return info;
+		}
+	}
+
+	StepSolidInfo fallback;
+	return fallback;
+}
+
+inline string BaseIO::NextStepSolidName(const TopoDS_Shape& fallbackShape)
+{
+	return NextStepSolidInfo(fallbackShape).name;
 }
 
 inline int BaseIO::StepHexValue(char ch)
@@ -1337,13 +1530,13 @@ inline bool BaseIO::IsTreeSubshapeCandidate(const TDF_Label& label, const TopoDS
 
 inline bool BaseIO::HasStepSolidNamesForNode(const string& nodeName)
 {
-	map<string, vector<string>>::const_iterator repIt = stepSolidNamesByRepName.find(nodeName);
-	if (repIt != stepSolidNamesByRepName.end())
+	map<string, vector<StepSolidInfo>>::const_iterator repInfoIt = stepSolidInfosByRepName.find(nodeName);
+	if (repInfoIt != stepSolidInfosByRepName.end())
 	{
-		return !repIt->second.empty();
+		return !repInfoIt->second.empty();
 	}
 
-	return stepSolidNamesByRepName.empty() && !stepSolidNames.empty();
+	return stepSolidInfosByRepName.empty() && !stepSolidInfos.empty();
 }
 
 inline bool BaseIO::AddSolidNameTreeNodes(const TopoDS_Shape& shape,
@@ -1354,19 +1547,19 @@ inline bool BaseIO::AddSolidNameTreeNodes(const TopoDS_Shape& shape,
 	int level)
 {
 	const string repName = parentIter->Name;
-	map<string, vector<string>>::const_iterator repIt = stepSolidNamesByRepName.find(repName);
-	const vector<string>* repSolidNames = repIt == stepSolidNamesByRepName.end() ? NULL : &repIt->second;
-	if (repSolidNames != NULL && repSolidNames->empty())
+	map<string, vector<StepSolidInfo>>::const_iterator repIt = stepSolidInfosByRepName.find(repName);
+	const vector<StepSolidInfo>* repSolidInfos = repIt == stepSolidInfosByRepName.end() ? NULL : &repIt->second;
+	if (repSolidInfos != NULL && repSolidInfos->empty())
 	{
 		return false;
 	}
-	if (repSolidNames == NULL && stepSolidNameCursor >= stepSolidNames.size())
+	if (repSolidInfos == NULL && stepSolidNameCursor >= stepSolidInfos.size())
 	{
 		return false;
 	}
 
 	bool added = false;
-	size_t repSolidNameCursor = 0;
+	size_t repSolidInfoCursor = 0;
 	for (TopExp_Explorer solidExp(shape, TopAbs_SOLID); solidExp.More(); solidExp.Next())
 	{
 		TopoDS_Shape solidShape = solidExp.Current();
@@ -1376,30 +1569,70 @@ inline bool BaseIO::AddSolidNameTreeNodes(const TopoDS_Shape& shape,
 		}
 
 		string solidName;
-		if (repSolidNames != NULL)
+		StepSolidInfo solidInfo;
+		if (repSolidInfos != NULL)
 		{
-			while (repSolidNameCursor < repSolidNames->size())
+			while (repSolidInfoCursor < repSolidInfos->size())
 			{
-				solidName = (*repSolidNames)[repSolidNameCursor++];
+				solidInfo = (*repSolidInfos)[repSolidInfoCursor++];
+				solidName = solidInfo.name;
 				if (!IsAutoOccurrenceName(solidName) && !IsGenericShapeName(solidName))
 				{
 					break;
 				}
 				solidName.clear();
+				solidInfo = StepSolidInfo();
 			}
 			if (solidName.empty())
 			{
-				solidName = TreeLabel(solidShape, TreeShape).Name;
+				solidInfo = StepSolidInfo();
 			}
 		}
 		else
 		{
-			solidName = NextStepSolidName(solidShape);
+			solidInfo = NextStepSolidInfo(solidShape);
+			solidName = solidInfo.name;
 		}
 
 		if (IsAutoOccurrenceName(solidName) || IsGenericShapeName(solidName))
 		{
-			solidName = "Solid_" + to_string(gComponentId + 1);
+			solidName.clear();
+		}
+
+		XCAFPrs_Style solidStyle = style;
+		if (solidInfo.hasColor)
+		{
+			solidStyle.SetColorSurf(solidInfo.color);
+		}
+		else
+		{
+			Quantity_ColorRGBA solidColor;
+			if (TryGetXcafColor(solidShape, solidColor))
+			{
+				solidStyle.SetColorSurf(solidColor);
+			}
+		}
+		BindStylePreservingColor(settings, solidShape, solidStyle);
+
+		if (solidName.empty())
+		{
+			CTree** treeNode = shapeTreeNodeMapping.ChangeSeek(solidShape);
+			if (treeNode == NULL)
+			{
+				shapeTreeNodeMapping.Add(solidShape, parentIter.node());
+			}
+			else
+			{
+				*treeNode = parentIter.node();
+			}
+
+			if (!parseComponentCodes.Contains(solidShape))
+			{
+				parseComponentCodes.Add(solidShape);
+			}
+
+			added = true;
+			continue;
 		}
 
 		TreeLabel treeLabel(solidShape, TreeShape, level + 1);
@@ -1413,8 +1646,6 @@ inline bool BaseIO::AddSolidNameTreeNodes(const TopoDS_Shape& shape,
 			shapeIdMap.Add(solidShape, treeLabel.id);
 		}
 		idShapeMap.Add(treeLabel.id, solidShape);
-
-		BindStylePreservingColor(settings, solidShape, style);
 
 		CTree** treeNode = shapeTreeNodeMapping.ChangeSeek(solidShape);
 		if (treeNode == NULL)
@@ -1502,6 +1733,108 @@ inline void BaseIO::BindStylePreservingColor(XCAFPrs_IndexedDataMapOfShapeStyle&
 		aMergedStyle.SetColorCurv(aMapStyle->GetColorCurv());
 	}
 	*aMapStyle = aMergedStyle;
+}
+
+inline int BaseIO::ColorPriorityForShape(const TopoDS_Shape& shape)
+{
+	if (shape.IsNull())
+	{
+		return 0;
+	}
+
+	switch (shape.ShapeType())
+	{
+	case TopAbs_FACE:
+		return 400;
+	case TopAbs_SHELL:
+	case TopAbs_SOLID:
+		return 300;
+	case TopAbs_COMPSOLID:
+		return 250;
+	case TopAbs_COMPOUND:
+		return 200;
+	default:
+		return 100;
+	}
+}
+
+inline bool BaseIO::TryGetDirectXcafColor(const TopoDS_Shape& shape, Quantity_ColorRGBA& color)
+{
+	if (shape.IsNull() || CT.IsNull())
+	{
+		return false;
+	}
+
+	if (CT->GetColor(shape, XCAFDoc_ColorSurf, color)
+		|| CT->GetColor(shape, XCAFDoc_ColorGen, color))
+	{
+		return true;
+	}
+
+	TDF_Label label;
+	if (!ST.IsNull()
+		&& ST->Search(shape, label, Standard_True, Standard_True, Standard_True)
+		&& !label.IsNull())
+	{
+		return CT->GetColor(label, XCAFDoc_ColorSurf, color)
+			|| CT->GetColor(label, XCAFDoc_ColorGen, color);
+	}
+
+	return false;
+}
+
+inline bool BaseIO::TryGetXcafColor(const TopoDS_Shape& shape, Quantity_ColorRGBA& color)
+{
+	if (shape.IsNull() || CT.IsNull())
+	{
+		return false;
+	}
+
+	if (CT->GetColor(shape, XCAFDoc_ColorSurf, color)
+		|| CT->GetColor(shape, XCAFDoc_ColorGen, color)
+		|| CT->GetInstanceColor(shape, XCAFDoc_ColorSurf, color)
+		|| CT->GetInstanceColor(shape, XCAFDoc_ColorGen, color))
+	{
+		return true;
+	}
+
+	TDF_Label label;
+	if (!ST.IsNull()
+		&& ST->Search(shape, label, Standard_True, Standard_True, Standard_True)
+		&& !label.IsNull())
+	{
+		return CT->GetColor(label, XCAFDoc_ColorSurf, color)
+			|| CT->GetColor(label, XCAFDoc_ColorGen, color);
+	}
+
+	return false;
+}
+
+inline void BaseIO::MergeOfficialStyleColors(const TDF_Label& label,
+	const TopLoc_Location& loc,
+	XCAFPrs_IndexedDataMapOfShapeStyle& settings)
+{
+	XCAFPrs_IndexedDataMapOfShapeStyle officialSettings;
+	XCAFPrs::CollectStyleSettings(label, loc, officialSettings, Quantity_ColorRGBA(Quantity_NOC_WHITE));
+
+	for (Standard_Integer i = 1; i <= settings.Extent(); ++i)
+	{
+		const TopoDS_Shape& shape = settings.FindKey(i);
+		XCAFPrs_Style* style = settings.ChangeSeek(shape);
+		XCAFPrs_Style* officialStyle = officialSettings.ChangeSeek(shape);
+		if (style == NULL || officialStyle == NULL)
+		{
+			continue;
+		}
+		if (!style->IsSetColorSurf() && officialStyle->IsSetColorSurf())
+		{
+			style->SetColorSurf(officialStyle->GetColorSurfRGBA());
+		}
+		if (!style->IsSetColorCurv() && officialStyle->IsSetColorCurv())
+		{
+			style->SetColorCurv(officialStyle->GetColorCurv());
+		}
+	}
 }
 
 inline Standard_Boolean BaseIO::getShapesOfSHUO(TopLoc_IndexedMapOfLocation& theaPrevLocMap,

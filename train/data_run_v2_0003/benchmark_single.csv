@@ -1,2 +1,0 @@
-﻿bbox_xlen_error,bbox_ylen_error,bbox_zlen_error,chamfer_mean_mm,chamfer_rmse_mm,edge_count_error,error,face_count_error,gt_edges,gt_faces,gt_free_edges,gt_step,gt_step_source,gt_vertices,hausdorff_mm,id,pred_edges,pred_faces,pred_free_edges,pred_step,pred_vertices,shape_valid,vertex_count_error
--0.768025,-0.765213,-0.488807,3.605161,4.053058,0,,0,20,8,0,train\data\jsonnew\0003\json_000001.step,canonical_from_normalized_json,13,12.137791,single,20,8,0,train\data_run_v2_0003\roundtrip\json_000001_roundtrip.step,13,True,0

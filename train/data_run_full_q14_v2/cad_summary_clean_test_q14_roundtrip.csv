@@ -1,2 +1,0 @@
-﻿label,total,occ_read_rate,shape_valid_rate,shape_invalid_count,topology_count_changed_count,topology_count_changed_rate,chamfer_mean,chamfer_median,chamfer_p95,chamfer_max,hausdorff_mean,hausdorff_median,hausdorff_p95,hausdorff_max,bbox_error_mean,bbox_error_p95,bbox_error_max,face_error_mean,edge_error_mean,vertex_error_mean
-clean_test_q14_roundtrip,633,1.0,0.99842,1,32,0.050553,0.245706,0.25143,0.267489,0.488622,0.496116,0.430969,0.551147,20.595536,0.709957,0.950853,1.139109,0.00316,0.085308,0.080569

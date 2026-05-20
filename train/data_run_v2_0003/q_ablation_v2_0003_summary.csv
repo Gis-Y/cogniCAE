@@ -1,4 +1,0 @@
-﻿q_bits,quant_step_mm,token_topology_exact_rate,token_signed_incidence_exact_rate,token_face_loop_exact_rate,token_raw_degenerate_edges_removed,occ_read_rate,shape_valid_rate,avg_chamfer_mean_mm,avg_hausdorff_mm,avg_abs_face_count_error,avg_abs_edge_count_error,avg_abs_vertex_count_error
-10,15.640274,1.0,1.0,1.0,54,1.0,0.952381,5.566849,9.804308,0.035714,1.25,1.178571
-12,3.907204,1.0,1.0,1.0,28,1.0,0.988095,1.677617,8.079308,0.071429,0.761905,0.738095
-14,0.976622,1.0,1.0,1.0,5,1.0,1.0,0.246757,1.24848,0.035714,0.738095,0.761905

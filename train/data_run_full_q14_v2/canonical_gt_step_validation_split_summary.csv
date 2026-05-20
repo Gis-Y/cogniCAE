@@ -1,5 +1,0 @@
-﻿split,total,validated,occ_read_rate,shape_valid_rate,zero_free_edge_rate,invalid_count,free_edge_nonzero_count
-train,4291,4291,1.0,0.997903,0.995339,9,20
-val,1264,1264,1.0,0.994462,0.997627,7,3
-test,633,633,1.0,1.0,1.0,0,0
-all,6188,6188,1.0,0.997414,0.996283,16,23

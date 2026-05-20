@@ -1,6 +1,0 @@
-﻿label,total,occ_read_rate,shape_valid_rate,shape_invalid_count,topology_count_changed_count,topology_count_changed_rate,chamfer_mean,chamfer_median,chamfer_p95,chamfer_max,hausdorff_mean,hausdorff_median,hausdorff_p95,hausdorff_max,bbox_error_mean,bbox_error_p95,bbox_error_max,face_error_mean,edge_error_mean,vertex_error_mean
-clean_all_q14_topology_original,6150,1.0,0.989756,63,3277,0.532846,,,,,,,,,20.103524,0.986924,3019.445,0.104715,2.58878,2.701463
-train_clean_inrange,4249,1.0,0.99647,15,2555,0.601318,,,,,,,,,0.737168,0.958256,115.065088,0.103789,3.113203,3.252765
-val_clean_inrange,1209,1.0,0.999173,1,635,0.525227,,,,,,,,,5.003368,17.867151,1142.857464,0.160463,1.874276,1.966915
-test_clean_inrange,633,1.0,0.99842,1,32,0.050553,,,,,,,,,0.709957,0.950853,1.139109,0.00316,0.085308,0.080569
-all_clean_inrange,6091,1.0,0.997209,17,3222,0.528977,,,,,,,,,1.581136,0.972807,1142.857464,0.104581,2.552619,2.667871

@@ -1,5 +1,0 @@
-﻿split,total,ok,topology_graph_exact_rate,strict_face_loop_exact_rate,strict_topology_exact_rate,vertices_exact_rate,edges_exact_rate,edge_incidence_exact_rate,signed_incidence_exact_rate,degenerate_edges_removed
-train,4291,4291,1.0,0.965742,0.965742,1.0,1.0,1.0,1.0,732
-val,1264,1264,1.0,0.910601,0.910601,1.0,1.0,1.0,1.0,430
-test,633,633,1.0,0.993681,0.993681,1.0,1.0,1.0,1.0,8
-all,6188,6188,1.0,0.957337,0.957337,1.0,1.0,1.0,1.0,1170

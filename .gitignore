@@ -87,6 +87,7 @@ train/final_adapter/
 adapters/
 
 # 生成数据 / 结果
+train/
 train/results/
 train/dataset/
 train/runs/

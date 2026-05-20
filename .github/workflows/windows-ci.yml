@@ -1,0 +1,123 @@
+name: Windows CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+      - develop
+      - "codex/**"
+  pull_request:
+  workflow_dispatch:
+
+env:
+  COGNICAE_QT_ROOT: ${{ vars.COGNICAE_QT_ROOT }}
+  COGNICAE_OCC_ROOT: ${{ vars.COGNICAE_OCC_ROOT }}
+  COGNICAE_ONESTEP_DIR: ${{ vars.COGNICAE_ONESTEP_DIR }}
+  COGNICAE_NINJA_EXE: ${{ vars.COGNICAE_NINJA_EXE }}
+  COGNICAE_BUILD_DIR: out/build/ci-windows-msvc-release
+  COGNICAE_LOG_DIR: out/ci-logs
+  CXX: cl
+
+jobs:
+  build-windows:
+    name: Build Windows MSVC Release
+    runs-on:
+      - self-hosted
+      - Windows
+      - X64
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Set up Ninja
+        shell: powershell
+        run: |
+          if (-not [string]::IsNullOrWhiteSpace($env:COGNICAE_NINJA_EXE)) {
+            if (-not (Test-Path -LiteralPath $env:COGNICAE_NINJA_EXE)) {
+              throw "COGNICAE_NINJA_EXE points to a missing file: $env:COGNICAE_NINJA_EXE"
+            }
+            Split-Path -Parent $env:COGNICAE_NINJA_EXE | Out-File -FilePath $env:GITHUB_PATH -Append
+          }
+
+      - name: Prepare log directory
+        shell: powershell
+        run: New-Item -ItemType Directory -Force $env:COGNICAE_LOG_DIR | Out-Null
+
+      - name: Toolchain diagnostics
+        shell: powershell
+        run: |
+          cmake --version
+          ninja --version
+          where.exe cl
+          cmd /c "cl 2>&1"
+          if ($LASTEXITCODE -ne 0) {
+            Write-Host "cl returned $LASTEXITCODE after printing diagnostics."
+          }
+
+      - name: Dependency diagnostics
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          $checks = @(
+            @{ Name = "COGNICAE_QT_ROOT"; Path = $env:COGNICAE_QT_ROOT },
+            @{ Name = "COGNICAE_OCC_ROOT"; Path = $env:COGNICAE_OCC_ROOT },
+            @{ Name = "COGNICAE_ONESTEP_DIR"; Path = $env:COGNICAE_ONESTEP_DIR },
+            @{ Name = "COGNICAE_NINJA_EXE"; Path = $env:COGNICAE_NINJA_EXE }
+          )
+          foreach ($check in $checks) {
+            if ([string]::IsNullOrWhiteSpace($check.Path)) {
+              Write-Host "$($check.Name) is not set; CMake will use its project default."
+            } elseif (Test-Path -LiteralPath $check.Path) {
+              Write-Host "$($check.Name)=$($check.Path)"
+            } else {
+              throw "$($check.Name) points to a missing path: $($check.Path)"
+            }
+          }
+
+      - name: Configure
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          $args = @("--preset", "ci-windows-msvc-release")
+          if (-not [string]::IsNullOrWhiteSpace($env:COGNICAE_NINJA_EXE)) {
+            $args += "-DCMAKE_MAKE_PROGRAM=$env:COGNICAE_NINJA_EXE"
+          }
+          cmake @args 2>&1 |
+            Tee-Object -FilePath "$env:COGNICAE_LOG_DIR/configure.log"
+
+      - name: Build
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          cmake --build --preset ci-windows-msvc-release 2>&1 |
+            Tee-Object -FilePath "$env:COGNICAE_LOG_DIR/build.log"
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-ci-logs
+          if-no-files-found: warn
+          path: |
+            ${{ env.COGNICAE_LOG_DIR }}/*.log
+            ${{ env.COGNICAE_BUILD_DIR }}/CMakeCache.txt
+
+      - name: Upload build output
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: CogniCAE-windows-msvc-release
+          if-no-files-found: warn
+          path: |
+            ${{ env.COGNICAE_BUILD_DIR }}/CogniCAE.exe
+            ${{ env.COGNICAE_BUILD_DIR }}/*.dll
+            ${{ env.COGNICAE_BUILD_DIR }}/platforms/**
+            ${{ env.COGNICAE_BUILD_DIR }}/imageformats/**
+            ${{ env.COGNICAE_BUILD_DIR }}/styles/**

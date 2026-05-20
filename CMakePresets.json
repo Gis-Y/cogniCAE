@@ -12,11 +12,33 @@
           "checksum": "wVa86FgEkvdCTVp1/nxvrkaemJc="
         }
       }
+    },
+    {
+      "name": "ci-windows-msvc-release",
+      "displayName": "CI Windows MSVC Release",
+      "description": "Release build for GitHub Actions self-hosted Windows runner.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/ci-windows-msvc-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_COMPILER": "cl",
+        "COGNICAE_QT_ROOT": "$env{COGNICAE_QT_ROOT}",
+        "COGNICAE_OCC_ROOT": "$env{COGNICAE_OCC_ROOT}",
+        "COGNICAE_ONESTEP_DIR": "$env{COGNICAE_ONESTEP_DIR}"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "ci-windows-msvc-release",
+      "displayName": "CI Windows MSVC Release",
+      "configurePreset": "ci-windows-msvc-release",
+      "jobs": 4
     }
   ],
   "vendor": {
     "qt-project.org/Presets": {
-      "checksum": "67SmY24ZeVbebyKD0fGfIzb/bGI="
+      "checksum": "/jHBWWOOvfQyPOoRv3PhpW+H/20="
     }
   }
 }

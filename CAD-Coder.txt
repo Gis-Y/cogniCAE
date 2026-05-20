@@ -1,0 +1,1007 @@
+                                        CAD-Coder: Text-to-CAD Generation with
+                                        Chain-of-Thought and Geometric Reward
+
+arXiv:2505.19713v3 [cs.GR] 21 Oct 2025       Yandong Guan                  Xilin Wang              Ximing Xing
+                                           School of Software         School of Software       School of Software
+                                           Beihang University         Beihang University       Beihang University
+
+                                              Beijing, China             Beijing, China           Beijing, China
+                                        yd_guan@buaa.edu.cn      wang_xilin@buaa.edu.cn   ximingxing@buaa.edu.cn
+
+                                                  Jing Zhang                 Dong Xu                  Qian Yu∗
+                                             School of Software  The University of Hong Kong    School of Software
+                                             Beihang University                                 Beihang University
+                                                                       Hong Kong, China
+                                                Beijing, China        dongxu@cs.hku.hk             Beijing, China
+                                        zhang_jing@buaa.edu.cn                                qianyu@buaa.edu.cn
+
+                                                                                    Abstract
+
+                                                  In this work, we introduce CAD-Coder, a novel framework that reformulates
+                                                  text-to-CAD as the generation of CadQuery scripts—a Python-based, parametric
+                                                  CAD language. This representation enables direct geometric validation, a richer
+                                                  modeling vocabulary, and seamless integration with existing LLMs. To further
+                                                  enhance code validity and geometric fidelity, we propose a two-stage learning
+                                                  pipeline: (1) supervised fine-tuning on paired text–CadQuery data, and (2) rein-
+                                                  forcement learning with Group Reward Policy Optimization (GRPO), guided by
+                                                  a CAD-specific reward comprising both a geometric reward (Chamfer Distance)
+                                                  and a format reward. We also introduce a chain-of-thought (CoT) planning process
+                                                  to improve model reasoning, and construct a large-scale, high-quality dataset of
+                                                  110K text–CadQuery–3D model triplets and 1.5K CoT samples via an automated
+                                                  pipeline. Extensive experiments demonstrate that CAD-Coder enables LLMs to
+                                                  generate diverse, valid, and complex CAD models directly from natural language,
+                                                  advancing the state of the art of text-to-CAD generation and geometric reasoning.
+
+                                        1 Introduction
+
+                                        Computer-Aided Design (CAD) systems are fundamental tools in engineering and manufacturing,
+                                        enabling the creation of precise 3D models. However, traditional CAD workflows often demand
+                                        significant expertise and are time-consuming [21, 6], which limits broader accessibility and hampers
+                                        rapid iteration. Recent advancements in Large Language Models (LLMs)[28], particularly their profi-
+                                        ciency in natural language understanding and code generation[3, 1], present a promising opportunity
+                                        to streamline CAD processes [5, 26] based on natural language descriptions. The ability to generate
+                                        or modify CAD models via textual instructions [2, 13, 16] could lower the entry barrier for novices
+                                        and enhance the efficiency of experienced users.
+
+                                        However, generating CAD from textual descriptions remains a nontrivial challenge. To leverage
+                                        progress in natural language processing, researchers have proposed representing CAD models using
+                                        pre-defined command sequences and formulating text-to-CAD as a machine translation problem—i.e.,
+                                        autoregressively predicting CAD command tokens conditioned on input text [32, 13].
+
+                                           ∗Corresponding author.
+
+                                        Preprint. Under review.
+Despite their utility, these approaches face several limitations. First, verifying the validity of a CAD
+model represented by command sequences is challenging. Second, most existing methods support
+only a limited set of operations, such as sketch and extrusion, restricting the diversity of generated
+CAD models. Third, CAD command sequences are often difficult to interpret and edit, complicating
+both understanding and debugging.
+
+To address these issues, we advocate for a new proxy representation of CAD models. In this paper, we
+utilize CadQuery [7], a Python-based parametric CAD scripting language, as the target representation.
+CadQuery is particularly suitable for the following reasons: (1) It provides inherent geometric
+validation, as CadQuery scripts can be directly executed to verify the validity of the resulting CAD
+model. (2) It offers a rich vocabulary for CAD modeling, enabling the representation of diverse and
+complex geometries. (3) CadQuery scripts are composed of semantic, function-based constructs,
+making them more interpretable than low-level command sequences. (4) Importantly, as CadQuery is
+implemented in Python, it allows us to leverage the code generation capabilities of modern LLMs
+that are already proficient in programming tasks.
+
+Consequently, we reformulate the text-to-CAD task as generating CadQuery code from natural
+language input. While this representation enables the use of LLMs for CAD generation, adapting
+LLMs to reliably produce high-quality CAD models remains challenging. The core difficulty
+arises from the dual requirements of CadQuery code: syntactic correctness (from a programming
+perspective) and geometric plausibility (from a 3D modeling perspective). While supervised fine-
+tuning (SFT) on paired text and CadQuery code can teach the model syntactic patterns, it is insufficient
+to guarantee both code validity and geometric correctness, as it lacks explicit 3D knowledge and
+reasoning capabilities [37, 9, 36].
+
+To overcome these challenges, we draw inspiration from recent advances where reinforcement
+learning (RL) has improved LLM reasoning and planning across various domains. In particular, we
+integrate Group Reward Policy Optimization (GRPO), an efficient RL algorithm, into the text-to-CAD
+code generation pipeline. Our approach consists of two stages: (1) We begin by supervised fine-tuning
+an LLM with paired natural language descriptions and CadQuery code to establish basic syntax and
+mapping. (2) We then enhance the model’s planning and reasoning ability via RL, introducing a
+novel CAD-Specific reward function.
+
+Specifically, since multiple distinct CadQuery scripts can produce geometrically equivalent CAD
+models—a challenge for SFT to capture—we introduce a chain-of-thought (CoT) process that
+encourages the model to plan before code generation. Our CAD-Specific reward comprises two
+components: a geometric reward, which uses the Chamfer Distance (CD) between generated and
+target 3D geometries to ensure geometric accuracy, and a format reward, which enforces the reasoning
+process and syntactic correctness of the generated code.
+
+To facilitate research in this area, we construct a large-scale, geometrically verified dataset comprising
+110K text–CadQuery-3D model triplets and 1.5K high-quality CoT samples. We also propose an
+automatic data construction pipeline to accelerate dataset creation and ensure high quality. Extensive
+experiments demonstrate that our method unlocks new capabilities for LLMs, enabling the generation
+of complex, functional CAD models directly from high-level textual intent. In summary, our
+contributions include the following:
+
+        • We propose a novel approach CAD-Coder that reformulates the text-to-CAD task as
+           generating CadQuery code from natural language descriptions. Leveraging the Python-
+           based CadQuery enables more interpretable, diverse, and valid CAD model generation,
+           while fully utilizing the code generation capabilities of existing large language models.
+
+        • We introduce a two-stage pipeline that combines supervised fine-tuning with reinforcement
+           learning using GRPO. Our method incorporates a chain-of-thought (CoT) planning process
+           and a novel CAD-Specific reward, which jointly enforce both syntactic correctness and
+           geometric plausibility in the generated CAD models.
+
+        • We construct a high-quality, large-scale dataset consisting of 110K verified text–CadQuery-
+           3D model triplets and 1.5K CoT samples via an automated pipeline, facilitating further
+           research in text-to-CAD generation and geometric reasoning.
+
+                                                           2
+2 Related Work
+
+2.1 Large Language Model for Code Generation
+
+Large language models (LLMs) have revolutionized code generation, with models like GPT-4 [20]
+and specialized code-focused LLMs such as CodeLlama [27] showcasing impressive capabilities in
+translating natural language into various programming languages [3, 1]. Standard training typically
+involves supervised fine-tuning (SFT) on extensive code corpora and instruction datasets. To better
+align LLM behavior with specific goals or complex tasks, reinforcement learning (RL) techniques
+have been increasingly employed. Reinforcement learning with human feedback (RLHF)[11] is
+widely used for general alignment. For more task-specific optimization, policy gradient algorithms
+like Proximal Policy Optimization (PPO)[23] are commonly utilized, though these often require
+training a separate critic network, which adds computational overhead.
+
+Our approach leverages Group Reward Policy Optimization (GRPO) [24], a more recent and efficient
+RL algorithm that estimates baselines through relative rewards within a sample batch, removing the
+need for a critic and making RL fine-tuning more feasible for complex tasks like ours. Generating
+structured and logically coherent code, especially for multi-step procedures common in CAD model-
+ing, requires advanced reasoning. Chain-of-Thought (CoT) prompting [30] has proven effective in
+improving the reasoning and planning capabilities of LLMs by prompting them to generate interme-
+diate steps. We leverage CoT to enhance the model’s ability to decompose complex natural language
+instructions into coherent CadQuery code sequences.
+
+2.2 CAD Generation
+
+Generative modeling for CAD systems commonly employs two main representations: boundary
+representation (B-rep) [14] and command sequence representations [32, 31]. B-rep models combine
+geometry and topology to offer high precision and accuracy; however, their complexity presents
+significant challenges for generative modeling. To address this, various models use separate latent
+spaces and decoders for geometry and topology [10, 34, 8]. Notably, HoLa [17] introduces a unified
+latent space for B-rep generation. Despite their advantages, direct generation of B-rep models from
+text remains computationally intensive, as it involves capturing intricate geometric features and
+interrelationships. Alternatively, command sequence representations, such as those proposed by
+DeepCAD [32], model the procedural nature of CAD design by encoding the design process as a
+series of commands, e.g., sketch creation or extrusion. Several approaches [12, 4] have demonstrated
+the ability to generate command sequences from point clouds or images. CAD-MLLM [33] leverages
+multimodal large language model (MLLM) to enhance the performance of this generation process. In
+the context of text-to-CAD generation, methods like Text2CAD [13] and CAD-Translator [16] use
+encoder-decoder architectures to translate textual descriptions into command sequences. Additionally,
+CAD-Llama [15] and CADFusion [29]employ LLMs to further address the complexity of this task.
+While command sequence representations simplify CAD model generation, they often lack direct
+connections to the geometric accuracy of the resulting models.
+
+In contrast, our approach leverages CadQuery [7], a Python-based parametric library that facilitates
+programmatic CAD model generation. This representation offers significant advantages, including en-
+hanced editability, better interpretability, and compatibility with LLMs. CAD-Recode [22] generates
+CadQuery scripts from point clouds, while Query2CAD [2] and CAD-Assistant [19] directly prompt
+LLMs to generate CadQuery scripts from input text or images. The characteristics of CadQuery make
+it particularly well-suited as an intermediate modality for generating CAD models from text.
+
+3 Methodology
+
+3.1 CadQuery: CAD Representation as Python Code
+
+We adopt CadQuery, a Python-based parametric CAD scripting language, as the core representation
+for 3D modeling in our framework. CadQuery can be executed directly without any external software
+dependencies. CadQuery allows models to be constructed using chainable geometric operations
+(e.g., box(), circle(), extrude()), encoded as modular and readable Python code. Each script
+corresponds to a complete, executable modeling procedure that can be rendered directly via the
+OpenCascade kernel into high-fidelity 3D geometry.
+
+                                                           3
+                 (a) Text Description            (b) DeepCAD Representation                         (c) CadQuery Representation
+
+[operation 1] This circular flange is    [operation 1]                                 import cadquery as cq
+a metal component featuring a flat       SOL Circle 0 0 60 SOL Circle 0 0 25           flange = (cq.Workplane("XY")
+base plate with a diameter of 120 mm     Ext. 0 0 1 0 0 0 15 0 NewBody
+and thickness of 15 mm. The design       [operation 2]                                                 .circle(60).circle(25).extrude(15)
+includes a central bore measuring 50     SOL Circle 45 0 6 SOL Circle 22.5 39 6                        .faces(">Z").workplane()
+mm in diameter                           SOL Circle -22.5 39 6 SOL Circle -45 0 6                      .polarArray(45,0,360,6).circle(6)
+[operation 2] Six equidistant mounting   SOL Circle -22.5 -39 6 SOL Circle 22.5 -39 6                  .cutThruAll()
+holes measuring 12 mm in diameter are    Ext. 0 0 1 0 0 0 -15 0                                        .faces(">Z").workplane()
+arranged in a circular pattern with a    [operation 3]                                                 .add(cq.Workplane("XY").circle(35).circle(25)
+diameter of 90 mm around the periphery.  SOL Circle 0 0 35 SOL Circle 0 0 25           .workplane(offset=15).extrude(8)))
+[operation 3] The flange design          Ext. 0 0 1 0 0 0 8 0 NewBody Union            result = flange
+surrounded by a raised concentric ring
+with an outer diameter of 70 mm and                   Multiple Hole                                    Extrude Boss
+height of 8 mm that shares the same                       Cutting
+inner diameter as the central bore.
+                                         Operation 1                                   Operation 2                   Operation 3
+
+Figure 1: (a) Text description of a CAD model. (b) Corresponding sketch-extrusion command
+sequence used in DeepCAD. (c) Corresponding CadQuery code used in our method. The bottom row
+shows the resulting 3D models generated by each of the three sequential operations.
+
+Traditional methods such as DeepCAD [32] represent model structures using sketch-extrude command
+sequences. As illustrated in Fig. 1, these representations are typically linearized and low-level, lack
+modularity, and cannot be directly executed. They often require additional post-processing to produce
+3D shapes. This not only increases modeling complexity but also hinders the model’s ability to learn
+structured modeling semantics. In contrast, CadQuery is interpretable and executable. CadQuery
+provides expressive and flexible geometric operations, ranging from basic primitives to complex
+modeling procedures. Meanwhile, CadQuery scripts can be directly executed for validation. The
+provided high-level API can also better align with the input textual description.
+
+Considering the Python nature, CadQuery is well-suited for generative modeling with language
+models. Nevertheless, a crucial challenge lies in generating code that is both syntactically correct
+and produces geometrically accurate and valid 3D designs. To address this, our approach employs a
+two-stage training strategy. First, an initial Supervised fine-tuning (SFT) phase teaches the model
+the specific CadQuery syntax. Then, a reinforcement learning (RL) phase is introduced to further
+enhance the geometric accuracy and validity of the generated 3D output.
+
+3.2 CAD-Coder
+
+Overview. We adopt Qwen2.5-7B-Instruct [35], a strong open-source language model pre-trained
+on a mixture of web text and code, as the base model for CadQuery code generation. The input to
+the model is a natural language description L of the 3D design intent. The output is an executable
+CadQuery script C which is executed to produce a 3D geometry M = Execute(C). The model is
+fine-tuned and optimized in an autoregressive decoding setup, where CadQuery tokens are generated
+sequentially, conditioned on the input and previous tokens.
+
+To better generate CAD models, our method leverages a two-stage training strategy. In the first stage,
+we SFT the LLM with paired data, which enables the model to learn CadQuery’s fundamental syntax
+and common programming patterns. To further enhance the geometric reasoning ability of the model,
+which improves the accuracy of the final 3D model, we introduce the second RL stage with a reward
+specifically designed for CAD.
+
+Stage 1: Supervised Fine-Tuning for CAD Code Gener-                                    Text Code       <think>
+ation. We begin by performing SFT to equip the model                                          SFT LLM      1. Description Analysis: ......
+with the basic capability to translate natural language de-                                                2. Coordinate System Planning: ......
+scriptions into executable CadQuery code. Unlike generic                                 GRPO              3. Sketch Construction Strategy: ......
+code generation, CAD code must follow strict syntactic                                                     4.Extrusion Operation Planning: ......
+and geometric constraints. This phase serves as a founda-                                                  5.Code Implementation Strategy: ......
+tion that enables the model to understand the CadQuery’s                                                   6. When scaling in CadQuery: ......
+syntax and learn the basic mapping between high-level de-
+scriptions to low-level modeling operations in a structured                                            </think>
+format.                                                                                                ```python
+                                                                                                       import cadquery
+We train on a synthetic high-quality dataset containing 8k                                             r = (cq.Workplane("XY")
+examples generated through our data annotation pipeline
+(see Section 4). Each training sample is a pair (L, Cgt),                                                   .transformed(rotate=(-90, 0, 0),
+                                                                                                       offset=(0, 0.75, 0))
+
+                                                                                                            .moveTo(0.192, 0.192)
+                                                                                                            .circle(0.192)
+                                                                                                            .circle(0.12)
+                                                                                                            .extrude(0.75))
+                                                                                                       ```
+
+                                                                                       Figure 2: CAD-Coder Training Pipeline
+
+                                                      4
+where L is a natural language prompt and Cgt is the corresponding ground-truth CadQuery code that
+has been verified for executability and filtered by geometric correctness.
+
+The model learns to generate a predicted CAD program C = {ct}|tC=g1t| token-by-token, aiming to
+approximate the groundtruth program Cgt as closely as possible. We adopt a standard autoregressive
+
+decoding framework, where the model learns to predict each token of Cgt sequentially given the
+
+prompt L and the preceding tokens. Formally, the loss function is:
+
+                                     |Cgt |                                      
+
+LSFT(θ) = −E(L,Cgt)∼DSFT  log πθ(ct | c<t, L)                                            (1)
+
+                                                      t=1
+
+where L denotes the input prompt, Cgt = {ct}|tC=g1t| represents the ground-truth code sequence, c<t
+refers to the preceding tokens before step t, πθ denotes the model policy with parameters θ, and |Cgt|
+
+is the length of the code sequence.
+
+This allows the model to follow the syntax of CadQuery and establish preliminary mappings between
+common shape-related language patterns and CAD primitives (e.g. “create a hole” →− .hole(),
+“draw a circle” →− .circle()).
+
+After this stage, the model shows promising capabilities in generating valid CadQuery code for
+standard and relatively simple modeling cases. However, we observe two major limitations: The
+generated code sometimes lacks geometric accuracy compared to the target shape, and the model
+struggles with complex structures that require multi-step or spatial reasoning.
+
+Stage 2: Reinforcement Learning with CAD-Specific Rewards. To address these challenges, we
+introduce a CAD-Specific RL stage using Group Reward Policy Optimization (GRPO) to improve
+the geometric reasoning capability, enhanced with chain-of-thought (CoT) prompting to guide
+structured reasoning. We first cold-starting the model with designed CoT samples to enhance basic
+reasoning ability. Then, during RL phase, we specifically introduce Chamfer Distance(CD), a
+common geometric metric, into the reward signal to directly optimize the model based on the 3D
+output quality instead of token-level loss.
+
+CoT Design. Unlike direct prompt-to-code pairs used in standard SFT, CoT samples are formatted
+as (Lcot, C), where Lcot includes a step-wise plan embedded in natural language before the final
+modeling instruction. Considering the hierarchical and compositional nature of CAD modeling,
+we design Lcot to simulate an engineer’s planning process, including component decomposition,
+coordinate system assignment, sketch design, and extrusion operations each outlined succinctly within
+<think>...</think> tags. This structured reasoning format helps the model map textual descriptions to
+executable geometry. These intermediate reasoning steps guide the LLM to break down complex
+shapes into simpler components aligned with textual description.
+
+Reward Design. During GRPO training, for each input Lcot, the current policy πθ generates
+k diverse CadQuery candidates {C1, . . . , Ck}. The final CAD-Specific reward Ri includes two
+components: geometric reward Rigeo, and format reward Rifmt.
+
+In contrast to program synthesis tasks where GRPO uses exact match-based rewards, CAD modeling
+lacks a unique ground-truth code. Multiple solutions can yield identical geometry. To address this,
+we design a geometric reward based on CD between the rendered 3D model and the target geometry
+Mgt. For each generated code candidate Ci, we first attempt execution using the CadQuery engine.
+If successful, the resulting mesh Mi is uniformly sampled into a dense point cloud. Similarly, Mgt is
+also sampled. The CD is then computed between these two point clouds as:
+
+                  1         min  ∥x  −                y∥22  +   1        min  ∥x  −  y∥22  (2)
+CD(P, Q) =                                                     |Q|
+                       x∈P  y∈Q                                     y∈Q  x∈P
+                 |P |
+
+where P and x are sampled from the predicted shape, and Q and y from the ground-truth shape; |P |
+and |Q| denote the number of points in each set.
+
+This metric quantifies the geometric discrepancy between the generated shape and the ground-truth
+model. Smaller CD values indicate closer geometric alignment.
+
+To convert CD values into reward signals, we define   a piecewise geometric reward Rigeo. Specifically,
+if the CD is smaller than 1 × 10−5, the candidate is  assigned the maximum reward of 1.0. When the
+
+                                     5
+CD is greater than to 0.5, or if the code fails to execute, the reward is set to 0. For CD values between
+these thresholds, the reward decreases linearly: a CD of 0.5 corresponds to a minimum non-zero
+reward of 0.01, and smaller CD values yield proportionally higher rewards. This design ensures that
+the model receives continuous geometric feedback, encouraging approximate yet geometrically close
+solutions even when exact reconstruction is difficult.
+
+To compute format reward Rifmt, we apply regular expression matching to detect whether the output
+Ci contains both a <think>...</think> reasoning block and a properly formatted Python code
+block (delimited by triple backticks ‘‘‘python ...‘‘‘). If both are present, Rifmt = 1; otherwise,
+Rifmt = 0.
+
+To compute final reward, each CadQuery candidate Ci is executed, valid outputs are converted into 3D
+models, and CD is computed with respect to Mgt. The combined reward Ri = λgeoRigeo + λfmtRifmt
+is used to compute the relative advantage, and the model is updated via the GRPO loss (Eq. 3):
+
+LGRPO(θ) = ELcot∼D, {Ci}ik=1∼πθold (·|Lcot)
+
+  1 k 1 |Ci|                                                                                        
+                                                                                                         (3)
+  k i=1 |Ci| t=1  min  ri,t(θ) · Aˆi,t, clip(ri,t(θ), 1 − ε, 1 + ε) · Aˆi,t
+                                                                              − βDKL(πθ ∥ πref)
+
+where Lcot is the input prompt, Ci is a sampled code sequence, k is the number of samples per prompt,
+t is the token index, θ is the current policy parameter, θold is the old policy parameter, Aˆi,t is the
+advantage estimate, ε is the clipping threshold, β is the KL penalty weight, πθ, πθold , and πref are the
+current, old, and reference policies.
+
+This training strategy allows the model to continuously refine its code generation towards executable,
+semantically meaningful, and geometrically accurate CAD outputs.
+
+4 Dataset Construction
+
+We build our dataset based on the Text2CAD dataset [13], which contains 178K natural language
+descriptions L paired with ground-truth 3D geometries Mgt. However, Text2CAD dataset lacks
+executable CadQuery code aligned with Mgt, which poses a major obstacle for training models that
+generate script-based CAD representations. To address this, we design a CadQuery data annotation
+pipeline, as shown in Fig. 4. For each sample, we take the CAD command sequence S provided by
+Text2CAD (which is structurally aligned with Mgt) and prompt a code-generation LLM (Deepseek-
+V3 [24]) to generate multiple candidate CadQuery scripts. We attempt to execute each candidate using
+the CadQuery engine and discard failures. The successfully executed models Mcand are compared
+against Mgt using CD, and we select the candidate with the lowest CD as the final Cgt. This process
+ensures geometric fidelity and code executability. In total, this pipeline produces 110K valid triplets
+(L, Cgt, Mgt). We further divide them into three subsets based on geometric quality: 8k high-quality
+samples with CDgt < 1 × 10−4; 70k medium-quality samples with CDgt < 1 × 10−3; and the rest
+32k low-quality samples with CDgt > 1 × 10−3 are regraded as hard cases.
+
+To bootstrap reinforcement learning and enhance structured reasoning, we further construct a set of
+CoT formatted samples on complex shapes. Specifically, we select the hard cases from the dataset,
+use their description L to prompt Deepseek-V3 for CoT-style CadQuery code. We leverage the same
+filtering strategy as Fig. 4, retaining samples that are executable and exhibit high geometric accuracy
+based on CD. Each valid candidate is further manually refined for correctness. The final CoT dataset
+contains 1.5K high-quality CoT samples.
+
+5 Experiments
+
+Metrics. For the Text-to-CAD task, we use metrics adapted from prior 3D generation works [13]:
+(1) Mean CD measures the average geometric discrepancy between the generated and ground-truth
+models over sampled point clouds. (2) Median CD captures the typical geometric error and is more
+robust to outliers. (3) Invalidity Ratio (IR) denotes the proportion of generated CadQuery programs
+
+                                             6
+GT  Text2CAD  Deepseek-V3  Claude-3.7  SFT    Ours     Ours   Ours
+                             sonnet         w/o SFT  w/o CoT  (Full)
+
+Figure 3: Qualitative comparison between baseline methods and different model variants under
+various training strategies.Text2CAD is a command-sequence-based baseline; Deepseek-V3 and
+Claude-3.7 represent open-source and proprietary LLMs, respectively. The right columns show our
+ablations and ull model, which best preserve structure and geometry.
+
+that fail to be executed to yield valid 3D geometry. These metrics together reflect both the geometric
+fidelity and executable correctness of the generated results.
+
+Implementation Details. We use Qwen2.5-7B-Instruct [35] as the base model for all experiments,
+given its strong instruction-following and code generation capabilities. For the stage of SFT, we fine-
+tuned Qwen2.5-7B-Instruct for 3 epochs with a batch size of 64 and a learning rate of 1 × 10−5, using
+the AdamW optimizer [18]. Training was performed using full-parameter fine-tuning with DeepSpeed
+ZeRO Stage 2. For the GRPO phase, we initialized the model with SFT weights and trained for 1
+epoch with a batch size of 384. To enable cold-starting of reasoning during SFT, we additionally fine-
+tuned the model on the 1.5K high-quality CoT-format samples for 2 epochs. The batch size was set to
+384. Each input prompt generated k = 8 candidate completions. The KL divergence coefficient was
+set to β = 0.001. All geometric computations, including model execution via CadQuery [7], point
+cloud sampling, normalization, and CD calculation, following the Text2CAD [13] implementation to
+ensure consistency. We utilized the Hugging Face Transformers library, GRPO implementation from
+Verl [25], and DeepSpeed for distributed training. All experiments were conducted on 8 NVIDIA
+A800 80GB GPUs. Additional hyperparameter details are provided in the Appendix.
+
+For SFT, we use the 8K high-quality samples. For cold-starting, we use the 1.5K CoT-format samples.
+For GRPO, we use all 150K training descriptions and geometries from Text2CAD. For evaluation, we
+apply the same synthesis pipeline on the official Text2CAD test set to obtain corresponding triplets.
+
+Baselines. We compare our full method (SFT+CoT+GRPO) against several baseline methods for
+text-to-CAD generation. Text2CAD [13] directly generates CAD models from natural language
+descriptions. We also evaluate several LLMs by prompting them directly with natural language
+descriptions to generate CadQuery code, without any fine-tuning. The baseline LLMs include
+open-source models Qwen2.5-72B, Qwen2.5-7B, DeepSeek-V3, as well as the proprietary models
+Claude-3.7-sonnet, GPT-4o.
+
+                                                           7
+{                                                     Text_Description = """                        System_prompt = """
+                                                      This circular flange is a metal component     Please convert the following CAD command sequence into CAD-Query code, with the final model represented as 'r':
+   "steps": [                                         featuring a flat base plate with a            """
+                                                      diameter of 120 mm and thickness of 15 mm.
+   {                                                  The design includes a central bore
+                                                      measuring 50 mm in diameter surrounded by
+      "sketch": {                                     a raised concentric ring with an outer
+                                                      diameter of 70 mm and height of 8 mm that
+          "circles": [                                shares the same inner diameter as the         # The CoT system prompt can be found in the appendix.                                   System prompt
+                                                      central bore. Six equidistant mounting
+             {"center": [0, 0], "radius": 60},        holes measuring 12 mm in diameter are
+                                                      arranged in a circular pattern with a
+             {"center": [0, 0], "radius": 25}         diameter of 90 mm around the periphery.
+                                                      """
+          ]
+                                                                                  Text Description
+      },                                                                                            import cadquery as cq
+
+      "extrusion": {
+
+          "direction": [0, 0, 1],                                                                   flange = (cq.Workplane("XY")
+
+          "origin": [0, 0, 0],                                                                             .circle(60).circle(25).extrude(15)
+
+          "depth": 15,                                                                                     .faces(">Z").workplane().polarArray(45, 0, 360,6).circle(6).cutThruAll()
+
+          "operation": "NewBody"                                                                           .faces(">Z").workplane().add(cq.Workplane("XY").circle(35).circle(25).workplane(offset=15).extrude(8)))
+
+      }                 Command Sequence                                                            result = flange                                                                         CadQuery Code
+   },...]}
+
+                                                LLMs                                                Generated Models
+
+                        Command                                                                                                                                                      Model
+                        Sequence
+
+                                     CadQuery                                                              Sample                                       Ground-Truth Models
+                                                                                                                                                                          Sample
+Text2CAD                    Text                                                                                                                                                         Text     Our Dataset
+ Dataset                Description                                                                                                            Chamfer                               Description
+                                                                                                                                               Distance
+
+                                                                                                    3D Point Models        Select by CD                    Python code
+                                                                                                                                                             selection
+               Ground-Truth Model Discard                                                                                                                                            CadQuery
+
+Figure 4: Overview of our annotation pipeline. Given CAD command sequences and natural language
+descriptions from the Text2CAD dataset, we use DeepSeek-V3 to synthesize multiple CadQuery
+code candidates. These candidates are executed and compared to the ground-truth 3D models using
+the Chamfer Distance (CD). Scripts that execute successfully and achieve the lowest CD are retained.
+Finally, we construct a dataset comprising text-CadQuery-3D model triplets.
+
+Table 1: Quantitative comparison on the test set. CD metrics are ×103. IR.% indicates Code Invalidity
+Ratio. Lower CD and lower IR.% are better.
+
+                                     Method             Mean CD ↓ Median CD ↓ IR.% ↓
+
+                                     Claude-3.7-sonnet  186.53                                                                    134.16                   47.03
+                                     GPT-4o             133.52                                                                    45.91                    93.00
+                                     Deepseek-V3        186.69                                                                    107.57                   51.96
+                                     Qwen2.5-72B        209.41                                                                    153.81                   82.64
+                                     Qwen2.5-7B         202.35                                                                    169.86                   98.83
+
+                                     Text2CAD [13]                                                  29.29                         0.37                     3.75
+                                     CAD-Coder(Ours)                                                6.54
+                                                                                                                                  0.17                     1.45
+
+5.1 Main Results
+
+Table 1 summarizes the quantitative performance on the test set. Our full method achieves the best
+results across all metrics, significantly outperforming prior works in terms of geometric accuracy.
+Specifically, it reduces the Mean CD to 6.54 and the Median CD to 0.17, both by large margins
+compared to the strong baseline Text2CAD [13], surpassing all existing LLMs. Fig. 3 exhibits
+the qualitative results. We can observe that LLMs frequently fail to generate valid code. Our
+method can better align with the target shape. These results highlight the effectiveness of our
+geometry-aware optimization and CoT-enhanced reasoning in generating precise and structurally
+valid 3D CAD models. Our method also maintains a lower code invalidity ratio, demonstrating that
+reinforcement-driven learning does not compromise executability.
+
+5.2 Ablation Study
+
+Table 2 isolates the effect of each component in the training pipeline. Starting from a model trained
+solely with SFT, we observe limited geometric fidelity (Mean CD 74.55, Median CD 0.33). This
+baseline demonstrates that SFT alone cannot adequately capture spatial reasoning for complex CAD
+structures. However, the model also performs poorly (Mean CD 76.20) without SFT, showing
+the necessity of using prior knowledge. Even without CoT, the GRPO alone dramatically boosts
+performance (Mean CD 17.34, Median CD 0.20), confirming that CAD-Specific reward supervision
+is essential for improving 3D accuracy. Our full method, adding CoT prompting for cold-starting,
+further improves results (Mean CD 6.54, Median CD 0.17), indicating that structured multi-step
+reasoning enhances the model’s ability to handle complex geometric prompts. Fig. 5 illustrates the
+
+                                                           8
+Table 2: Ablation study results on the test set us-     Table 3: Ablation study: effect of sft training
+ing Qwen2.5-7B-Instruct. CD metrics are ×103.           data quality.
+
+Training Strategy Mean CD↓ Med CD↓ IR %↓
+
+SFT           74.55        0.33  5.33                   Dataset     Mean CD↓ Med CD↓ IR %↓
+Ours w/o SFT  76.20
+Ours w/o CoT  17.34        0.95  5.33                   Ours w/ 70K 9.89  0.18  3.21
+Ours (Full)   6.54
+                           0.20  4.95                   Ours w/ 8K  6.54  0.17  1.45
+
+                           0.17  1.45
+
+                      (a)                                           (b)
+
+Figure 5: (a) Chamfer Distance (CD) distributions of generated CAD models trained with different
+
+strategies. (b) Visualizations of predicted CAD models across three CD intervals. Gray shapes
+
+represent ground-truth models, while brown shapes denote generated models. The first row shows
+
+results with CD > 1 × 10−1, indicating that the generated CAD models differ substantially from
+
+the ground truth. The second row presents models with 1 × 10−4 < CD ≤ ×10−1, and the third
+row displays models with CD ≤ 1 × 10−4, indicating that these models are nearly identical to the
+
+ground-truth models.
+
+CD distributions of the generated model under different training strategies. We can observe that more
+effective training strategies result in distributions that are skewed towards smaller CD values and
+fewer invalid results. Fig. 3 reveals the visualization results with different components. Experimental
+results demonstrate the effectiveness of each component.
+
+In Table 3, we explore how different SFT training data affect final model performance. Training
+with the full 70K medium-quality dataset during SFT leads to substantial improvement over existing
+methods (Mean CD 9.89). However, training with a smaller but high-quality 8K dataset yields the best
+result (Mean CD 6.54, Median CD 0.17), outperforming the larger dataset. These results reveal a key
+insight: quality outweighs quantity. High-precision data offers better foundation for CAD-Specific
+RL, considering that small inconsistencies in code can lead to significant errors in CAD geometry.
+
+6 Conclusion
+
+In this paper, we have presented a novel approach to text-to-CAD generation by leveraging CadQuery
+as an intermediate representation. By combining the strengths of Python-based code generation and
+the inherent interpretability of CadQuery, our method overcomes key challenges associated with
+traditional command sequence-based approaches, including model validity and limited operation sets.
+We propose a two-stage training strategy combining supervised fine-tuning (SFT) with reinforcement
+learning (RL). The integration of Group Reward Policy Optimization (GRPO) and a CAD-Specific
+reward function ensures that the generated CAD models are both syntactically correct and geomet-
+rically plausible, while the Chain-of-Thought (CoT) process allows for improved reasoning and
+planning. Our large-scale, geometrically verified dataset facilitates further research in this domain,
+and the experimental results show that our method significantly advances the capabilities of LLMs
+in generating complex CAD models from natural language descriptions. This work opens the door
+to more accessible, efficient, and flexible CAD generation, making it easier for both novice and
+experienced users to create high-quality 3D models based on textual input.
+
+                                                     9
+Overview of Supplementary Material
+
+This supplementary material provides additional details in support of our main paper, CAD-Coder:
+Text-to-CAD Generation with Chain-of-Thought and Geometric Reward. The contents are organized
+as follows:
+
+   • In Section A, we describe the hardware and software configurations, training durations for
+      different stages, and the Chamfer Distance (CD) evaluation protocol.
+
+   • In Section B, we show that using only Chamfer Distance as reward leads to training failure,
+      emphasizing the importance of multi-faceted reward design.
+
+   • In Section C, we present a detailed breakdown of the CAD generation process, including the
+      user prompt and CoT prompt, CoT reasoning steps, and the final CadQuery output.
+
+   • In Section D, we provide additional qualitative comparisons between different methods.
+   • In Section E, we present several examples to show that our CAD-Coder supports CAD editing.
+   • In Section F, we analyze failure cases where our method underperforms.
+
+A Additional Implementation Details
+
+All experiments were executed on a cluster equipped with 8 NVIDIA A800 (80GB) GPUs. The SFT
+stage was trained for 7 hours, while the GRPO stage required 146 hours, both utilizing distributed
+training with standard data parallelism techniques, facilitated by DeepSpeed and Ray. For efficient
+model inference, we employed vLLM, and used CadQuery (version 2.3.1) for CAD script execution
+and validation.
+Chamfer Distance (CD) was computed using the same implementation as in Text2CAD [13], ensuring
+a fair and reproducible comparison. The CD calculation relies on the normalization of the generated
+3D mesh models, which is critical for consistent metric evaluation. While CAD-Translator [16] and
+CAD-LLaMA [15] address similar tasks, their implementations are not open-sourced, and the details
+of their normalization procedures remain unclear. As a result, although their papers report CD scores,
+the values differ by an order of magnitude compared to those reported by Text2CAD, making direct
+comparison infeasible.
+
+B Extended Ablation Studies
+
+To further analyze the impact of our proposed reward design, we conducted an ablation study by
+disabling all auxiliary components and retaining only the Chamfer Distance (CD) as the reward func-
+tion during the GRPO training phase. All other settings, including model architecture, optimization
+strategy, and data pipeline, remained unchanged.
+However, as training progressed, we observed that the model began to generate invalid CadQuery
+code after approximately 200 steps. This led to frequent failures during the reward evaluation stage,
+as the CD computation relies on successful execution of the generated scripts to produce mesh
+outputs. Once invalid syntax or structural inconsistencies occurred, the reward pipeline could no
+longer provide feedback, which ultimately caused the reinforcement learning to halt prematurely.
+These results highlight the critical role of robust code supervision and reward shaping beyond pure
+geometry-based metrics, especially in code-generation scenarios where executability directly impacts
+learning stability.
+
+                                                          10
+C Step-by-Step CoT Reasoning in CAD Generation
+
+To illustrate the step-by-step reasoning performed by our model prior to generating CadQuery scripts,
+we present an example corresponding to the first CAD model shown in Fig. 3. The user-provided
+prompt specifies precise geometric operations, which our model parses into a structured CoT (Chain-
+of-Thought) reasoning sequence. This sequence includes part decomposition, coordinate planning,
+sketch construction, and extrusion logic. The CoT reasoning is followed by executable CadQuery
+scripts that constructs the final 3D model. This example demonstrates the model’s ability to convert
+complex, multi-step textual descriptions into valid, parameterized CAD scripts through interpretable
+and systematic reasoning.
+
+      Input
+
+      User Prompt: "Start by creating a new coordinate system for the first part, setting the
+      Euler angles to [0.0, 0.0, -90.0] and the translation vector to [0.0, 0.0, 0.0]. Next, draw a
+      two-dimensional sketch on a new face, forming a loop with four lines: the first line starts
+      at (0.0, 0.0) and ends at (0.375, 0.0); the second line starts at (0.375, 0.0) and ends at
+      (0.375, 0.375); the third line starts at (0.375, 0.375) and ends at (0.0, 0.375); and the
+      fourth line starts at (0.0, 0.375) and ends at (0.0, 0.0). Apply a sketch scale of 0.375 to
+      this loop. Rotate the scaled sketch using the Euler angles [0.0, 0.0, -90.0] and translate it
+      using the translation vector [0.0, 0.0, 0.0]. Finally, extrude the sketch 0.375 units in the
+      direction opposite to the normal to create a solid body with final dimensions of 0.375 units
+      in length, width, and height.For the second part, create another new coordinate system,
+      setting the Euler angles to [-90.0, 0.0, -90.0] and the translation vector to [0.375, 0.125,
+      0.0]. Draw a new two-dimensional sketch on a new face, forming a loop with three lines:
+      the first line starts at (0.0, 0.0) and ends at (0.25, 0.0); the second line starts at (0.25, 0.0)
+      and ends at (0.25, 0.25); and the third line starts at (0.25, 0.25) and ends at (0.0, 0.0).
+      Apply a sketch scale of 0.25 to this loop. Rotate the scaled sketch using the Euler angles
+      [-90.0, 0.0, -90.0] and translate it using the translation vector [0.375, 0.125, 0.0]. Extrude
+      the sketch 0.375 units in the direction of the normal and add this extruded shape to the
+      existing cube. The final dimensions of this rectangular prism are 0.25 units in length, 0.25
+      units in width, and 0.375 units in height."
+
+      CoT Prompt: Please create a CadQuery Python code to generate a model based on
+      the following description. The reasoning process MUST BE enclosed within <think>
+     </think> tags. The final CadQuery code MUST BE put in “‘python code “‘ with ONLY
+      the executable code inside the python box, nothing else.The final model is represented
+      by r. In the <think> section, simulate the thought process of an engineer converting text
+      descriptions into a CAD model. Follow these steps:
+      ➣ Stage 1: Description Analysis. Break down the description into different parts
+
+          or components. Identify key parameters for each part (coordinate systems, Euler
+          angles, translation vectors). Understand the spatial relationships and assembly sequence
+          between parts.
+      ➣ Stage 2: Coordinate System Planning. Determine the coordinate systems used for
+          each part. Parse how Euler angle rotations and translation vectors are applied. Ensure
+          understanding of local-to-global coordinate system transformations.
+      ➣ Stage 3: Sketch Construction Strategy. Analyze how to create each 2D sketch (loops,
+          lines, points). Determine scaling factors for each sketch. Plan how to transform sketches
+          into 3D space.
+      ➣ Stage 4: Extrusion Operation Planning. Identify extrusion parameters for each part
+          (direction, distance). Understand how to add extrusions to existing solids (new or
+          merge). Verify dimensions after extrusion match the description.
+      ➣ Stage 5: Code Implementation Strategy. Plan the sequence of CadQuery operations.
+          Determine necessary CadQuery functions and methods. Consider how to organize code
+          for clarity and readability.
+
+                                                          11
+➣ Stage 6: When scaling in CadQuery. Directly scale the size, define a scaling factor
+    variable, and apply the scaling factor directly to all coordinates and dimensions. Don’t
+    try to use a non-existent ‘.scale()‘ method on Workplane objects.
+
+After your thinking process, provide clean, working CadQuery Python code to create the
+3D model.Think step by step, but only keep a minimum draft for each thinking step, with
+50 words at most. description:
+
+Output
+
+CoT Reasoning Steps (Generated by CAD-Coder):
+
+1. **Description Analysis **:
+     - Two parts: first rectangular prism , second triangular
+            prism
+     - First part has dimensions 0.375*0.375*0.375 , rotated -90
+            about Z
+     - Second part is 0.25*0.25*0.375 , rotated -90 about X and Z
+            , translated to (0.375 ,0.125 ,0)
+
+2. **Coordinate System Planning **:
+     - First part uses identity CS , second rotated -90 X/-90 Z
+            at (0.375 ,0.125 ,0)
+     - Both parts translate to origin initially
+
+3. **Sketch Construction Strategy **:
+     - First part: 4-line rectangle sketch
+     - Second part: 3-line triangular sketch
+     - Apply scaling factors (0.375 and 0.25) to coordinates
+
+4. **Extrusion Operation Planning **:
+     - First part extruded -0.375Z
+     - Second part extruded +0.375Z
+     - Combine using union operation
+
+5. **Code Implementation Strategy **:
+     - Create base sketches
+     - Apply rotations and translations
+     - Extrude and combine
+
+Generated CadQuery Script:
+
+import cadquery as cq                                  Figure S1: Generated CAD Model
+# First part
+part1 = (cq.Workplane("XY")
+
+                 .moveTo(0.0, 0.0)
+                 .lineTo(0.375, 0.0)
+                 .lineTo(0.375, 0.375)
+                 .lineTo(0.0, 0.375)
+                 . close ()
+                 . extrude ( -0.375)
+                 .rotate((0,0,0), (1,0,0), 90)
+                 .translate ((0.0, 0.0, 0.0))
+               )
+# Second part
+part2 = (cq.Workplane("XY")
+                 .moveTo(0.0, 0.0)
+                 .lineTo(0.25, 0.0)
+                 .lineTo(0.25, 0.25)
+                 . close ()
+                 . extrude (0.375)
+                 .rotate((0,0,0), (1,0,0), 90)
+                 .rotate((0,0,0), (0,0,1), 90)
+                 .translate ((0.375, 0.125, 0.0))
+               )
+# Combine parts
+r = part1.union(part2)
+
+                                                   12
+D Additional Qualitative Comparisons Across Methods
+
+Fig. S2 presents additional qualitative comparisons of CAD models generated by different methods.
+For methods that do not produce valid 3D models, placeholders are shown in their respective results.
+
+GT Text2CAD Deepseek Claude-3.7 SFT  Ours            Ours  Ours
+                                                           (Full)
+-V3  sonnet                          w/o SFT w/o CoT
+
+Figure S2: Additional qualitative comparisons of CAD models generated by different methods.
+                                                        13
+E Performance on CAD Editing
+
+Although our model was not explicitly trained on CAD editing data, it demonstrates promising
+capabilities in handling simple CAD editing tasks based on user instructions. This suggests that
+the model has acquired a degree of structural understanding of CadQuery code and can generalize
+beyond the training objective of generation-from-scratch.
+
+As shown in Fig. S3, the model successfully performs lightweight operations such as modifying object
+dimensions, removing a component, or adjusting translation and rotation parameters in response to
+natural language prompts. These preliminary results highlight the model’s potential to be extended
+toward interactive or instruction-following CAD editing scenarios.
+
+System_prompt = """
+Please modify the CadQuery code according to the following modification command. The reasoning process MUST BE enclosed within <think> tags. The final modified CadQuery code MUST BE put in
+\\boxed{```python\\n code\\n ```} with ONLY the executable code inside the box, nothing else. \n Follow these steps:\n1. **Modification Command Analysis**:\n - Parse the specific requirements
+of the modification command\n - Identify the type of parameters to be modified (dimensions, positions, quantities, etc.)\n - Determine the target values and current values for modification\n2.
+**Code Structure Understanding**:\n - Analyze the structure and logic of the existing code\n - Identify the code lines or segments that need modification\n - Understand the position and role
+of parameters in the code\n3. **Parameter Location and Identification**:\n - Precisely locate the parameters to be modified in the code\n - Confirm the data type and value range of
+parameters\n - Check if parameters are used in multiple places\n4. **Modification Impact Analysis**:\n - Evaluate the impact of modifications on other parts of the model\n 5. **Code
+Modification Strategy**:\n - Determine specific modification methods and steps\n - Maintain code readability and structural integrity\n - Verify syntactic correctness of the modified code\n6.
+**Modification Verification**:\n - Check if modifications fully meet command requirements\n - Confirm the coherence of code logic\n - Validate the correctness of final results\nThink step by
+step, but only keep a minimum draft for each thinking step, with 50 words at most. \nModification Command: Command \nOriginal Code: Code"""
+
+Command:"Change the size of the cube in the    Command:"Reduce the central hole of the                 Command:"Change the inner diameter of the             Command:"Change the height of the model
+following model code from 0.375 to 0.5.”       model to 0.03.”                                         cylinder from 0.0815 to 0.06.                         from 0.75 to 1.0.
+
+Original Code:                                 Original Code:                                          Original Code:                                        Original Code:
+import cadquery as cq                          import cadquery as cq                                   import cadquery as cq                                 import cadquery as cq
+                                               ...                                                     ...                                                   points = [
+# First part                                   # Part 2 - Cylinder with central hole                   # Second component (cylindrical base)
+part1 = (cq.Workplane("XY")                    part2 = (cq.Workplane("XY")                             cyl = (cq.Workplane("XY")                                    (0.0, 0.0),
+                                                                                                                                                                    (0.0675, 0.0),
+                .moveTo(0.0, 0.0)                              .moveTo(0.1, 0.1).circle(0.1)                         .moveTo(0.1342, 0.1342)                        (0.0675, 0.33),
+                .lineTo(0.375, 0.0)                            .moveTo(0.1, 0.1).circle(0.05)                        .circle(0.1342)                                (0.435, 0.33),
+                .lineTo(0.375, 0.375)                          .extrude(0.0312, both=True)                           .circle(0.0815)                                (0.435, 0.0),
+                .lineTo(0.0, 0.375)                            .rotate((0,0,0), (1,0,0), 90)                         .extrude(0.2683)                               (0.5025, 0.0),
+                .close()                                       .translate((0.275, 0.0625, 0.275))                    .rotate((0,0,0), (1,0,0), 90)                  (0.5025, 0.3975),
+                .extrude(-0.375)                             )                                                       .translate((0.4817, 0.2683, 0))                (0.0, 0.3975)
+                .rotate((0,0,0), (1,0,0), 90)  # Combine parts                                                     )                                         ]
+                .translate((0.0, 0.0, 0.0))    r = part1.union(part2)                                  # Combine both components                             # Create sketch and extrude
+              )                                                                                        r = box.union(cyl)                                    r = (cq.Workplane("XY")
+...                                            New Code:
+                                               import cadquery as cq                                   New Code:                                                      .polyline(points)
+New Code:                                      ...                                                     import cadquery as cq                                          .close()
+import cadquery as cq                          # Part 2 - Cylinder with central hole                   ...                                                            .extrude(0.75)
+                                               part2 = (cq.Workplane("XY")                             # Second component (cylindrical base with                    )
+# Define cube dimensions (new size 0.5)                                                                concentric circles)
+depth = 0.5                                                    .moveTo(0.1, 0.1).circle(0.1)           cyl = (cq.Workplane("XY")                             New Code:
+part1 = (cq.Workplane("XY")                                    .moveTo(0.1, 0.1).circle(0.03)                                                                import cadquery as cq
+                                                               .extrude(0.0312, both=True)                           .moveTo(0.1342, 0.1342)                 ...
+              .moveTo(0,0).lineTo(0.5,0)                       .rotate((0,0,0), (1,0,0), 90)                         .circle(0.1342)                         # Create sketch and extrude with scaled
+              .lineTo(0.5,0.5).lineTo(0,0.5)                   .translate((0.275, 0.0625, 0.275))                    .circle(0.06) # New inner diameter      height
+              .close().extrude(-0.5)                         )                                                       .extrude(0.2683)                        r = (cq.Workplane("XY")
+              .rotate((0,0,0), (1,0,0), 90)    # Combine parts                                                       .rotate((0,0,0), (1,0,0), 90)
+              .translate((0, 0, 0))            r = part1.union(part2)                                                .translate((0.4817, 0.2683, 0))                  .polyline(scaled_points)
+            )                                                                                                      )                                                  .close()
+...                                                                                                    # Combine both components                                      .extrude(1.0)
+                                                                                                       r = box.union(cyl)                                           )
+
+    Figure S3: Examples of simple CadQuery code editing based on instructions.
+
+F Failure Cases
+
+As shown in Figure S4, our method still struggles with certain challenging cases. As illustrated in
+Fig. S4(a), our method still struggles with complex structures composed of multiple sub-components,
+where inaccurate spatial alignment between modules can lead to visible dislocations or offsets.
+Moreover, as shown in Fig. S4(b), the model may misclassify operations such as extrusion and cutting,
+resulting in geometries that deviate from the intended design. In addition, Fig. S4(c) highlights the
+challenge posed by very thin structures or internal cavities, where sparse point sampling may induce
+reward hacking behavior, revealing limitations in handling overlapping features and tight geometric
+tolerances.
+
+GT       Ours                                  GT                                                      Ours                                              GT       Ours
+
+    (a)                                            (b)                                                                                                       (c)
+
+                                               Figure S4: Examples of failure cases.
+
+                                                                                                   14
+References
+
+ [1] Jacob Austin, Augustus Odena, Maxwell Nye, Maarten Bosma, Henryk Michalewski, David
+      Dohan, Ellen Jiang, Carrie Cai, Michael Terry, Quoc Le, et al. Program synthesis with large
+      language models. arXiv preprint arXiv:2108.07732, 2021.
+
+ [2] Akshay Badagabettu, Sai Sravan Yarlagadda, and Amir Barati Farimani. Query2cad: Generating
+      cad models using natural language queries. arXiv preprint arXiv:2406.00144, 2024.
+
+ [3] Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, Henrique Ponde de Oliveira Pinto,
+      Jared Kaplan, Harri Edwards, Yuri Burda, Nicholas Joseph, Greg Brockman, Alex Ray, Raul
+      Puri, Gretchen Krueger, Michael Petrov, Heidy Khlaaf, Girish Sastry, Pamela Mishkin, Brooke
+      Chan, Scott Gray, Nick Ryder, Mikhail Pavlov, Alethea Power, Lukasz Kaiser, Mohammad
+      Bavarian, Clemens Winter, Philippe Tillet, Felipe Petroski Such, Dave Cummings, Matthias
+      Plappert, Fotios Chantzis, Elizabeth Barnes, Ariel Herbert-Voss, William Hebgen Guss, Alex
+      Nichol, Alex Paino, Nikolas Tezak, Jie Tang, Igor Babuschkin, Suchir Balaji, Shantanu Jain,
+      William Saunders, Christopher Hesse, Andrew N. Carr, Jan Leike, Josh Achiam, Vedant Misra,
+      Evan Morikawa, Alec Radford, Matthew Knight, Miles Brundage, Mira Murati, Katie Mayer,
+      Peter Welinder, Bob McGrew, Dario Amodei, Sam McCandlish, Ilya Sutskever, and Wojciech
+      Zaremba. Evaluating large language models trained on code, 2021.
+
+ [4] Tianrun Chen, Chunan Yu, Yuanqi Hu, Jing Li, Tao Xu, Runlong Cao, Lanyun Zhu, Ying Zang,
+      Yong Zhang, Zejian Li, et al. Img2cad: Conditioned 3d cad model generation from single image
+      with structured visual geometry. arXiv preprint arXiv:2410.03417, 2024.
+
+ [5] Haoxuan Deng, Samir Khan, and John Ahmet Erkoyuncu. An investigation on utilizing large
+      language model for industrial computer-aided design automation. Procedia CIRP, 128:221–226,
+      2024.
+
+ [6] Yuanzhe Deng, James Chen, and Alison Olechowski. What Sets Proficient and Expert Users
+      Apart? Results of a Computer-Aided Design Experiment. Journal of Mechanical Design,
+      146(1):011401, 10 2023.
+
+ [7] CADQuery Developers. Cadquery: A python parametric cad scripting framework. https:
+      //cadquery.readthedocs.io/, 2024. Accessed: 2024-10-22.
+
+ [8] Haoxiang Guo, Shilin Liu, Hao Pan, Yang Liu, Xin Tong, and Baining Guo. Complexgen: Cad
+      reconstruction by b-rep chain complex generation. ACM Transactions on Graphics (TOG),
+      2022.
+
+ [9] Jiangyong Huang, Baoxiong Jia, Yan Wang, Ziyu Zhu, Xiongkun Linghu, Qing Li, Song-
+      Chun Zhu, and Siyuan Huang. Unveiling the mist over 3d vision-language understanding:
+      Object-centric evaluation with chain-of-analysis. arXiv preprint arXiv:2503.22420, 2025.
+
+[10] Pradeep Kumar Jayaraman, Joseph G Lambourne, Nishkrit Desai, Karl DD Willis, Aditya
+      Sanghi, and Nigel JW Morris. Solidgen: An autoregressive model for direct b-rep synthesis.
+      Transaction in Machine Learning Research, 2023.
+
+[11] Timo Kaufmann, Paul Weng, Viktor Bengs, and Eyke Hüllermeier. A survey of reinforcement
+      learning from human feedback, 2024.
+
+[12] Mohammad Sadil Khan, Elona Dupont, Sk Aziz Ali, Kseniya Cherenkova, Anis Kacem, and
+      Djamila Aouada. Cad-signet: Cad language inference from point clouds using layer-wise sketch
+      instance guided attention. In Proceedings of the IEEE/CVF Conference on Computer Vision
+      and Pattern Recognition, pages 4713–4722, 2024.
+
+[13] Mohammad Sadil Khan, Sankalp Sinha, Talha Uddin, Didier Stricker, Sk Aziz Ali, and Muham-
+      mad Zeshan Afzal. Text2cad: Generating sequential cad designs from beginner-to-expert level
+      text prompts. Advances in Neural Information Processing Systems, 37:7552–7579, 2024.
+
+[14] Sebastian Koch, Albert Matveev, Zhongshi Jiang, Francis Williams, Alexey Artemov, Evgeny
+      Burnaev, Marc Alexa, Denis Zorin, and Daniele Panozzo. Abc: A big cad model dataset for
+      geometric deep learning. In Proceedings of the IEEE/CVF conference on computer vision and
+      pattern recognition, pages 9601–9611, 2019.
+
+                                                          15
+[15] Jiahao Li, Weijian Ma, Xueyang Li, Yunzhong Lou, Guichun Zhou, and Xiangdong Zhou.
+      Cad-llama: Leveraging large language models for computer-aided design parametric 3d model
+      generation. arXiv preprint arXiv:2505.04481, 2025.
+
+[16] Xueyang Li, Yu Song, Yunzhong Lou, and Xiangdong Zhou. Cad translator: An effective drive
+      for text to 3d parametric computer-aided design generative modeling. In Proceedings of the
+      32nd ACM International Conference on Multimedia, pages 8461–8470, 2024.
+
+[17] Yilin Liu, Duoteng Xu, Xingyao Yu, Xiang Xu, Daniel Cohen-Or, Hao Zhang, and Hui Huang.
+      Hola: B-rep generation using a holistic latent representation. arXiv preprint arXiv:2504.14257,
+      2025.
+
+[18] Ilya Loshchilov and Frank Hutter. Decoupled weight decay regularization. In 7th International
+      Conference on Learning Representations, ICLR 2019, New Orleans, LA, USA, May 6-9, 2019.
+      OpenReview.net, 2019.
+
+[19] Dimitrios Mallis, Ahmet Serdar Karadeniz, Sebastian Cavada, Danila Rukhovich, Niki
+      Foteinopoulou, Kseniya Cherenkova, Anis Kacem, and Djamila Aouada. Cad-assistant: Tool-
+      augmented vllms as generic cad task solvers? arXiv preprint arXiv:2412.13810, 2024.
+
+[20] Josh OpenAI, Achiam, Steven Adler, Sandhini Agarwal, Lama Ahmad, Ilge Akkaya, Floren-
+      cia Leoni Aleman, Diogo Almeida, Janko Altenschmidt, Sam Altman, Shyamal Anadkat, et al.
+      Gpt-4 technical report. arXiv preprint arXiv:2303.08774, 2023.
+
+[21] David Robertson and Thomas J Allen. Cad system use and engineering performance. IEEE
+      Transactions on Engineering Management, 40(3):274–282, 1993.
+
+[22] Danila Rukhovich, Elona Dupont, Dimitrios Mallis, Kseniya Cherenkova, Anis Kacem, and
+      Djamila Aouada. Cad-recode: Reverse engineering cad code from point clouds. arXiv preprint
+      arXiv:2412.14042, 2024.
+
+[23] John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, and Oleg Klimov. Proximal
+      policy optimization algorithms. arXiv preprint arXiv:1707.06347, 2017.
+
+[24] Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei Zhang,
+      Mingchuan Zhang, YK Li, Y Wu, et al. Deepseekmath: Pushing the limits of mathematical
+      reasoning in open language models. arXiv preprint arXiv:2402.03300, 2024.
+
+[25] Guangming Sheng, Chi Zhang, Zilingfeng Ye, Xibin Wu, Wang Zhang, Ru Zhang, Yanghua
+      Peng, Haibin Lin, and Chuan Wu. Hybridflow: A flexible and efficient rlhf framework. arXiv
+      preprint arXiv: 2409.19256, 2024.
+
+[26] Yuewan Sun, Xingang Li, and Zhenghui Sha. Large language models for computer-aided design
+      (llm4cad) fine-tuned: Dataset and experiments. Journal of Mechanical Design, pages 1–19,
+      2025.
+
+[27] Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier Martinet, Marie-Anne Lachaux, Timo-
+      thée Lacroix, Baptiste Rozière, Naman Goyal, Eric Hambro, Faisal Azhar, et al. Llama: Open
+      and efficient foundation language models. arXiv preprint arXiv:2302.13971, 2023.
+
+[28] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez,
+      Łukasz Kaiser, and Illia Polosukhin. Attention is all you need. Advances in neural information
+      processing systems, 30, 2017.
+
+[29] Ruiyu Wang, Yu Yuan, Shizhao Sun, and Jiang Bian. Text-to-cad generation through infusing
+      visual feedback in large language models. arXiv preprint arXiv:2501.19054, 2025.
+
+[30] Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, brian ichter, Fei Xia, Ed H. Chi,
+      Quoc V Le, and Denny Zhou. Chain of thought prompting elicits reasoning in large language
+      models. In Alice H. Oh, Alekh Agarwal, Danielle Belgrave, and Kyunghyun Cho, editors,
+      Advances in Neural Information Processing Systems, 2022.
+
+                                                          16
+[31] Karl DD Willis, Yewen Pu, Jieliang Luo, Hang Chu, Tao Du, Joseph G Lambourne, Armando
+      Solar-Lezama, and Wojciech Matusik. Fusion 360 gallery: A dataset and environment for
+      programmatic cad construction from human design sequences. ACM Transactions on Graphics
+      (TOG), 40(4):1–24, 2021.
+
+[32] Rundi Wu, Chang Xiao, and Changxi Zheng. Deepcad: A deep generative network for computer-
+      aided design models. In Proceedings of the IEEE/CVF International Conference on Computer
+      Vision, pages 6772–6782, 2021.
+
+[33] Jingwei Xu, Zibo Zhao, Chenyu Wang, Wen Liu, Yi Ma, and Shenghua Gao. Cad-mllm: Unify-
+      ing multimodality-conditioned cad generation with mllm. arXiv preprint arXiv:2411.04954,
+      2024.
+
+[34] Xiang Xu, Joseph G Lambourne, Pradeep Kumar Jayaraman, Zhengqing Wang, Karl DD Willis,
+      and Yasutaka Furukawa. Brepgen: A b-rep generative diffusion model with structured latent
+      geometry. ACM SIGGRAPH, 2024.
+
+[35] An Yang, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chengyuan
+      Li, Dayiheng Liu, Fei Huang, Haoran Wei, Huan Lin, Jian Yang, Jianhong Tu, Jianwei Zhang,
+      Jianxin Yang, Jiaxi Yang, Jingren Zhou, Junyang Lin, Kai Dang, Keming Lu, Keqin Bao, Kexin
+      Yang, Le Yu, Mei Li, Mingfeng Xue, Pei Zhang, Qin Zhu, Rui Men, Runji Lin, Tianhao Li,
+      Tingyu Xia, Xingzhang Ren, Xuancheng Ren, Yang Fan, Yang Su, Yichang Zhang, Yu Wan,
+      Yuqiong Liu, Zeyu Cui, Zhenru Zhang, and Zihan Qiu. Qwen2.5 technical report. arXiv preprint
+      arXiv:2412.15115, 2024.
+
+[36] Jirong Zha, Yuxuan Fan, Xiao Yang, Chen Gao, and Xinlei Chen. How to enable llm with 3d
+      capacity? a survey of spatial reasoning in llm. arXiv preprint arXiv:2504.05786, 2025.
+
+[37] Weichen Zhang, Ruiying Peng, Chen Gao, Jianjie Fang, Xin Zeng, Kaiyuan Li, Ziyou Wang,
+      Jinqiang Cui, Xin Wang, Xinlei Chen, et al. The point, the vision and the text: Does point cloud
+      boost spatial reasoning of large language models? arXiv preprint arXiv:2504.04540, 2025.
+
+                                                          17
+

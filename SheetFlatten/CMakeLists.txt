@@ -131,7 +131,10 @@ target_link_libraries(SheetFlatten PRIVATE
 # -----------------------------------------------------------------------------
 # 6. libonestep（放在 SheetFlatten/OneStep/ 目录下）
 # -----------------------------------------------------------------------------
-set(ONESTEP_DIR ${CMAKE_CURRENT_SOURCE_DIR}/OneStep)
+if(NOT COGNICAE_ONESTEP_DIR)
+    set(COGNICAE_ONESTEP_DIR ${CMAKE_CURRENT_SOURCE_DIR}/OneStep)
+endif()
+set(ONESTEP_DIR ${COGNICAE_ONESTEP_DIR})
 
 target_link_directories(SheetFlatten PRIVATE
     ${ONESTEP_DIR}

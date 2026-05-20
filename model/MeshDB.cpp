@@ -50,8 +50,7 @@ void MeshDB::Clear() {
 void MeshDB::Populate(ModelIO& io) {
     Clear();
 
-    NCollection_IndexedDataMap<int, FaceProperty> faceMap;
-    io.GetFaceMap(faceMap);
+    const NCollection_IndexedDataMap<int, FaceProperty>& faceMap = io.GetFaceMapRef();
 
     for (NCollection_IndexedDataMap<int, FaceProperty>::Iterator it(faceMap);
         it.More(); it.Next())

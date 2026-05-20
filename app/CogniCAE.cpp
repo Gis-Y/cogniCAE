@@ -9,6 +9,7 @@
 #include "render/GLRenderer.h"
 #include "picking/SelectionManager.h"
 #include "ui/DxfViewerDialog.h"
+#include "util/ScopeExit.h"
 #include"Apex_DxfRead.hxx"
 
 #include <TDocStd_Document.hxx>
@@ -32,10 +33,12 @@ int RunSheetFlatten(const Handle(TDocStd_Document)& document, const std::string&
 #include <QVBoxLayout>
 #include <QApplication>
 #include <QDebug>
+#include <QElapsedTimer>
 #include <QTimer>
 #include <QWheelEvent>
 #include <cmath>
 #include <functional>
+#include <future>
 #include <QProgressDialog>
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -132,13 +135,13 @@ void CogniCAE::SetupModeToolBar() {
 
     auto* actFace = new QAction("Face", this);
     auto* actEdge = new QAction("Edge", this);
-    auto* actAsm = new QAction("Assembly", this);
+    auto* actAsm = new QAction("Body", this);
     actFace->setCheckable(true); actFace->setChecked(false);   // 默认无拾取
     actEdge->setCheckable(true);
     actAsm->setCheckable(true);
     actFace->setToolTip("面拾取模式（再次点击关闭拾取）");
     actEdge->setToolTip("边拾取模式");
-    actAsm->setToolTip("装配体拾取模式");
+    actAsm->setToolTip("体拾取模式");
 
     m_modeGroup->addAction(actFace);
     m_modeGroup->addAction(actEdge);
@@ -184,7 +187,7 @@ void CogniCAE::SetupModeToolBar() {
                 actFace->setChecked(false);
                 actEdge->setChecked(false);
                 m_viewport->SetSelectMode(SelectionManager::MODE_ASSEMBLY);
-                statusBar()->showMessage("Mode: Assembly");
+                statusBar()->showMessage("Mode: Body");
             }
             else {
                 m_viewport->SetSelectMode(SelectionManager::MODE_NONE);
@@ -459,14 +462,34 @@ void CogniCAE::OnFocusRequested(uint32_t faceID) {
 //  加载 STEP 文件（内部公共方法）
 // ─────────────────────────────────────────────────────────────────────────────
 void CogniCAE::LoadStepFile(const QString& path) {
+    QElapsedTimer totalTimer;
+    totalTimer.start();
+    auto totalLog = util::MakeScopeExit([&] {
+        qInfo().noquote()
+            << QString("[ImportTiming] CogniCAE::LoadStepFile total: %1 ms file=%2 faces=%3 edges=%4")
+            .arg(totalTimer.elapsed())
+            .arg(path)
+            .arg(AppState::Instance().GetMeshDB().FaceCount())
+            .arg(AppState::Instance().GetMeshDB().EdgeCount());
+        });
+
     statusBar()->showMessage("Importing " + path + "…");
     QApplication::setOverrideCursor(Qt::WaitCursor);
 
-    std::string json = AppState::Instance().ImportStep(path.toLocal8Bit().constData());
+    bool imported = false;
+    {
+        QElapsedTimer timer;
+        timer.start();
+        auto log = util::MakeScopeExit([&] {
+            qInfo().noquote()
+                << QString("[ImportTiming] AppState::ImportStep: %1 ms").arg(timer.elapsed());
+            });
+        imported = AppState::Instance().ImportStep(path.toLocal8Bit().constData());
+    }
 
     QApplication::restoreOverrideCursor();
 
-    if (json.empty()) {
+    if (!imported) {
         QMessageBox::critical(this, "Import Error", "Failed to import:\n" + path);
         statusBar()->showMessage("Import failed.");
         return;
@@ -475,9 +498,48 @@ void CogniCAE::LoadStepFile(const QString& path) {
     m_currentStepPath = path;
     if (m_flattenAct) m_flattenAct->setEnabled(true);
 
-    m_tree->Populate(AppState::Instance().GetSceneGraph(),
-        AppState::Instance().GetMeshDB());
-    m_viewport->LoadScene(AppState::Instance().GetMeshDB());
+    const MeshDB& meshDB = AppState::Instance().GetMeshDB();
+    auto uploadFuture = std::async(std::launch::async, [&meshDB] {
+        QElapsedTimer timer;
+        timer.start();
+        auto log = util::MakeScopeExit([&] {
+            qInfo().noquote()
+                << QString("[ImportTiming] MeshBuffer::BuildUploadData: %1 ms").arg(timer.elapsed());
+            });
+        return MeshBuffer::BuildUploadData(meshDB);
+        });
+
+    {
+        QElapsedTimer timer;
+        timer.start();
+        auto log = util::MakeScopeExit([&] {
+            qInfo().noquote()
+                << QString("[ImportTiming] ModelTreeWidget::Populate: %1 ms").arg(timer.elapsed());
+            });
+        m_tree->Populate(AppState::Instance().GetSceneGraph(),
+            meshDB);
+    }
+
+    MeshUploadData uploadData;
+    {
+        QElapsedTimer timer;
+        timer.start();
+        auto log = util::MakeScopeExit([&] {
+            qInfo().noquote()
+                << QString("[ImportTiming] MeshBuffer::BuildUploadData wait: %1 ms").arg(timer.elapsed());
+            });
+        uploadData = uploadFuture.get();
+    }
+
+    {
+        QElapsedTimer timer;
+        timer.start();
+        auto log = util::MakeScopeExit([&] {
+            qInfo().noquote()
+                << QString("[ImportTiming] GLViewport::LoadScene: %1 ms").arg(timer.elapsed());
+            });
+        m_viewport->LoadScene(meshDB, uploadData);
+    }
 
     statusBar()->showMessage(
         QString("Loaded %1  —  %2 faces  %3 edges")

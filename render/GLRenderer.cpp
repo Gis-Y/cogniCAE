@@ -85,6 +85,14 @@ void GLRenderer::LoadScene(const MeshDB& db) {
     qDebug() << "[GLRenderer] Scene:" << m_mesh.TriangleCount() << "tris,"
         << m_mesh.VertexCount() << "verts," << m_mesh.EdgeVertCount() / 2 << "edge segs";
 }
+
+void GLRenderer::LoadScene(const MeshDB& db, const MeshUploadData& uploadData) {
+    m_mesh.Destroy(); m_mesh.UploadPrepared(uploadData);
+    float bmin[3], bmax[3]; db.GetBounds(bmin, bmax);
+    m_camera.FitAll(bmin, bmax);
+    qDebug() << "[GLRenderer] Scene:" << m_mesh.TriangleCount() << "tris,"
+        << m_mesh.VertexCount() << "verts," << m_mesh.EdgeVertCount() / 2 << "edge segs";
+}
 void GLRenderer::Clear() { m_mesh.Destroy(); }
 
 void GLRenderer::Render(const SelectionManager& sel, LODManager::Quality lod) {

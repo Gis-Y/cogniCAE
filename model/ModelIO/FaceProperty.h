@@ -31,6 +31,7 @@ Poly_Connect_ex.h��
 #include <BRep_Tool.hxx>
 #include <TopoDS.hxx>
 #include <Geom_Surface.hxx>
+#include <gp_Trsf.hxx>
 
 #include "Poly_Connect_ex.h"
 
@@ -102,36 +103,51 @@ public:
 	vector<double> points;
 	vector<double> normals;
 	vector<int> elements;
-	set<EdgeProperty> edgeProperties;
+	vector<EdgeProperty> edgeProperties;
 public:
 	void BuildPoints(const TColgp_Array1OfPnt &aNodes, const TopLoc_Location &location)
 	{
-		//for (TColgp_Array1OfPnt::Iterator anIter(aNodes); anIter.More(); anIter.Next())
-		for (int i = 1; i <= aNodes.Length(); i++)
-		{
-			gp_Pnt vertex = aNodes.Value(i).Transformed(location.Transformation());
+		const bool isIdentity = location.IsIdentity();
+		const gp_Trsf& transform = location.Transformation();
+		const Standard_Integer lower = aNodes.Lower();
+		const Standard_Integer upper = aNodes.Upper();
+		size_t out = points.size();
+		points.resize(out + static_cast<size_t>(upper - lower + 1) * 3);
 
-			points.push_back(vertex.X());
-			points.push_back(vertex.Y());
-			points.push_back(vertex.Z());
+		for (Standard_Integer i = lower; i <= upper; ++i)
+		{
+			gp_Pnt vertex = aNodes.Value(i);
+			if (!isIdentity)
+			{
+				vertex.Transform(transform);
+			}
+
+			points[out++] = vertex.X();
+			points[out++] = vertex.Y();
+			points[out++] = vertex.Z();
 		}
 	}
 
 	void BuildElements(const Poly_Array1OfTriangle &aTri)
 	{
-		for (Standard_Integer i = 1; i <= aTri.Length(); i++)
+		const Standard_Integer lower = aTri.Lower();
+		const Standard_Integer upper = aTri.Upper();
+		size_t out = elements.size();
+		elements.resize(out + static_cast<size_t>(upper - lower + 1) * 3);
+
+		for (Standard_Integer i = lower; i <= upper; ++i)
 		{
 			Standard_Integer nVertexIndex1 = 0;
 			Standard_Integer nVertexIndex2 = 0;
 			Standard_Integer nVertexIndex3 = 0;
 
-			Poly_Triangle aTriangle = aTri.Value(i);
+			const Poly_Triangle& aTriangle = aTri.Value(i);
 			aTriangle.Get(nVertexIndex1, nVertexIndex2, nVertexIndex3);
 
 			// -1��Ϊ�˴�1��ʼ��Ϊ0��ʼ
-			elements.push_back(nVertexIndex1 - 1);
-			elements.push_back(nVertexIndex2 - 1);
-			elements.push_back(nVertexIndex3 - 1);
+			elements[out++] = nVertexIndex1 - 1;
+			elements[out++] = nVertexIndex2 - 1;
+			elements[out++] = nVertexIndex3 - 1;
 		}
 	}
 
@@ -170,12 +186,17 @@ public:
 		{
 			return;
 		}
-		if (theTris->HasNormals()) {
 
-			//normals = POLY_TRIGULATION_NORMALS(theTris);
+		if (!theTris->HasNormals()) {
+			Poly::ComputeNormals(theTris);
+		}
+
+		if (theTris->HasNormals()) {
+			normals = POLY_TRIGULATION_NORMALS(theTris);
 			return;
 		}
 
+#if 0
 		// take in face the surface location
 		const TopoDS_Face aZeroFace =
 			TopoDS::Face(faceObj.Located(TopLoc_Location()));
@@ -225,6 +246,7 @@ public:
 			normals.push_back(aNorm.Z());
 		}
 
+#endif
 	}
 	//*/
 	/*

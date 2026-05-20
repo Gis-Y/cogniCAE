@@ -62,8 +62,6 @@ def is_auto_or_generic_name(name):
         return True
     if name.startswith("=>[") or name.startswith("["):
         return True
-    if all(ch.isdigit() or ch in "._-:" for ch in name):
-        return True
     return name in {
         "Shape", "Compound", "CSolid", "Solid", "Shell",
         "Face", "Wire", "Edge", "Vertex",

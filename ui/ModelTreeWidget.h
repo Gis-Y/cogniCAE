@@ -43,6 +43,7 @@ private slots:
     void OnTreeClicked(const QModelIndex& idx);
     void OnTreeDoubleClicked(const QModelIndex& idx);
     void OnSearchTextChanged(const QString& text);
+    void OnItemExpanded(const QModelIndex& idx);
 
 private:
     // 递归建树辅助
@@ -53,6 +54,7 @@ private:
     void BuildFaceItem(QStandardItem* parentItem,
         const MeshNode& node,
         const MeshDB& db);
+    void EnsureFacesBuilt(QStandardItem* parentItem);
 
     QTreeView* m_view = nullptr;
     QStandardItemModel* m_model = nullptr;
@@ -60,7 +62,10 @@ private:
 
     // faceID → 名称列 QModelIndex（用于快速定位）
     std::unordered_map<uint32_t, QModelIndex> m_idToIndex;
+    std::unordered_map<QStandardItem*, const AssemblyNode*> m_lazyFaceNodes;
+    const MeshDB* m_db = nullptr;
 
     static constexpr int FACE_ID_ROLE = Qt::UserRole + 1;  // int faceID
     static constexpr int NODE_TYPE_ROLE = Qt::UserRole + 2;  // "face" | "assembly"
+    static constexpr int PLACEHOLDER_ROLE = Qt::UserRole + 3;
 };

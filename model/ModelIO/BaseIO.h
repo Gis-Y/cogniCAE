@@ -41,6 +41,10 @@
 #include <cstdlib>
 #include <assert.h>
 
+#include <QDebug>
+#include <QElapsedTimer>
+#include <QString>
+
 #include <BRepLProp_SLProps.hxx>
 #include <NCollection_IndexedDataMap.hxx>
 #include <NCollection_Map.hxx>
@@ -105,6 +109,7 @@
 #include "FaceProperty.h"
 #include "TreeLabel.h"
 #include "GeoAPIUtil.h"
+#include "util/ScopeExit.h"
 
 
 using namespace std;
@@ -149,6 +154,7 @@ public:
 	void Perform();
 
 	void GetFaceMap(NCollection_IndexedDataMap<int, FaceProperty> &_faceMap);
+	const NCollection_IndexedDataMap<int, FaceProperty>& GetFaceMapRef() const;
 	bool GetFaceArea(const int &_id, double &area);
 	bool CalculateBoundingCircleArea(const int& _id, double& area);
 	
@@ -165,6 +171,7 @@ public:
 	NCollection_Map<TopoDS_Shape, TopTools_ShapeMapHasher> getShapes();
 
 	string GetJson(bool faceFlag = true);
+	CTree& GetTreeRef();
     //string GetJsonEx(bool faceFlag, vector<int>& faces, vector<int>& components, NCollection_DataMap<Standard_Integer, Standard_Integer>& faceID_ComponentIDMap);
 	string jsonPath;
 
@@ -175,6 +182,7 @@ protected:
 	typedef NCollection_IndexedDataMap<TopoDS_Face, FaceProperty, TopTools_ShapeMapHasher> IndexedDataMapOfFaceProperty;
 	typedef NCollection_IndexedDataMap<TopoDS_Edge, int, TopTools_ShapeMapHasher> IndexedDataMapOfEdgeId;
 	typedef NCollection_IndexedDataMap<TopoDS_Shape, int, TopTools_ShapeMapHasher> IndexedDataMapOfShapeId;
+	typedef NCollection_IndexedDataMap<TopoDS_Shape, Quantity_ColorRGBA, TopTools_ShapeMapHasher> IndexedDataMapOfShapeColor;
 	struct StepSolidInfo
 	{
 		string name;
@@ -206,10 +214,23 @@ protected:
 	RandomColorGenerator colorGen;
 
 	map<Standard_Integer, set<Standard_Integer> > mapEdgeType;
+	vector<unsigned char> edgeFaceUseCount;
 	XCAFPrs_IndexedDataMapOfShapeStyle aSettings;
 	IndexedDataMapOfFaceProperty faceFacepropertyMap;
 	IndexedDataMapOfEdgeId edgeIdMap;
 	IndexedDataMapOfShapeId shapeIdMap;
+	IndexedDataMapOfShapeColor labelShapeColorMap;
+	qint64 buildFaceDataTriangulationMs = 0;
+	qint64 buildFaceDataColorMs = 0;
+	qint64 buildFaceDataPointsMs = 0;
+	qint64 buildFaceDataElementsMs = 0;
+	qint64 buildFaceDataNormalsMs = 0;
+	qint64 buildFaceDataEdgesMs = 0;
+	qint64 buildFaceDataInsertNodeMs = 0;
+	int buildFaceDataCalls = 0;
+	int buildFaceDataFaces = 0;
+	int buildFaceDataSkippedGeometry = 0;
+	int buildFaceDataEdgeProps = 0;
 
 	NCollection_IndexedDataMap<int, FaceProperty> idFacePropertyMap;
 	NCollection_IndexedDataMap<int, TopoDS_Edge> idEdgeMap;
@@ -432,6 +453,16 @@ inline void BaseIO::SetSewModel(const bool& flag)
 
 inline void BaseIO::Perform()
 {
+	QElapsedTimer totalTimer;
+	totalTimer.start();
+	auto totalLog = util::MakeScopeExit([&] {
+		qInfo().noquote()
+			<< QString("[ImportTiming] BaseIO::Perform detail total: %1 ms faces=%2 edges=%3")
+			.arg(totalTimer.elapsed())
+			.arg(idFacePropertyMap.Size())
+			.arg(idEdgeMap.Size());
+	});
+
 	colorGen.ResetRef();
 	stepSolidNameCursor = 0;
 
@@ -444,7 +475,17 @@ inline void BaseIO::Perform()
 	CT = XCAFDoc_DocumentTool::ColorTool(doc->Main());
 
 	TDF_LabelSequence Labels;
-	ST->GetFreeShapes(Labels);
+	{
+		QElapsedTimer timer;
+		timer.start();
+		auto log = util::MakeScopeExit([&] {
+			qInfo().noquote()
+				<< QString("[ImportTiming] BaseIO::Perform::GetFreeShapes: %1 ms freeShapes=%2")
+				.arg(timer.elapsed())
+				.arg(Labels.Length());
+		});
+		ST->GetFreeShapes(Labels);
+	}
 	modelTree.clear();
 	idFacePropertyMap.Clear();
 	idEdgeMap.Clear();
@@ -452,10 +493,22 @@ inline void BaseIO::Perform()
 	faceEdgeMap.Clear();
 	shapeNameMap.Clear();
 	shapeNameMap1.Clear();
+	labelShapeColorMap.Clear();
+	edgeFaceUseCount.clear();
+	mapEdgeType.clear();
 	parseComponentCodes.Clear();
 
 
 	int faceCount = 0;
+	{
+		QElapsedTimer timer;
+		timer.start();
+		auto log = util::MakeScopeExit([&] {
+			qInfo().noquote()
+				<< QString("[ImportTiming] BaseIO::Perform::CountFaces: %1 ms faces=%2")
+				.arg(timer.elapsed())
+				.arg(faceCount);
+		});
 
 	//����ģ�Ͱ���face��Ŀ��ȷ��ģ�͵Ĵ�С
 	for (int idx = 1; idx <= Labels.Length(); ++idx)
@@ -474,6 +527,7 @@ inline void BaseIO::Perform()
 			explorer.Next();
 		}
 	}
+	}
 
 	//���ģ����Խ�С�����Բ��ýϸߵľ���
 	if (faceCount < 50)
@@ -490,6 +544,13 @@ inline void BaseIO::Perform()
 	}
 
 	cout << "Total Face Count:" << faceCount << endl;
+	{
+		QElapsedTimer timer;
+		timer.start();
+		auto log = util::MakeScopeExit([&] {
+			qInfo().noquote()
+				<< QString("[ImportTiming] BaseIO::Perform::Mesh: %1 ms").arg(timer.elapsed());
+		});
 
 	// ��������
 	for (int idx = 1; idx <= Labels.Length(); ++idx)
@@ -512,10 +573,46 @@ inline void BaseIO::Perform()
 		BRepMesh_IncrementalMesh(objShape, aMeshParams);
 	}
 
-	DefineDataId();
+	}
+
+	{
+		QElapsedTimer timer;
+		timer.start();
+		auto log = util::MakeScopeExit([&] {
+			qInfo().noquote()
+				<< QString("[ImportTiming] BaseIO::Perform::DefineDataId: %1 ms faces=%2 edges=%3")
+				.arg(timer.elapsed())
+				.arg(faceFacepropertyMap.Size())
+				.arg(idEdgeMap.Size());
+		});
+		DefineDataId();
+	}
 
 
 	modelTree.get()->id = componentStartId;
+
+	qint64 edgeTypeMs = 0;
+	qint64 collectStyleMs = 0;
+	qint64 mergeColorMs = 0;
+	qint64 buildFaceDataMs = 0;
+	buildFaceDataTriangulationMs = 0;
+	buildFaceDataColorMs = 0;
+	buildFaceDataPointsMs = 0;
+	buildFaceDataElementsMs = 0;
+	buildFaceDataNormalsMs = 0;
+	buildFaceDataEdgesMs = 0;
+	buildFaceDataInsertNodeMs = 0;
+	buildFaceDataCalls = 0;
+	buildFaceDataFaces = 0;
+	buildFaceDataSkippedGeometry = 0;
+	buildFaceDataEdgeProps = 0;
+	{
+		QElapsedTimer timer;
+		timer.start();
+		auto log = util::MakeScopeExit([&] {
+			qInfo().noquote()
+				<< QString("[ImportTiming] BaseIO::Perform::BuildModelTreeAndFaceData: %1 ms").arg(timer.elapsed());
+		});
 
 
 	// �������е�Free Label������Tree
@@ -539,29 +636,81 @@ inline void BaseIO::Perform()
 
 		TopLoc_Location aLoc;
 
-		GetEdgeType(objShape);
+		{
+			QElapsedTimer timer;
+			timer.start();
+			GetEdgeType(objShape);
+			edgeTypeMs += timer.elapsed();
+		}
 
 		IndexedDataMapOfShapeTreeNode aShapeTreeNodeMapping;
-		CollectStyleSettings(theLabel, aLoc, aSettings, aShapeTreeNodeMapping, it, Quantity_ColorRGBA(Quantity_NOC_WHITE), 1);
-		MergeOfficialStyleColors(theLabel, aLoc, aSettings);
+		{
+			QElapsedTimer timer;
+			timer.start();
+			CollectStyleSettings(theLabel, aLoc, aSettings, aShapeTreeNodeMapping, it, Quantity_ColorRGBA(Quantity_NOC_WHITE), 1);
+			collectStyleMs += timer.elapsed();
+		}
+		{
+			QElapsedTimer timer;
+			timer.start();
+			MergeOfficialStyleColors(theLabel, aLoc, aSettings);
+			mergeColorMs += timer.elapsed();
+		}
 
 
 
 		//for (Standard_Integer anIter = 1; anIter <= aSettings.Extent(); ++anIter)
 		for (Standard_Integer anIter = aSettings.Extent(); anIter >= 1; --anIter)
 		{
+			QElapsedTimer timer;
+			timer.start();
 			BuildFaceData(aSettings.FindKey(anIter), aSettings.FindFromIndex(anIter), *(aShapeTreeNodeMapping.Seek(aSettings.FindKey(anIter))));
+			buildFaceDataMs += timer.elapsed();
 		}	
 
 		aSettings.Clear();
 		aShapeTreeNodeMapping.Clear();		
 	}
 
+	}
+
+	qInfo().noquote()
+		<< QString("[ImportTiming] BaseIO::Perform::GetEdgeType cumulative: %1 ms").arg(edgeTypeMs);
+	qInfo().noquote()
+		<< QString("[ImportTiming] BaseIO::Perform::CollectStyleSettings cumulative: %1 ms").arg(collectStyleMs);
+	qInfo().noquote()
+		<< QString("[ImportTiming] BaseIO::Perform::MergeOfficialStyleColors cumulative: %1 ms").arg(mergeColorMs);
+	qInfo().noquote()
+		<< QString("[ImportTiming] BaseIO::Perform::BuildFaceData cumulative: %1 ms").arg(buildFaceDataMs);
+	qInfo().noquote()
+		<< QString("[ImportTiming] BaseIO::BuildFaceData detail: calls=%1 faces=%2 skippedGeometry=%3 edgeProps=%4 tri=%5 ms color=%6 ms points=%7 ms elements=%8 ms normals=%9 ms edges=%10 ms insertNode=%11 ms")
+		.arg(buildFaceDataCalls)
+		.arg(buildFaceDataFaces)
+		.arg(buildFaceDataSkippedGeometry)
+		.arg(buildFaceDataEdgeProps)
+		.arg(buildFaceDataTriangulationMs / 1000000.0, 0, 'f', 2)
+		.arg(buildFaceDataColorMs / 1000000.0, 0, 'f', 2)
+		.arg(buildFaceDataPointsMs / 1000000.0, 0, 'f', 2)
+		.arg(buildFaceDataElementsMs / 1000000.0, 0, 'f', 2)
+		.arg(buildFaceDataNormalsMs / 1000000.0, 0, 'f', 2)
+		.arg(buildFaceDataEdgesMs / 1000000.0, 0, 'f', 2)
+		.arg(buildFaceDataInsertNodeMs / 1000000.0, 0, 'f', 2);
+
 	Labels.Clear();
 
-	for (Standard_Integer anIter = 1; anIter <= faceFacepropertyMap.Size(); ++anIter)
 	{
-		idFacePropertyMap.Add(faceFacepropertyMap.FindFromIndex(anIter).id, faceFacepropertyMap.FindFromIndex(anIter));
+		QElapsedTimer timer;
+		timer.start();
+		auto log = util::MakeScopeExit([&] {
+			qInfo().noquote()
+				<< QString("[ImportTiming] BaseIO::Perform::FinalizeFaceMap: %1 ms faces=%2")
+				.arg(timer.elapsed())
+				.arg(idFacePropertyMap.Size());
+		});
+		for (Standard_Integer anIter = 1; anIter <= faceFacepropertyMap.Size(); ++anIter)
+		{
+			idFacePropertyMap.Add(faceFacepropertyMap.FindFromIndex(anIter).id, faceFacepropertyMap.FindFromIndex(anIter));
+		}
 	}
 
 	faceFacepropertyMap.Clear();
@@ -645,9 +794,19 @@ inline void BaseIO::GetFaceMap(NCollection_IndexedDataMap<int, FaceProperty> &_f
 	_faceMap = idFacePropertyMap;
 }
 
+inline const NCollection_IndexedDataMap<int, FaceProperty>& BaseIO::GetFaceMapRef() const
+{
+	return idFacePropertyMap;
+}
+
 inline void BaseIO::GetTree(CTree& Tree)
 {
 	Tree = modelTree;
+}
+
+inline CTree& BaseIO::GetTreeRef()
+{
+	return modelTree;
 }
 
 inline void BaseIO::sortFaceId(Json::Value& node)
@@ -809,17 +968,35 @@ inline void BaseIO::displayJsonTree(const Json::Value& node, int indent) {
 
 inline void BaseIO::BuildFaceData(const TopoDS_Shape& shape, const XCAFPrs_Style& style, CTree* treeNode)
 {
+	++buildFaceDataCalls;
 	if (!parseComponentCodes.Contains(shape))
 	{
 		return;
 	}
 
+	const int shapeColorPriority = ColorPriorityForShape(shape);
+	const bool hasStyleSurfaceColor = style.IsSetColorSurf();
+	Quantity_Color styleSurfaceColor;
+	if (hasStyleSurfaceColor)
+	{
+		styleSurfaceColor = style.GetColorSurf();
+	}
+	Quantity_ColorRGBA shapeColor;
+	const bool hasShapeColor = !hasStyleSurfaceColor && TryGetXcafColor(shape, shapeColor);
+
 	// ��������Face
 	for (TopExp_Explorer faceExp(shape, TopAbs_FACE); faceExp.More(); faceExp.Next())
 	{
+		++buildFaceDataFaces;
 		TopoDS_Face &objFace = const_cast<TopoDS_Face &> (TopoDS::Face(faceExp.Current()));
 		TopLoc_Location location;
-		opencascade::handle<Poly_Triangulation> triFace = BRep_Tool::Triangulation(objFace, location);
+		opencascade::handle<Poly_Triangulation> triFace;
+		{
+			QElapsedTimer timer;
+			timer.start();
+			triFace = BRep_Tool::Triangulation(objFace, location);
+			buildFaceDataTriangulationMs += timer.nsecsElapsed();
+		}
 
 		if (triFace.IsNull())
 		{
@@ -833,65 +1010,108 @@ inline void BaseIO::BuildFaceData(const TopoDS_Shape& shape, const XCAFPrs_Style
 		assert(pFaceProp);
 
 		pFaceProp->faceObj = objFace;
-		Quantity_ColorRGBA faceColor;
-		if (TryGetDirectXcafColor(objFace, faceColor))
 		{
-			pFaceProp->SetColor(faceColor.GetRGB(), ColorPriorityForShape(objFace));
+			QElapsedTimer timer;
+			timer.start();
+			Quantity_ColorRGBA* labelColor = labelShapeColorMap.ChangeSeek(objFace);
+			if (labelColor != NULL)
+			{
+				pFaceProp->SetColor(labelColor->GetRGB(), ColorPriorityForShape(objFace));
+			}
+			else if (hasStyleSurfaceColor)
+			{
+				pFaceProp->SetColor(styleSurfaceColor, shapeColorPriority);
+			}
+			else if (hasShapeColor)
+			{
+				pFaceProp->SetColor(shapeColor.GetRGB(), shapeColorPriority);
+			}
+			buildFaceDataColorMs += timer.nsecsElapsed();
 		}
-		else if (style.IsSetColorSurf())
+		const bool geometryAlreadyBuilt = !pFaceProp->points.empty() && !pFaceProp->elements.empty();
+		if (geometryAlreadyBuilt)
 		{
-			pFaceProp->SetColor(style.GetColorSurf(), ColorPriorityForShape(shape));
+			++buildFaceDataSkippedGeometry;
 		}
-		else if (TryGetXcafColor(shape, faceColor))
+		else
 		{
-			pFaceProp->SetColor(faceColor.GetRGB(), ColorPriorityForShape(shape));
-		}
-		//pFaceProp->BuildPoints(triFace->Nodes(), location);
-		pFaceProp->BuildPoints(POLY_TRIGULATION_NODES(triFace), location);
-		pFaceProp->BuildElements(POLY_TRIGULATION_TRIANGLES(triFace));
-		pFaceProp->ComputeNormals();
-
-		for (TopExp_Explorer edgeExp(pFaceProp->faceObj, TopAbs_EDGE); edgeExp.More(); edgeExp.Next())
-		{
-			const TopoDS_Edge &objEdge = TopoDS::Edge(edgeExp.Current());
-			opencascade::handle<Poly_PolygonOnTriangulation> triEdge = BRep_Tool::PolygonOnTriangulation(objEdge, triFace, location);
-
-			if (triEdge.IsNull())
+			//pFaceProp->BuildPoints(triFace->Nodes(), location);
 			{
-				continue;
-			}		
-
-			Standard_Integer edgeId = edgeIdMap.FindFromKey(objEdge);
-			EdgeType _edgeType;
-
-			if (mapEdgeType[edgeId].size() == 1)
-			{
-				_edgeType = FreeEdge;
+				QElapsedTimer timer;
+				timer.start();
+				pFaceProp->BuildPoints(POLY_TRIGULATION_NODES(triFace), location);
+				buildFaceDataPointsMs += timer.nsecsElapsed();
 			}
-			else if (mapEdgeType[edgeId].size() == 2)
 			{
-				_edgeType = InnerEdge;
+				QElapsedTimer timer;
+				timer.start();
+				pFaceProp->BuildElements(POLY_TRIGULATION_TRIANGLES(triFace));
+				buildFaceDataElementsMs += timer.nsecsElapsed();
 			}
-			else
 			{
-				_edgeType = ShareEdge;
+				QElapsedTimer timer;
+				timer.start();
+				// MeshDB derives fast vertex normals from triangles when this stays empty.
+				buildFaceDataNormalsMs += timer.nsecsElapsed();
 			}
 
-			EdgeProperty _edgeProperty;
-			_edgeProperty.edgeType = _edgeType;
-			_edgeProperty.id = edgeId;
-
-			for (TColStd_Array1OfInteger::Iterator anIter(triEdge->Nodes()); anIter.More(); anIter.Next())
+			pFaceProp->edgeProperties.reserve(pFaceProp->edgeProperties.size() + 8);
+			QElapsedTimer edgeTimer;
+			edgeTimer.start();
+			for (TopExp_Explorer edgeExp(pFaceProp->faceObj, TopAbs_EDGE); edgeExp.More(); edgeExp.Next())
 			{
-				_edgeProperty.edges.push_back(anIter.Value() - 1);
+				const TopoDS_Edge &objEdge = TopoDS::Edge(edgeExp.Current());
+				opencascade::handle<Poly_PolygonOnTriangulation> triEdge = BRep_Tool::PolygonOnTriangulation(objEdge, triFace, location);
+
+				if (triEdge.IsNull())
+				{
+					continue;
+				}		
+
+				Standard_Integer edgeId = edgeIdMap.FindFromKey(objEdge);
+				EdgeType _edgeType;
+				const unsigned char edgeUseCount = edgeId >= 0 && static_cast<size_t>(edgeId) < edgeFaceUseCount.size()
+					? edgeFaceUseCount[edgeId]
+					: 0;
+
+				if (edgeUseCount <= 1)
+				{
+					_edgeType = FreeEdge;
+				}
+				else if (edgeUseCount == 2)
+				{
+					_edgeType = InnerEdge;
+				}
+				else
+				{
+					_edgeType = ShareEdge;
+				}
+
+				EdgeProperty _edgeProperty;
+				_edgeProperty.edgeType = _edgeType;
+				_edgeProperty.id = edgeId;
+
+				const TColStd_Array1OfInteger& edgeNodes = triEdge->Nodes();
+				_edgeProperty.edges.reserve(static_cast<size_t>(edgeNodes.Length()));
+				for (Standard_Integer nodeIndex = edgeNodes.Lower(); nodeIndex <= edgeNodes.Upper(); ++nodeIndex)
+				{
+					_edgeProperty.edges.push_back(edgeNodes.Value(nodeIndex) - 1);
+				}
+				pFaceProp->edgeProperties.push_back(std::move(_edgeProperty));
+				++buildFaceDataEdgeProps;
 			}
-			pFaceProp->edgeProperties.insert(_edgeProperty);
+			buildFaceDataEdgesMs += edgeTimer.nsecsElapsed();
 		}
 
 		// ��Face���뵽�ڵ�
-		TreeLabel _node(objFace, TreeFace);
-		_node.id = pFaceProp->id;
-		treeNode->insert(_node);
+		{
+			QElapsedTimer timer;
+			timer.start();
+			TreeLabel _node(objFace, TreeFace);
+			_node.id = pFaceProp->id;
+			treeNode->insert(_node);
+			buildFaceDataInsertNodeMs += timer.nsecsElapsed();
+		}
 	}
 }
 
@@ -916,27 +1136,23 @@ inline void BaseIO::GetEdgeType(const TopoDS_Shape &objShape)
 {
 	for (TopExp_Explorer faceExp(objShape, TopAbs_FACE); faceExp.More(); faceExp.Next())
 	{
-		TopoDS_Shape shapeChild = faceExp.Current();
-
 		const TopoDS_Face &objFace = TopoDS::Face(faceExp.Current());
-
-		int faceId = faceFacepropertyMap.FindFromKey(objFace).id;
 
 		for (TopExp_Explorer edgeExp(objFace, TopAbs_EDGE); edgeExp.More(); edgeExp.Next())
 		{
 			const TopoDS_Edge &objEdge = TopoDS::Edge(edgeExp.Current());
 
 			int edgeId = edgeIdMap.FindFromKey(objEdge);
-
-			if (mapEdgeType.find(edgeId) == mapEdgeType.end())
+			if (edgeId >= 0)
 			{
-				set<Standard_Integer> tempFaces;
-				tempFaces.insert(faceId);
-				mapEdgeType.insert(make_pair(edgeId, tempFaces));
-			}
-			else
-			{
-				mapEdgeType[edgeId].insert(faceId);
+				if (static_cast<size_t>(edgeId) >= edgeFaceUseCount.size())
+				{
+					edgeFaceUseCount.resize(static_cast<size_t>(edgeId) + 1, 0);
+				}
+				if (edgeFaceUseCount[edgeId] < 3)
+				{
+					++edgeFaceUseCount[edgeId];
+				}
 			}
 		}
 	}
@@ -1476,9 +1692,7 @@ inline bool BaseIO::IsAutoOccurrenceName(const string& name)
 		return true;
 	}
 
-	return std::all_of(name.begin(), name.end(), [](unsigned char c) {
-		return std::isdigit(c) || c == '.' || c == '_' || c == '-' || c == ':';
-	});
+	return false;
 }
 
 inline bool BaseIO::IsGenericShapeName(const string& name)
@@ -1765,22 +1979,8 @@ inline bool BaseIO::TryGetDirectXcafColor(const TopoDS_Shape& shape, Quantity_Co
 		return false;
 	}
 
-	if (CT->GetColor(shape, XCAFDoc_ColorSurf, color)
-		|| CT->GetColor(shape, XCAFDoc_ColorGen, color))
-	{
-		return true;
-	}
-
-	TDF_Label label;
-	if (!ST.IsNull()
-		&& ST->Search(shape, label, Standard_True, Standard_True, Standard_True)
-		&& !label.IsNull())
-	{
-		return CT->GetColor(label, XCAFDoc_ColorSurf, color)
-			|| CT->GetColor(label, XCAFDoc_ColorGen, color);
-	}
-
-	return false;
+	return CT->GetColor(shape, XCAFDoc_ColorSurf, color)
+		|| CT->GetColor(shape, XCAFDoc_ColorGen, color);
 }
 
 inline bool BaseIO::TryGetXcafColor(const TopoDS_Shape& shape, Quantity_ColorRGBA& color)
@@ -1833,6 +2033,31 @@ inline void BaseIO::MergeOfficialStyleColors(const TDF_Label& label,
 		if (!style->IsSetColorCurv() && officialStyle->IsSetColorCurv())
 		{
 			style->SetColorCurv(officialStyle->GetColorCurv());
+		}
+	}
+
+	for (Standard_Integer i = 1; i <= officialSettings.Extent(); ++i)
+	{
+		const TopoDS_Shape& shape = officialSettings.FindKey(i);
+		if (shape.ShapeType() != TopAbs_FACE)
+		{
+			continue;
+		}
+
+		XCAFPrs_Style* officialStyle = officialSettings.ChangeSeek(shape);
+		if (officialStyle == NULL || !officialStyle->IsSetColorSurf())
+		{
+			continue;
+		}
+
+		Quantity_ColorRGBA* cachedColor = labelShapeColorMap.ChangeSeek(shape);
+		if (cachedColor == NULL)
+		{
+			labelShapeColorMap.Add(shape, officialStyle->GetColorSurfRGBA());
+		}
+		else
+		{
+			*cachedColor = officialStyle->GetColorSurfRGBA();
 		}
 	}
 }
@@ -2130,6 +2355,18 @@ inline void BaseIO::CollectStyleSettings(const TDF_Label& theLabel,	const TopLoc
 			}
 		}
 		aSubshape.Move(theLoc);
+		if (aSubshape.ShapeType() == TopAbs_FACE && aStyle.IsSetColorSurf())
+		{
+			Quantity_ColorRGBA* cachedColor = labelShapeColorMap.ChangeSeek(aSubshape);
+			if (cachedColor == NULL)
+			{
+				labelShapeColorMap.Add(aSubshape, aStyle.GetColorSurfRGBA());
+			}
+			else
+			{
+				*cachedColor = aStyle.GetColorSurfRGBA();
+			}
+		}
 
 		if (splitLowestComponentByStepSolids && !aLabel.IsEqual(theLabel))
 		{

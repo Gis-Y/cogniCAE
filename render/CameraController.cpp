@@ -152,7 +152,7 @@ void CameraController::OrbitMove(int x, int y) {
     dot = std::clamp(dot, -1.0f, 1.0f);
     if (dot > 0.9999f) return;
 
-    QVector3D axis = QVector3D::crossProduct(m_arcballStart, arcballEnd).normalized();
+    QVector3D axis = QVector3D::crossProduct(arcballEnd, m_arcballStart).normalized();
     float     angle = std::acos(dot) * (180.0f / float(M_PI)) * 2.5f;
 
     QMatrix4x4 viewInv = ViewMatrix().inverted();

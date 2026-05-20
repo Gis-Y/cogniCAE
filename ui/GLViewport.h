@@ -20,6 +20,7 @@ public:
     ~GLViewport() override;
 
     void LoadScene(const MeshDB& db);
+    void LoadScene(const MeshDB& db, const MeshUploadData& uploadData);
     void ClearScene();
 
     GLRenderer& Renderer() { return m_renderer; }

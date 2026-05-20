@@ -1,5 +1,6 @@
 #include "scene/SceneGraph.h"
 #include "scene/ISceneVisitor.h"
+#include "model/ModelIO/ModelIO.h"
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonArray>
@@ -10,6 +11,10 @@ namespace {
 bool IsInternalXcafName(const QString& name) {
     return name.startsWith("=>[")
         || (name.startsWith("[") && name.endsWith("]") && name.contains(':'));
+}
+
+QString FromUtf8(const std::string& text) {
+    return QString::fromUtf8(text.c_str());
 }
 }
 
@@ -66,6 +71,30 @@ void SceneGraph::Populate(const std::string& json, const MeshDB& db) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+void SceneGraph::Populate(ModelIO& io, const MeshDB& db) {
+    Clear();
+    m_root = std::make_shared<AssemblyNode>("Model");
+    m_root->componentType = "Assembly";
+
+    CTree& tree = io.GetTreeRef();
+    TreeLabel* rootLabel = tree.get();
+    if (rootLabel) {
+        QString rootName = FromUtf8(rootLabel->Name);
+        if (IsInternalXcafName(rootName) || rootName.isEmpty()) {
+            rootName = "Model";
+        }
+        m_root->SetName(rootName);
+
+        for (CTree::iterator it = tree.begin(); it != tree.end(); ++it) {
+            BuildModelTreeNode(it.node(), m_root.get(), db);
+        }
+    }
+
+    BuildFaceGroupIndex();
+    qDebug() << "[SceneGraph] Populated from ModelIO tree:"
+        << m_faceNodes.size() << "faces";
+}
+
 void SceneGraph::ParseNode(const void* qjsonobj,
     SceneNode* parent,
     const MeshDB& db)
@@ -123,6 +152,58 @@ void SceneGraph::ParseNode(const void* qjsonobj,
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+void SceneGraph::BuildModelTreeNode(void* treeNode,
+    SceneNode* parent,
+    const MeshDB& db)
+{
+    CTree* node = static_cast<CTree*>(treeNode);
+    if (!node || !node->get()) {
+        return;
+    }
+
+    TreeLabel* label = node->get();
+    const int id = label->id;
+
+    if (label->NodeType == TreeFace) {
+        const FaceData* fd = db.GetFace(id);
+        QString displayName = FromUtf8(label->GetJsonName());
+        if (fd && !fd->name.empty() && fd->name != "NoName") {
+            displayName = FromUtf8(fd->name);
+        }
+        if (IsInternalXcafName(displayName) || displayName.isEmpty()) {
+            displayName = QString("Face_%1").arg(id);
+        }
+
+        auto meshNode = std::make_shared<MeshNode>(id, displayName);
+        m_faceNodes[id] = meshNode;
+        parent->AddChild(meshNode);
+        return;
+    }
+
+    auto asmNode = std::make_shared<AssemblyNode>();
+    if (auto* parentAsm = dynamic_cast<AssemblyNode*>(parent)) {
+        asmNode->componentType =
+            (parentAsm->componentType == "Assembly") ? "Component" : "Part";
+    }
+    else {
+        asmNode->componentType = "Component";
+    }
+
+    QString name = FromUtf8(label->Name);
+    if (IsInternalXcafName(name)) {
+        name.clear();
+    }
+    if (name.isEmpty()) {
+        name = QString("%1_%2").arg(asmNode->componentType).arg(id);
+    }
+    asmNode->SetName(name);
+    parent->AddChild(asmNode);
+
+    for (CTree::iterator it = node->begin(); it != node->end(); ++it) {
+        BuildModelTreeNode(it.node(), asmNode.get(), db);
+    }
+}
+
 void SceneGraph::Clear() {
     if (m_root) m_root->RemoveAll();
     m_faceNodes.clear();

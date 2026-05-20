@@ -3,12 +3,20 @@
 #include <unordered_set>
 #include <vector>
 
+struct MeshUploadData {
+    std::vector<GPUVertex> vertices;
+    std::vector<uint32_t> indices;
+    std::vector<GPUEdgeVertex> edgeVertices;
+};
+
 class MeshBuffer {
 public:
     MeshBuffer() = default;
     ~MeshBuffer() = default;
 
     void Upload(const MeshDB& db);
+    static MeshUploadData BuildUploadData(const MeshDB& db);
+    void UploadPrepared(const MeshUploadData& data);
     void Destroy();
 
     // 面绘制
@@ -26,7 +34,7 @@ public:
     int  EdgeVertCount() const { return m_edgeVertCount; }
 
 private:
-    void UploadEdgeBuffer(const MeshDB& db);
+    void UploadEdgeBuffer(const std::vector<GPUEdgeVertex>& everts);
 
     // 面
     unsigned int m_faceVAO = 0;

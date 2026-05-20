@@ -6,6 +6,7 @@
 #include <unordered_map>
 
 class AssemblyNode;
+class ModelIO;
 
 // ─────────────────────────────────────────────────────────────────────────────
 //  SceneGraph
@@ -22,6 +23,7 @@ public:
 
     // 主入口：从 JSON 字符串 + MeshDB 建层次树
     void Populate(const std::string& json, const MeshDB& db);
+    void Populate(ModelIO& io, const MeshDB& db);
     void Clear();
 
     AssemblyNode* Root() { return m_root.get(); }
@@ -45,6 +47,9 @@ public:
 private:
     // 递归解析一个 JSON 对象，挂到 parent 下
     void ParseNode(const void* qjsonobj,   // QJsonObject* 避免 Qt 头污染
+        SceneNode* parent,
+        const MeshDB& db);
+    void BuildModelTreeNode(void* treeNode,
         SceneNode* parent,
         const MeshDB& db);
 

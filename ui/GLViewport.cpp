@@ -102,6 +102,16 @@ void GLViewport::LoadScene(const MeshDB& db) {
     doneCurrent();
     update();
 }
+
+void GLViewport::LoadScene(const MeshDB& db, const MeshUploadData& uploadData) {
+    makeCurrent();
+    m_renderer.LoadScene(db, uploadData);
+    m_sceneLoaded = true;
+    m_selTexDirty = false;
+    m_edgeSelTexDirty = false;
+    doneCurrent();
+    update();
+}
 void GLViewport::ClearScene() {
     makeCurrent(); 
     m_renderer.Clear(); 

@@ -18,18 +18,28 @@ static QOpenGLFunctions_3_3_Core* GL() {
     return s_funcs;
 }
 
-void MeshBuffer::Upload(const MeshDB& db) {
-    Destroy();
-    auto* gl = GL(); if (!gl) return;
-
-    // ── 面 VAO ────────────────────────────────────────────────────────────────
-    std::vector<GPUVertex>  verts;
-    std::vector<uint32_t>   idx;
-    verts.reserve(1 << 20); idx.reserve(1 << 20);
+MeshUploadData MeshBuffer::BuildUploadData(const MeshDB& db) {
+    MeshUploadData data;
+    size_t vertexCount = 0;
+    size_t indexCount = 0;
+    size_t edgeVertexCount = 0;
 
     for (const auto& [faceID, fd] : db.GetAll()) {
         if (fd.IsEmpty()) continue;
-        uint32_t off = (uint32_t)verts.size();
+        vertexCount += fd.positions.size() / 3;
+        indexCount += fd.indices.size();
+    }
+    for (const auto& [compactID, ee] : db.GetAllEdges()) {
+        edgeVertexCount += (ee.positions.size() / 6) * 2;
+    }
+
+    data.vertices.reserve(vertexCount);
+    data.indices.reserve(indexCount);
+    data.edgeVertices.reserve(edgeVertexCount);
+
+    for (const auto& [faceID, fd] : db.GetAll()) {
+        if (fd.IsEmpty()) continue;
+        uint32_t off = (uint32_t)data.vertices.size();
         int nv = (int)(fd.positions.size() / 3);
         for (int v = 0; v < nv; ++v) {
             GPUVertex gv;
@@ -37,44 +47,10 @@ void MeshBuffer::Upload(const MeshDB& db) {
             gv.nx = fd.normals[v * 3 + 0];   gv.ny = fd.normals[v * 3 + 1];   gv.nz = fd.normals[v * 3 + 2];
             gv.cr = fd.color[0]; gv.cg = fd.color[1]; gv.cb = fd.color[2];
             gv.faceIDf = (float)faceID;
-            verts.push_back(gv);
+            data.vertices.push_back(gv);
         }
-        for (auto i : fd.indices) idx.push_back(i + off);
+        for (auto i : fd.indices) data.indices.push_back(i + off);
     }
-    m_vertCount = (int)verts.size();
-    m_indexCount = (int)idx.size();
-
-    gl->glGenVertexArrays(1, &m_faceVAO);
-    gl->glGenBuffers(1, &m_faceVBO);
-    gl->glGenBuffers(1, &m_faceEBO);
-    gl->glBindVertexArray(m_faceVAO);
-    gl->glBindBuffer(GL_ARRAY_BUFFER, m_faceVBO);
-    gl->glBufferData(GL_ARRAY_BUFFER, (GLsizeiptr)(verts.size() * sizeof(GPUVertex)),
-        verts.data(), GL_STATIC_DRAW);
-    gl->glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_faceEBO);
-    gl->glBufferData(GL_ELEMENT_ARRAY_BUFFER, (GLsizeiptr)(idx.size() * sizeof(uint32_t)),
-        idx.data(), GL_STATIC_DRAW);
-    constexpr GLsizei S = sizeof(GPUVertex);
-    gl->glEnableVertexAttribArray(0);
-    gl->glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE,  S, (void*)offsetof(GPUVertex, px));
-    gl->glEnableVertexAttribArray(1);
-    gl->glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, S, (void*)offsetof(GPUVertex, nx));
-    gl->glEnableVertexAttribArray(2);
-    gl->glVertexAttribPointer(2, 3, GL_FLOAT, GL_FALSE, S, (void*)offsetof(GPUVertex, cr));
-    gl->glEnableVertexAttribArray(3);
-    gl->glVertexAttribPointer(3, 1, GL_FLOAT, GL_FALSE, S, (void*)offsetof(GPUVertex, faceIDf));
-    gl->glBindVertexArray(0);
-
-    // ── 边 VAO（GPUEdgeVertex）────────────────────────────────────────────────
-    UploadEdgeBuffer(db);
-}
-
-void MeshBuffer::UploadEdgeBuffer(const MeshDB& db) {
-    auto* gl = GL(); if (!gl) return;
-    if (db.EdgeCount() == 0) return;
-
-    std::vector<GPUEdgeVertex> everts;
-    everts.reserve(db.EdgeCount() * 8);
 
     for (const auto& [compactID, ee] : db.GetAllEdges()) {
         int numSeg = (int)(ee.positions.size() / 6);
@@ -86,10 +62,52 @@ void MeshBuffer::UploadEdgeBuffer(const MeshDB& db) {
             va.compactIDf = cIDf; va.edgeTypef = typef;
             vb.px = ee.positions[s * 6 + 3]; vb.py = ee.positions[s * 6 + 4]; vb.pz = ee.positions[s * 6 + 5];
             vb.compactIDf = cIDf; vb.edgeTypef = typef;
-            everts.push_back(va);
-            everts.push_back(vb);
+            data.edgeVertices.push_back(va);
+            data.edgeVertices.push_back(vb);
         }
     }
+
+    return data;
+}
+
+void MeshBuffer::Upload(const MeshDB& db) {
+    UploadPrepared(BuildUploadData(db));
+}
+
+void MeshBuffer::UploadPrepared(const MeshUploadData& data) {
+    Destroy();
+    auto* gl = GL(); if (!gl) return;
+
+    m_vertCount = (int)data.vertices.size();
+    m_indexCount = (int)data.indices.size();
+    if (m_vertCount == 0 || m_indexCount == 0) return;
+
+    gl->glGenVertexArrays(1, &m_faceVAO);
+    gl->glGenBuffers(1, &m_faceVBO);
+    gl->glGenBuffers(1, &m_faceEBO);
+    gl->glBindVertexArray(m_faceVAO);
+    gl->glBindBuffer(GL_ARRAY_BUFFER, m_faceVBO);
+    gl->glBufferData(GL_ARRAY_BUFFER, (GLsizeiptr)(data.vertices.size() * sizeof(GPUVertex)),
+        data.vertices.data(), GL_STATIC_DRAW);
+    gl->glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_faceEBO);
+    gl->glBufferData(GL_ELEMENT_ARRAY_BUFFER, (GLsizeiptr)(data.indices.size() * sizeof(uint32_t)),
+        data.indices.data(), GL_STATIC_DRAW);
+    constexpr GLsizei S = sizeof(GPUVertex);
+    gl->glEnableVertexAttribArray(0);
+    gl->glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, S, (void*)offsetof(GPUVertex, px));
+    gl->glEnableVertexAttribArray(1);
+    gl->glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, S, (void*)offsetof(GPUVertex, nx));
+    gl->glEnableVertexAttribArray(2);
+    gl->glVertexAttribPointer(2, 3, GL_FLOAT, GL_FALSE, S, (void*)offsetof(GPUVertex, cr));
+    gl->glEnableVertexAttribArray(3);
+    gl->glVertexAttribPointer(3, 1, GL_FLOAT, GL_FALSE, S, (void*)offsetof(GPUVertex, faceIDf));
+    gl->glBindVertexArray(0);
+
+    UploadEdgeBuffer(data.edgeVertices);
+}
+
+void MeshBuffer::UploadEdgeBuffer(const std::vector<GPUEdgeVertex>& everts) {
+    auto* gl = GL(); if (!gl) return;
     m_edgeVertCount = (int)everts.size();
     if (m_edgeVertCount == 0) return;
 
@@ -100,18 +118,14 @@ void MeshBuffer::UploadEdgeBuffer(const MeshDB& db) {
     gl->glBufferData(GL_ARRAY_BUFFER, (GLsizeiptr)(everts.size() * sizeof(GPUEdgeVertex)),
         everts.data(), GL_STATIC_DRAW);
     constexpr GLsizei ES = sizeof(GPUEdgeVertex);
-    // loc 0 = pos
     gl->glEnableVertexAttribArray(0);
     gl->glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, ES, (void*)offsetof(GPUEdgeVertex, px));
-    // loc 1 = compactIDf
     gl->glEnableVertexAttribArray(1);
     gl->glVertexAttribPointer(1, 1, GL_FLOAT, GL_FALSE, ES, (void*)offsetof(GPUEdgeVertex, compactIDf));
-    // loc 2 = edgeTypef
     gl->glEnableVertexAttribArray(2);
     gl->glVertexAttribPointer(2, 1, GL_FLOAT, GL_FALSE, ES, (void*)offsetof(GPUEdgeVertex, edgeTypef));
     gl->glBindVertexArray(0);
 }
-
 void MeshBuffer::DrawMesh() const {
     auto* gl = GL(); if (!gl || !m_faceVAO) return;
     gl->glBindVertexArray(m_faceVAO);
@@ -127,7 +141,7 @@ void MeshBuffer::DrawEdgesColored() const {
 }
 
 void MeshBuffer::DrawEdgesPicking() const {
-    // 同一 VAO，picking shader 只用 loc 0 和 loc 1
+    // Reuse the edge VAO; the picking shader reads loc 0 and loc 1.
     auto* gl = GL(); if (!gl || !m_edgeVAO || m_edgeVertCount == 0) return;
     gl->glBindVertexArray(m_edgeVAO);
     gl->glDrawArrays(GL_LINES, 0, m_edgeVertCount);

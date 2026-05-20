@@ -26,6 +26,7 @@ public:
     void Destroy();
 
     void LoadScene(const MeshDB& db);
+    void LoadScene(const MeshDB& db, const MeshUploadData& uploadData);
     void Clear();
 
     void Render(const SelectionManager& sel, LODManager::Quality lod);

@@ -19,10 +19,8 @@ public:
         return s;
     }
 
-    // Import a STEP file. Returns JSON string for the tree (from ModelIO::GetJson).
-    // On success, MeshDB and SceneGraph are populated.
-    // Returns empty string on failure.
-    std::string ImportStep(const std::string& filepath);
+    // Import a STEP file and populate MeshDB + SceneGraph.
+    bool ImportStep(const std::string& filepath);
 
     void Clear();
 

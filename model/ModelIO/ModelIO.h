@@ -153,18 +153,62 @@ inline bool ModelIO::ReadIGS(const string &fileName)
 
 inline bool ModelIO::ReadSTP(const string &fileName)
 {
+	const QString qpath = QString::fromStdString(fileName);
+	QElapsedTimer totalTimer;
+	totalTimer.start();
+	IFSelect_ReturnStatus status = IFSelect_RetFail;
+	auto totalLog = util::MakeScopeExit([&] {
+		qInfo().noquote()
+			<< QString("[ImportTiming] ModelIO::ReadSTP total: %1 ms file=%2 status=%3")
+			.arg(totalTimer.elapsed())
+			.arg(qpath)
+			.arg(static_cast<int>(status));
+	});
 
-	Handle(XCAFApp_Application) anApp = XCAFApp_Application::GetApplication();
-	BinXCAFDrivers::DefineFormat(anApp);
-	anApp->NewDocument("BinXCAF", doc);
+	{
+		QElapsedTimer timer;
+		timer.start();
+		auto log = util::MakeScopeExit([&] {
+			qInfo().noquote()
+				<< QString("[ImportTiming] ModelIO::ReadSTP::NewDocument: %1 ms").arg(timer.elapsed());
+		});
+		Handle(XCAFApp_Application) anApp = XCAFApp_Application::GetApplication();
+		BinXCAFDrivers::DefineFormat(anApp);
+		anApp->NewDocument("BinXCAF", doc);
+	}
 
 	STEPCAFControl_Reader aStepReader;
 	aStepReader.SetColorMode(true);
 	aStepReader.SetNameMode(true);
+	aStepReader.SetLayerMode(true);
+	aStepReader.SetPropsMode(false);
+	aStepReader.SetSHUOMode(false);
+	aStepReader.SetGDTMode(false);
+	aStepReader.SetMatMode(false);
+	aStepReader.SetViewMode(false);
+	qInfo().noquote()
+		<< "[ImportTiming] ModelIO::ReadSTP::ReaderModes color=1 name=1 layer=1 props=0 shuo=0 gdt=0 mat=0 view=0";
 
-	IFSelect_ReturnStatus status = aStepReader.ReadFile(fileName.c_str());
+	{
+		QElapsedTimer timer;
+		timer.start();
+		auto log = util::MakeScopeExit([&] {
+			qInfo().noquote()
+				<< QString("[ImportTiming] ModelIO::ReadSTP::ReadFile: %1 ms status=%2")
+				.arg(timer.elapsed())
+				.arg(static_cast<int>(status));
+		});
+		status = aStepReader.ReadFile(fileName.c_str());
+	}
+
 	if (status == IFSelect_RetDone)
 	{
+		QElapsedTimer timer;
+		timer.start();
+		auto log = util::MakeScopeExit([&] {
+			qInfo().noquote()
+				<< QString("[ImportTiming] ModelIO::ReadSTP::LoadStepSolidNames: %1 ms").arg(timer.elapsed());
+		});
 		LoadStepSolidNames(fileName);
 	}
 
@@ -195,6 +239,12 @@ inline bool ModelIO::ReadSTP(const string &fileName)
 
 	if (status == IFSelect_RetDone)
 	{
+		QElapsedTimer timer;
+		timer.start();
+		auto log = util::MakeScopeExit([&] {
+			qInfo().noquote()
+				<< QString("[ImportTiming] ModelIO::ReadSTP::Transfer: %1 ms").arg(timer.elapsed());
+		});
 		aStepReader.Transfer(doc);
 		return true;
 	}

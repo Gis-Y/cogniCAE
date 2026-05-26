@@ -39,6 +39,8 @@ void PickingSystem::RenderPickingPass() {
     gl->glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
     gl->glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     gl->glEnable(GL_DEPTH_TEST);
+    gl->glDepthFunc(GL_LESS);
+    gl->glDepthMask(GL_TRUE);
 
     m_shaders->Use(ShaderManager::PICKING);
     QMatrix4x4 mvp = m_camera->MVPMatrix();

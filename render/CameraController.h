@@ -59,7 +59,10 @@ private:
     QVector3D m_target{ 0, 0,  0 };
     QVector3D m_up{ 0, 1,  0 };
     QVector3D m_sceneCenter{ 0, 0, 0 };
+    QVector3D m_sceneMin{ -1, -1, -1 };
+    QVector3D m_sceneMax{ 1, 1, 1 };
     float m_sceneRadius = 1.0f;
+    bool  m_hasSceneBounds = false;
 
     float m_fovY = 45.0f;
     float m_near = 0.01f;

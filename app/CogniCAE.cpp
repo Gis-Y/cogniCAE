@@ -3,6 +3,7 @@
 #include "ui/GLViewport.h"
 #include "ui/ModelTreeWidget.h"
 #include "ui/PropertyPanel.h"
+#include "ui/ValveDesignWidget.h"
 #include "scene/SceneGraph.h"
 #include "scene/ISceneVisitor.h"
 #include "net/CadInferenceClient.h"
@@ -302,6 +303,13 @@ void CogniCAE::SetupModeToolBar() {
 
     connect(actSetDir, &QAction::triggered, this, &CogniCAE::OnSetFlattenDir);
     connect(m_flattenAct, &QAction::triggered, this, &CogniCAE::OnFlattenSheet);
+
+    auto* tbValve = addToolBar("Valve Design");
+    tbValve->setMovable(false);
+    m_valveDesignAct = new QAction("Valve Design", this);
+    m_valveDesignAct->setToolTip("Open the API 6A trunnion ball valve parameter generator");
+    tbValve->addAction(m_valveDesignAct);
+    connect(m_valveDesignAct, &QAction::triggered, this, &CogniCAE::OnOpenValveDesign);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -340,6 +348,9 @@ void CogniCAE::SetupMenus() {
             m_viewport->update();
         }
         }, QKeySequence("F"));
+
+    QMenu* toolsMenu = menuBar()->addMenu("&Tools");
+    toolsMenu->addAction("Valve Design", this, &CogniCAE::OnOpenValveDesign);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -362,6 +373,37 @@ void CogniCAE::SetupDocks() {
     propDock->setWidget(scroll);
     addDockWidget(Qt::RightDockWidgetArea, propDock);
     propDock->setMinimumWidth(200);
+
+    m_valveDock = new QDockWidget("Valve Design", this);
+    m_valveDock->setAllowedAreas(Qt::LeftDockWidgetArea | Qt::RightDockWidgetArea);
+    m_valveDesignWidget = new ValveDesignWidget(m_valveDock);
+    m_valveDock->setWidget(m_valveDesignWidget);
+    addDockWidget(Qt::RightDockWidgetArea, m_valveDock);
+    m_valveDock->setMinimumWidth(360);
+    tabifyDockWidget(propDock, m_valveDock);
+    m_valveDock->hide();
+
+    connect(m_valveDesignWidget, &ValveDesignWidget::StepGenerated,
+        this, [this](const QString& path) {
+            LoadStepFile(path);
+            if (m_actShow3D) {
+                m_actShow3D->setChecked(true);
+            }
+            if (m_stack) {
+                m_stack->setCurrentIndex(0);
+            }
+        });
+    connect(m_valveDesignWidget, &ValveDesignWidget::DxfGenerated,
+        this, [this](const QString& path) {
+            LoadDxfIntoCanvas(path);
+            if (m_actShowDxf) {
+                m_actShowDxf->setEnabled(true);
+                m_actShowDxf->setChecked(true);
+            }
+            if (m_stack) {
+                m_stack->setCurrentIndex(2);
+            }
+        });
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -736,6 +778,13 @@ bool CogniCAE::eventFilter(QObject* obj, QEvent* e) {
         return true;   // 拦截，不让 ScrollArea 滚动
     }
     return QMainWindow::eventFilter(obj, e);
+}
+
+void CogniCAE::OnOpenValveDesign()
+{
+    if (!m_valveDock) return;
+    m_valveDock->show();
+    m_valveDock->raise();
 }
 
 // ③ 新增 slot 实现（文件末尾添加）

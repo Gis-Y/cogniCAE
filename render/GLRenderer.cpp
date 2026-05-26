@@ -133,6 +133,7 @@ void GLRenderer::RenderFacePickingPass() {
     gl->glClearColor(0, 0, 0, 1);
     gl->glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     gl->glEnable(GL_DEPTH_TEST);
+    gl->glDepthFunc(GL_LESS);
     m_shaders.Use(ShaderManager::PICKING);
     m_shaders.SetMat4(ShaderManager::PICKING, "uMVP", m_camera.MVPMatrix().constData());
     m_mesh.DrawMesh();
@@ -195,7 +196,7 @@ void GLRenderer::RenderMainPass(const SelectionManager& sel) {
     m_shaders.SetInt(ShaderManager::PHONG, "uSelMaskMinID", m_selMaskMinID);
 
     gl->glEnable(GL_DEPTH_TEST);
-    gl->glDepthFunc(GL_LEQUAL);
+    gl->glDepthFunc(GL_LESS);
     gl->glDepthMask(GL_TRUE);
     gl->glDisable(GL_POLYGON_OFFSET_FILL);
 

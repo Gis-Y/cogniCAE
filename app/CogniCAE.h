@@ -16,6 +16,7 @@ class QLabel;
 class QScrollArea;
 class SceneGraph;
 class CadInferenceClient;
+class ValveDesignWidget;
 
 class CogniCAE : public QMainWindow {
     Q_OBJECT
@@ -51,6 +52,7 @@ private slots:
     void OnOpenDxf();          // ← 新增
 
 
+    void OnOpenValveDesign();
     void LoadDxfIntoCanvas(const QString& path);
 
 private:
@@ -72,6 +74,8 @@ private:
     // ── 侧边面板 ────────────────────────────────────────────────────────────
     ModelTreeWidget* m_tree = nullptr;
     PropertyPanel* m_propPanel = nullptr;
+    QDockWidget* m_valveDock = nullptr;
+    ValveDesignWidget* m_valveDesignWidget = nullptr;
 
     // ── 工具栏 Action 组 ────────────────────────────────────────────────────
     QActionGroup* m_modeGroup = nullptr;
@@ -86,6 +90,7 @@ private:
 
     // 钣金展开
     QAction* m_flattenAct = nullptr;
+    QAction* m_valveDesignAct = nullptr;
 
     // ── 图片缩放状态 ─────────────────────────────────────────────────────────
     QPixmap  m_currentPixmap;

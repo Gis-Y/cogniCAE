@@ -3,6 +3,7 @@
 #include <QDebug>
 #include <algorithm>
 #include <cmath>
+#include <cfloat>
 
 CameraController::CameraController(QObject* parent) : QObject(parent) {
     m_zoomTimer.setSingleShot(false);
@@ -38,10 +39,34 @@ void CameraController::UpdateClipPlanes() {
         forward.normalize();
     }
 
-    const float centerDist = QVector3D::dotProduct(m_sceneCenter - m_eye, forward);
-    const float pad = radius * 1.35f;
-    const float nearCandidate = centerDist - pad;
-    const float farCandidate = centerDist + pad;
+    float nearCandidate = 0.0f;
+    float farCandidate = 0.0f;
+    if (m_hasSceneBounds) {
+        nearCandidate = FLT_MAX;
+        farCandidate = -FLT_MAX;
+        for (int ix = 0; ix < 2; ++ix) {
+            for (int iy = 0; iy < 2; ++iy) {
+                for (int iz = 0; iz < 2; ++iz) {
+                    const QVector3D corner(
+                        ix ? m_sceneMax.x() : m_sceneMin.x(),
+                        iy ? m_sceneMax.y() : m_sceneMin.y(),
+                        iz ? m_sceneMax.z() : m_sceneMin.z());
+                    const float depth = QVector3D::dotProduct(corner - m_eye, forward);
+                    nearCandidate = std::min(nearCandidate, depth);
+                    farCandidate = std::max(farCandidate, depth);
+                }
+            }
+        }
+        const float pad = std::max(radius * 0.01f, 0.05f);
+        nearCandidate -= pad;
+        farCandidate += pad;
+    }
+    else {
+        const float centerDist = QVector3D::dotProduct(m_sceneCenter - m_eye, forward);
+        const float pad = radius * 1.35f;
+        nearCandidate = centerDist - pad;
+        farCandidate = centerDist + pad;
+    }
 
     if (!std::isfinite(nearCandidate) || !std::isfinite(farCandidate) || farCandidate <= 0.0f) {
         const float dist = std::max((m_eye - m_target).length(), 1.0f);
@@ -63,6 +88,9 @@ void CameraController::FitAll(const float bmin[3], const float bmax[3]) {
     float radius = 0.5f * std::sqrt(dx * dx + dy * dy + dz * dz);
     if (radius < 1e-6f) radius = 1.0f;
     m_sceneCenter = { cx, cy, cz };
+    m_sceneMin = { bmin[0], bmin[1], bmin[2] };
+    m_sceneMax = { bmax[0], bmax[1], bmax[2] };
+    m_hasSceneBounds = true;
     m_sceneRadius = radius;
     m_target = { cx, cy, cz };
 

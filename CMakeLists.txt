@@ -112,6 +112,11 @@ file(GLOB_RECURSE NEW_SOURCES CONFIGURE_DEPENDS
     "${SRC_ROOT}/net/*.h"      "${SRC_ROOT}/net/*.cpp"
 )
 
+file(GLOB_RECURSE VALVE_SOURCES CONFIGURE_DEPENDS
+    "${SRC_ROOT}/model/valve/*.h"
+    "${SRC_ROOT}/model/valve/*.cpp"
+)
+
 set(JSONCPP_SRC "${SRC_ROOT}/model/ModelIO/jsoncpp/jsoncpp.cpp")
 
 set(ALL_SOURCES
@@ -198,6 +203,44 @@ target_link_directories(StepJsonDump PRIVATE
 )
 
 target_link_libraries(StepJsonDump PRIVATE
+    Qt5::Core
+    TKBin.lib TKBinL.lib TKBinTObj.lib TKBinXCAF.lib
+    TKBO.lib TKBool.lib TKBRep.lib
+    TKCAF.lib TKCDF.lib TKDCAF.lib
+    TKDraw.lib TKernel.lib TKFeat.lib TKFillet.lib
+    TKG2d.lib TKG3d.lib TKGeomAlgo.lib TKGeomBase.lib
+    TKHLR.lib TKIGES.lib TKLCAF.lib TKMath.lib TKMesh.lib
+    TKMeshVS.lib TKOffset.lib TKOpenGl.lib TKPrim.lib
+    TKQADraw.lib TKRWMesh.lib TKService.lib TKShHealing.lib
+    TKStd.lib TKStdL.lib TKSTEP.lib TKSTEP209.lib TKSTEPAttr.lib
+    TKSTEPBase.lib TKSTL.lib TKTObj.lib TKTObjDRAW.lib
+    TKTopAlgo.lib TKTopTest.lib TKV3d.lib TKVCAF.lib
+    TKViewerTest.lib TKVRML.lib TKXCAF.lib TKXDEDRAW.lib
+    TKXDEIGES.lib TKXDESTEP.lib TKXMesh.lib TKXml.lib
+    TKXmlL.lib TKXmlTObj.lib TKXmlXCAF.lib TKXSBase.lib
+    TKXSDRAW.lib
+)
+
+add_executable(ValveGeneratorSmoke
+    tools/ValveGeneratorSmoke.cpp
+    ${VALVE_SOURCES}
+    ${JSONCPP_SRC}
+)
+
+target_include_directories(ValveGeneratorSmoke PRIVATE
+    ${SRC_ROOT}
+    ${SRC_ROOT}/model/ModelIO
+    "${OCC_ROOT}/inc"
+)
+
+target_link_directories(ValveGeneratorSmoke PRIVATE
+    "${COGNICAE_ONESTEP_DIR}"
+    "${OpenCASCADE_LIBRARY_DIR}"
+)
+
+target_link_libraries(ValveGeneratorSmoke PRIVATE
+    SheetFlatten
+    libonestep
     TKBin.lib TKBinL.lib TKBinTObj.lib TKBinXCAF.lib
     TKBO.lib TKBool.lib TKBRep.lib
     TKCAF.lib TKCDF.lib TKDCAF.lib
@@ -252,6 +295,13 @@ if(MSVC)
         /bigobj
     )
     target_compile_options(StepJsonDump PRIVATE
+        /W3
+        /wd4100
+        /wd4251
+        /utf-8
+        /bigobj
+    )
+    target_compile_options(ValveGeneratorSmoke PRIVATE
         /W3
         /wd4100
         /wd4251

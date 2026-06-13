@@ -22,6 +22,9 @@ public:
     static bool WriteStep(const Handle(TDocStd_Document)& document,
         const std::string& filePath,
         std::string* errorMessage = nullptr);
+    static bool WriteGlb(const Handle(TDocStd_Document)& document,
+        const std::string& filePath,
+        std::string* errorMessage = nullptr);
 };
 
 } // namespace valve

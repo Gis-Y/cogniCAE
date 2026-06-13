@@ -123,10 +123,12 @@ ValveDesignWidget::ValveDesignWidget(QWidget* parent)
     m_generateButton = new QPushButton("Generate 3D", this);
     m_exportStepButton = new QPushButton("Export STEP", this);
     m_exportDxfButton = new QPushButton("Export DXF", this);
+    m_exportGlbButton = new QPushButton("Export GLB", this);
     buttons->addWidget(m_validateButton);
     buttons->addWidget(m_generateButton);
     buttons->addWidget(m_exportStepButton);
     buttons->addWidget(m_exportDxfButton);
+    buttons->addWidget(m_exportGlbButton);
     root->addLayout(buttons);
 
     PopulateProfiles();
@@ -138,6 +140,7 @@ ValveDesignWidget::ValveDesignWidget(QWidget* parent)
     connect(m_generateButton, &QPushButton::clicked, this, &ValveDesignWidget::OnGenerate3d);
     connect(m_exportStepButton, &QPushButton::clicked, this, &ValveDesignWidget::OnExportStep);
     connect(m_exportDxfButton, &QPushButton::clicked, this, &ValveDesignWidget::OnExportDxf);
+    connect(m_exportGlbButton, &QPushButton::clicked, this, &ValveDesignWidget::OnExportGlb);
 }
 
 void ValveDesignWidget::PopulateProfiles()
@@ -277,6 +280,38 @@ bool ValveDesignWidget::BuildStepToPath(const QString& path, QString* errorMessa
     return true;
 }
 
+bool ValveDesignWidget::BuildGlbToPath(const QString& path, QString* errorMessage)
+{
+    if (!ValidateCurrentSpec(false)) {
+        if (errorMessage) *errorMessage = "Validation failed.";
+        return false;
+    }
+
+    valve::ValveAssemblyResult result = valve::ValveAssemblyBuilder::Build(m_spec);
+    if (!result.IsValid()) {
+        if (errorMessage) *errorMessage = "Failed to build valve assembly.";
+        return false;
+    }
+
+    std::string glbError;
+    if (!valve::ValveAssemblyBuilder::WriteGlb(result.document,
+        path.toLocal8Bit().constData(), &glbError)) {
+        if (errorMessage) *errorMessage = ToQString(glbError);
+        return false;
+    }
+
+    if (!result.warnings.empty()) {
+        QString text = m_validationText->toPlainText();
+        text += "\nBuild warnings:\n";
+        for (const auto& warning : result.warnings) {
+            text += "- " + ToQString(warning) + "\n";
+        }
+        m_validationText->setPlainText(text);
+    }
+
+    return true;
+}
+
 QString ValveDesignWidget::DefaultTempStepPath() const
 {
     QDir dir(QStandardPaths::writableLocation(QStandardPaths::TempLocation));
@@ -338,4 +373,22 @@ void ValveDesignWidget::OnExportDxf()
         return;
     }
     emit DxfGenerated(path);
+}
+
+void ValveDesignWidget::OnExportGlb()
+{
+    const QString path = QFileDialog::getSaveFileName(
+        this,
+        "Export valve cover GLB",
+        QDir::home().filePath("valve_cover_od90_demo.glb"),
+        "GLB Files (*.glb)");
+    if (path.isEmpty()) return;
+
+    QString error;
+    if (!BuildGlbToPath(path, &error)) {
+        QMessageBox::critical(this, "Export GLB", error);
+        return;
+    }
+
+    QMessageBox::information(this, "Export GLB", "GLB exported:\n" + path);
 }

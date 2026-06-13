@@ -258,6 +258,38 @@ target_link_libraries(ValveGeneratorSmoke PRIVATE
     TKXSDRAW.lib
 )
 
+add_executable(SheetFlattenSmoke
+    tools/SheetFlattenSmoke.cpp
+)
+
+target_include_directories(SheetFlattenSmoke PRIVATE
+    ${SRC_ROOT}
+    ${SRC_ROOT}/model/ModelIO
+    "${OCC_ROOT}/inc"
+)
+
+target_link_directories(SheetFlattenSmoke PRIVATE
+    "${COGNICAE_ONESTEP_DIR}"
+    "${OpenCASCADE_LIBRARY_DIR}"
+)
+
+target_link_libraries(SheetFlattenSmoke PRIVATE
+    SheetFlatten
+    libonestep
+    TKBin.lib TKBinL.lib TKBinTObj.lib TKBinXCAF.lib
+    TKBO.lib TKBool.lib TKBRep.lib
+    TKCAF.lib TKCDF.lib TKDCAF.lib
+    TKDraw.lib TKernel.lib TKFeat.lib TKFillet.lib
+    TKG2d.lib TKG3d.lib TKGeomAlgo.lib TKGeomBase.lib
+    TKHLR.lib TKIGES.lib TKLCAF.lib TKMath.lib TKMesh.lib
+    TKMeshVS.lib TKOffset.lib TKOpenGl.lib TKPrim.lib
+    TKQADraw.lib TKRWMesh.lib TKService.lib TKShHealing.lib
+    TKStd.lib TKStdL.lib TKSTEP.lib TKSTEP209.lib TKSTEPAttr.lib
+    TKSTEPBase.lib TKSTL.lib TKTObj.lib TKTObjDRAW.lib TKTopAlgo.lib TKV3d.lib TKVCAF.lib
+    TKViewerTest.lib TKVRML.lib TKXCAF.lib TKXDEDRAW.lib TKXDEIGES.lib TKXDESTEP.lib
+    TKXMesh.lib TKXml.lib TKXmlL.lib TKXmlTObj.lib TKXmlXCAF.lib TKXSBase.lib TKXSDRAW.lib
+)
+
 # ========================================================
 # 8. Windows 部署
 # ========================================================
@@ -302,6 +334,13 @@ if(MSVC)
         /bigobj
     )
     target_compile_options(ValveGeneratorSmoke PRIVATE
+        /W3
+        /wd4100
+        /wd4251
+        /utf-8
+        /bigobj
+    )
+    target_compile_options(SheetFlattenSmoke PRIVATE
         /W3
         /wd4100
         /wd4251

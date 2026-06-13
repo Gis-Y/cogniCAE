@@ -1,0 +1,210 @@
+CogniCAEPro 类详解
+
+  ---
+  1. app/ — 应用层
+
+  CogniCAE
+
+  主窗口类，Qt QMainWindow 子类。管理菜单栏、工具栏、停靠面板，协调所有子系统的生命周期。
+  - 核心职责：视图切换（3D/图片/DXF）、信号路由、AI推理流程、钣金展开、阀门设计
+  - 关键方法：OnImportStep()、OnStartInfer()、OnFlattenSheet()、OnOpenValveDesign()
+  - 持有：GLViewport、ModelTreeWidget、PropertyPanel、ValveDesignWidget、CadInferenceClient、AppState
+
+  AppState
+
+  单例模式的应用数据中枢，统一管理 ModelIO、MeshDB、SceneGraph。
+  - 核心职责：STEP 导入完整流程封装（Read → Perform → Populate → SceneGraph）
+  - 关键方法：ImportStep(filepath)、Clear()、GetMeshDB()/GetSceneGraph()/GetModelIO()
+
+  ---
+  2. ui/ — 用户界面层
+
+  GLViewport
+
+  Qt QOpenGLWidget 子类，3D 渲染主视口。
+  - 核心职责：OpenGL 渲染循环、鼠标交互分发、orbit/pan/lasso select
+  - 持有：GLRenderer、PickingSystem、SelectionManager、LassoSelector、LODManager
+  - 关键方法：LoadScene()、HandleClick()、HandleHover()
+
+  ModelTreeWidget
+
+  STEP 装配体树形面板，支持双向联动。
+  - 核心职责：构建并展示装配体层次结构；树←→3D 双向联动
+  - 关键方法：Populate(graph, db)、OnTreeClicked()/OnTreeDoubleClicked()
+
+  PropertyPanel
+
+  选中面/边的属性显示面板。
+  - 核心职责：显示面 ID、三角形数、颜色、包围盒；边类型、长度等信息
+  - 关键方法：ShowFace()、ShowEdge()、Clear()
+
+  ValveDesignWidget
+
+  参数化阀门设计 UI。
+  - 核心职责：阀门规格配置、验证、3D 生成、STEP/DXF 导出
+  - 持有：ValveSpec、ValveAssemblyBuilder、ValveDrawingGenerator
+
+  DxfCanvas
+
+  纯 Qt 实现的 2D DXF 查看画布。
+  - 核心职责：解析 DXF 图元（Line/Circle/Arc/Polyline/Text/Dim）并绘制；世界坐标→屏幕坐标变换
+
+  DxfViewerDialog
+
+  独立 DXF 查看对话框，包含工具栏和 DxfCanvas。
+
+  ---
+  3. render/ — 渲染层
+
+  GLRenderer
+
+  OpenGL 渲染器核心，管理所有 GPU 渲染逻辑。
+  - 核心职责：4-Pass 帧调度（FacePicking → EdgePicking → MainPass → EdgePass）；选择纹理更新
+  - 持有：ShaderManager、MeshBuffer、PickingFBO（面+边各一个）、CameraController
+  - 关键 Pass：RenderFacePickingPass()、RenderEdgePickingPass()、RenderMainPass()、RenderEdgePass()
+
+  ShaderManager
+
+  5 个 GLSL 3.3 Shader Program 管理器。
+  - Shader 索引：PHONG(0主渲染)、PICKING(1面拾取)、SHADER_EDGE(2边彩色)、AXES(3轴)、EDGE_PICKING(4边拾取)
+  - 核心方法：SetMat4/SetVec3/SetUInt 等 uniform 设置接口
+
+  MeshBuffer
+
+  GPU 网格数据的 VAO/VBO/EBO 封装。
+  - GPU 数据结构：
+    - GPUVertex：pos(3) + normal(3) + color(3) + faceIDf(1) = 40 bytes
+    - GPUEdgeVertex：pos(3) + compactIDf(1) + edgeTypef(1) = 20 bytes
+  - 关键方法：Upload(db)、DrawMesh()、DrawEdgesColored()、DrawEdgesPicking()
+
+  FBO
+
+  OpenGL Framebuffer Object 封装。
+  - 核心职责：创建/销毁 framebuffer 和关联的 color texture、depth RBO
+
+  PickingFBO
+
+  FBO 子类，专用于 color-picking。
+  - 核心职责：通过 glReadPixels 获取 faceID/edgeID
+  - 关键方法：ReadFaceID(x,y)、ReadRegion(x0,y0,x1,y1)、FindNearestPixel()
+
+  CameraController
+
+  轨道相机，支持 Arcball 旋转、Pan 平移、Zoom 缩放，正交/透视切换。
+  - 核心方法：OrbitBegin/Move/End()、PanBegin/Move/End()、Zoom()、FocusOn()、SetProjectionMode()
+
+  ---
+  4. scene/ — 场景结构层
+
+  SceneNode
+
+  场景图树节点基类，Visitor 模式基类。
+  - 核心职责：维护节点名称、可见性、局部变换矩阵、子节点管理
+  - 关键方法：Accept(v)（纯虚）、AddChild()/RemoveAll()
+
+  AssemblyNode（内部类）
+
+  内部节点，表示装配体/零件组层级。
+
+  MeshNode（内部类）
+
+  叶子节点，对应一个面的 GPU 数据，持有 m_faceID。
+
+  SceneGraph
+
+  从 ModelIO JSON 重建的装配体层次结构。
+  - 核心职责：提供 faceID → SceneNode 映射、面分组管理、同组面查找
+  - 关键方法：Populate(json, db)、GetSiblingFaces(faceID)、Traverse(visitor)
+
+  ---
+  5. model/ — 数据层
+
+  BaseIO
+
+  OCC 模型数据处理核心（约2700行），处理 STEP 文件解析、face数据提取、颜色采集、树形结构构建、JSON导出。
+  - 核心方法：Perform()、DefineDataId()、BuildFaceData()、GetJson()、ComputeNormals()
+
+  ModelIO
+
+  基于 BaseIO 的 STEP/IGS/STL/BREP/glTF 模型读写封装。
+  - 调用 STEPCAFControl_Reader/IGESCAFControl_Reader 等 OCC 工具
+
+  StepReader
+
+  薄适配器，将 ModelIO 数据写入 MeshDB。
+  - 关键方法：Import(filepath, io, db)（静态方法）
+
+  MeshDB
+
+  面网格数据库，存储所有面的顶点、法线、索引、颜色、边信息。
+  - 核心职责：从 ModelIO 填充 FaceData、管理全局边去重（compactID）、计算场景包围盒
+  - 关键方法：GetFace(id)、OccToCompact(occID)、GetBounds()、ApplyFallbackColorsByGroups()
+
+  阀门相关类（model/valve/）
+
+  ┌────────────────────────┬───────────────────────────────────────┐
+  │           类           │                 职责                  │
+  ├────────────────────────┼───────────────────────────────────────┤
+  │ ValveSpec              │ 阀门规格数据结构（尺寸参数、BOM清单） │
+  ├────────────────────────┼───────────────────────────────────────┤
+  │ ValveProfileRepository │ 阀门 profile 仓库                     │
+  ├────────────────────────┼───────────────────────────────────────┤
+  │ ValveValidator         │ 阀门规格验证器                        │
+  ├────────────────────────┼───────────────────────────────────────┤
+  │ ValveAssemblyBuilder   │ 阀门 OCC 装配体构建器                 │
+  ├────────────────────────┼───────────────────────────────────────┤
+  │ ValveDrawingGenerator  │ 阀门 DXF 工程图生成器                 │
+  └────────────────────────┴───────────────────────────────────────┘
+
+  ---
+  6. picking/ — 拾取层
+
+  PickingSystem
+
+  颜色编码拾取系统。
+  - 核心职责：初始化 PickingFBO/MeshBuffer/ShaderManager/CameraController；渲染 picking pass；查询点/区域内的对象
+  - 关键方法：QueryPoint()、QueryRegion()、RenderPickingPass()
+
+  SelectionManager
+
+  选择状态管理器（QObject 子类）。
+  - 核心职责：管理三种选择模式（MODE_FACE/EDGE/ASSEMBLY）、hover/select 状态、多选支持
+  - 关键方法：SetHover()、SetSelect()/ToggleSelect()/AddSelect()、ClearSelection()
+
+  LassoSelector
+
+  套索/框选选择器。
+  - 核心职责：管理鼠标拖拽套索、发出 SelectionCommitted 信号
+  - 关键方法：DragBegin/Move/End()、CurrentRect()
+
+  ---
+  7. net/ — 网络层
+
+  CadInferenceClient
+
+  CAD AI 推理 HTTP 客户端（QObject 子类）。
+  - 核心职责：上传图片、轮询任务状态、下载 STEP 结果
+  - 关键方法：predict(imagePath)、startPolling()、downloadStep()
+
+  ---
+  8. lod/ — 细节层次
+
+  LODManager
+
+  细节层次管理器。
+  - 核心职责：相机交互期间切换 COARSE 模式（隐藏边），交互停止后恢复 FULL
+  - 关键方法：OnZoomStarted()/OnZoomStopped()、OnOrbitStarted()/OnOrbitStopped()
+
+  ---
+  整体数据流
+
+  STEP文件 → ModelIO(OCC解析) → MeshDB(GPU数据) + SceneGraph(装配树)
+                                      ↓
+  GLViewport → GLRenderer → MeshBuffer(VAO/VBO) → GPU渲染
+                  ↓
+           PickingFBO(glReadPixels) → PickingSystem → SelectionManager
+
+  三类交互管线：
+  1. 模型加载：STEP → AppState → MeshDB + SceneGraph
+  2. 3D 渲染：GLViewport → GLRenderer（4-Pass） → SelectionManager → 重渲染
+  3. AI 推理：图片 → CadInferenceClient → STEP → AppState 导入 → 3D显示

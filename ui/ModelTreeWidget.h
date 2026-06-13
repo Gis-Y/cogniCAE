@@ -26,6 +26,7 @@ class ModelTreeWidget : public QWidget {
     Q_OBJECT
 public:
     explicit ModelTreeWidget(QWidget* parent = nullptr);
+    ~ModelTreeWidget() override;
 
     // 主入口：从 SceneGraph + MeshDB 构建层次树
     void Populate(const SceneGraph& graph, const MeshDB& db);

@@ -501,7 +501,7 @@ public:
 	Standard_Integer findNode(const TColgp_Array1OfPnt& arrayOfNodes, const gp_Pnt& targetPnt) {
 		Standard_Integer size = arrayOfNodes.Length();
 		for (Standard_Integer i = 1; i <= size; i++) {
-			const gp_Pnt& nodePnt = arrayOfNodes.Value(i - 1);
+			const gp_Pnt& nodePnt = arrayOfNodes.Value(i);
 			if (nodePnt.IsEqual(targetPnt, 1e-6)) {
 				return i;
 			}
@@ -1265,7 +1265,20 @@ public:
 			SheetFlattenFitting* sheetFlatFit = new SheetFlattenFitting();
 			FitCurve fitCurve;
 
-			if (sheetFlatFit->Perform(aPoints, fitCurve) >= 0)
+			if (sheetFlatFit->Perform(aPoints, fitCurve) < 0 &&
+				aPoints->Size() >= 2 &&
+				!aPoints->First().IsEqual(aPoints->Last(), Precision::Confusion()))
+			{
+				const gp_Pnt2d& start = aPoints->First();
+				const gp_Pnt2d& end = aPoints->Last();
+				fitCurve.curveType = LineCurve;
+				fitCurve.edge = BRepBuilderAPI_MakeEdge(
+					gp_Pnt(start.X(), start.Y(), 0.0),
+					gp_Pnt(end.X(), end.Y(), 0.0)).Edge();
+				fitCurve.line = make_tuple(start, end);
+			}
+
+			if (!fitCurve.edge.IsNull())
 			{
 				m_map3d_2d[item.first] = make_pair(fitCurve.edge, fitCurve.curveType);
 				m_edges_2d.insert(fitCurve.edge);

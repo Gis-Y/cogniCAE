@@ -75,7 +75,7 @@ CogniCAE::CogniCAE(QWidget* parent) : QMainWindow(parent) {
     SetupModeToolBar();
 
     // ── AI 推理客户端 ──────────────────────────────────────────────────────
-    m_inferClient = new CadInferenceClient("http://10.7.59.209:8000", this);
+    m_inferClient = new CadInferenceClient("http://10.7.20.101:8000", this);
     connect(m_inferClient, &CadInferenceClient::stepReady,
         this, &CogniCAE::OnStepReady);
     connect(m_inferClient, &CadInferenceClient::errorOccurred,
@@ -348,6 +348,9 @@ void CogniCAE::SetupMenus() {
             m_viewport->update();
         }
         }, QKeySequence("F"));
+
+    QMenu* geometryMenu = menuBar()->addMenu("Geomery");
+    geometryMenu->addAction(QString::fromUtf8("焊缝"));
 
     QMenu* toolsMenu = menuBar()->addMenu("&Tools");
     toolsMenu->addAction("Valve Design", this, &CogniCAE::OnOpenValveDesign);

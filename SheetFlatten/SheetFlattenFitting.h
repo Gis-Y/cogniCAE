@@ -627,12 +627,22 @@ public:
 bool IsLine1(const std::vector<gp_Pnt>& points) {
 	if (points.size() < 2) return false;
 
-	// 以第一个点和第二个点确定参考直线方向
-	gp_Vec refVec(points[0], points[1]);
+	size_t refIndex = 1;
+	while (refIndex < points.size() &&
+		points[0].Distance(points[refIndex]) <= Precision::Confusion()) {
+		++refIndex;
+	}
+	if (refIndex >= points.size()) return false;
+
+	// 以第一个有效点和第二个有效点确定参考直线方向
+	gp_Vec refVec(points[0], points[refIndex]);
 	refVec.Normalize();
 
-	for (size_t i = 2; i < points.size(); ++i) {
+	for (size_t i = refIndex + 1; i < points.size(); ++i) {
 		gp_Vec currentVec(points[0], points[i]);
+		if (currentVec.Magnitude() <= Precision::Confusion()) {
+			continue;
+		}
 		currentVec.Normalize();
 
 		// 检查当前向量是否与参考向量平行
@@ -859,8 +869,6 @@ TopoDS_Edge MakeEllipseArc2(const EllipseParams1& p)
 
 inline bool SheetFlattenFitting::FitDiscreteLine(const Handle(TColgp_HArray1OfPnt2d)& aPoints, FitCurve& fitCurve)
 {
-	fitCurve.curveType = EclipseCurve;
-
 	// 检查输入点是否有效
 	if (aPoints->Size() <= 1) {
 		std::cerr << "Error: At least two points are required to create an edge." << std::endl;
@@ -872,8 +880,6 @@ inline bool SheetFlattenFitting::FitDiscreteLine(const Handle(TColgp_HArray1OfPn
 		fitCurve.discreteLine.push_back(make_tuple(aPoints->Value(i), aPoints->Value(i + 1)));
 	}
 
-	// 创建 TColgp_Array1OfPnt 对象来存储转换后的 3D 点
-	TColgp_Array1OfPnt arrayOfPnt(1, aPoints->Size());
 	std::vector<gp_Pnt> points3D;
 	
 	// 遍历 2D 点数组，将每个点转换为 3D 点并存入新数组
@@ -881,42 +887,53 @@ inline bool SheetFlattenFitting::FitDiscreteLine(const Handle(TColgp_HArray1OfPn
 		gp_Pnt2d p2d = aPoints->Value(i);  // 获取 2D 点
 		// 转换为 3D 点，假设 Z 坐标为 0
 		gp_Pnt p3d(p2d.X(), p2d.Y(), 0.0);
-		arrayOfPnt.SetValue(i, p3d);  // 存入新的 3D 点数组
-		points3D.emplace_back(p2d.X(), p2d.Y(), 0.0);
+		if (points3D.empty() ||
+			points3D.back().Distance(p3d) > Precision::Confusion()) {
+			points3D.push_back(p3d);
+		}
 	}
 
+	if (points3D.size() < 2) {
+		return false;
+	}
 
 	// 判断是否为直线
 	if (IsLine1(points3D)) {
-		TopoDS_Edge edge = BRepBuilderAPI_MakeEdge(points3D.front(), points3D.back());
-		fitCurve.edge = edge;
+		fitCurve.curveType = LineCurve;
+		fitCurve.edge = BRepBuilderAPI_MakeEdge(points3D.front(), points3D.back()).Edge();
+		fitCurve.line = make_tuple(
+			gp_Pnt2d(points3D.front().X(), points3D.front().Y()),
+			gp_Pnt2d(points3D.back().X(), points3D.back().Y()));
 		return true;
 	}
 
-	gp_Elips fittedEllipse;
-	double startAngle, endAngle;
+	try {
+		TColgp_Array1OfPnt arrayOfPnt(1, static_cast<Standard_Integer>(points3D.size()));
+		for (Standard_Integer i = 1; i <= arrayOfPnt.Upper(); ++i) {
+			arrayOfPnt.SetValue(i, points3D[static_cast<size_t>(i - 1)]);
+		}
+		GeomAPI_PointsToBSpline bsplineBuilder(arrayOfPnt);
+		Handle(Geom_BSplineCurve) middleCurve = bsplineBuilder.Curve();
+		if (!middleCurve.IsNull()) {
+			fitCurve.curveType = BSplineCurve;
+			fitCurve.edge = BRepBuilderAPI_MakeEdge(middleCurve).Edge();
+			return !fitCurve.edge.IsNull();
+		}
+	}
+	catch (...) {
+	}
 
-	EllipseParams1 data = FitEllipseFromPoints1(points3D);
-	TopoDS_Edge arcEdge = MakeEllipseArc2(data);
-	// 创建一个 B-spline 曲线，通过 aPoints 中的离散点
-	GeomAPI_PointsToBSpline bsplineBuilder(arrayOfPnt);
-	Handle(Geom_BSplineCurve) middleCurve = bsplineBuilder.Curve();
-
-	// 生成边
-	TopoDS_Edge edge = BRepBuilderAPI_MakeEdge(middleCurve).Edge();
-	fitCurve.edge = arcEdge;
-	TopoDS_Compound aCompound;
-	BRep_Builder aBuilder;
-	aBuilder.MakeCompound(aCompound);
-
-	aBuilder.Add(aCompound,edge);
-	aBuilder.Add(aCompound,arcEdge);
-
-	BuildDocStd11(aCompound);
-
-	
-
-	return true;
+	const bool isClosed =
+		points3D.front().Distance(points3D.back()) <= Precision::Confusion();
+	if (!isClosed) {
+		fitCurve.curveType = LineCurve;
+		fitCurve.edge = BRepBuilderAPI_MakeEdge(points3D.front(), points3D.back()).Edge();
+		fitCurve.line = make_tuple(
+			gp_Pnt2d(points3D.front().X(), points3D.front().Y()),
+			gp_Pnt2d(points3D.back().X(), points3D.back().Y()));
+		return !fitCurve.edge.IsNull();
+	}
+	return false;
 }
 
 inline int SheetFlattenFitting::Perform(const Handle(TColgp_HArray1OfPnt2d)& aPoints, FitCurve& fitCurve)
@@ -939,8 +956,11 @@ inline int SheetFlattenFitting::Perform(const Handle(TColgp_HArray1OfPnt2d)& aPo
 	//}
 	else
 	{
-		FitDiscreteLine(aPoints, fitCurve);
-		return 4;
+		if (FitDiscreteLine(aPoints, fitCurve))
+		{
+			return 4;
+		}
+		return -1;
 	}
 }
 

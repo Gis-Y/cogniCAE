@@ -96,7 +96,7 @@ void CameraController::FitAll(const float bmin[3], const float bmax[3]) {
 
     if (m_useOrtho) {
         // 正交：直接用包围盒尺寸设 half-size，加 20% margin
-        float maxExtent = std::max({ dx, dy, dz }) * 0.6f;
+        float maxExtent = std::max({ dx, dy, dz }) * 0.7f;
         m_orthoHalfSize = std::max(maxExtent, 1.0f);
         float dist = m_orthoHalfSize * 5.0f;  // 任意安全距离，正交往后靠一点
         m_eye = m_target + QVector3D(0, 0, dist);

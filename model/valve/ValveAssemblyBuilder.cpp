@@ -8,6 +8,7 @@
 #include <BRepBuilderAPI_MakePolygon.hxx>
 #include <BRepCheck_Analyzer.hxx>
 #include <BRepFilletAPI_MakeFillet.hxx>
+#include <BRepMesh_IncrementalMesh.hxx>
 #include <BRepPrimAPI_MakeBox.hxx>
 #include <BRepPrimAPI_MakeCone.hxx>
 #include <BRepPrimAPI_MakeCylinder.hxx>
@@ -17,13 +18,17 @@
 #include <BRepPrimAPI_MakeTorus.hxx>
 #include <IFSelect_ReturnStatus.hxx>
 #include <Interface_Static.hxx>
+#include <Message_ProgressRange.hxx>
 #include <Quantity_ColorRGBA.hxx>
+#include <RWGltf_CafWriter.hxx>
 #include <ShapeUpgrade_UnifySameDomain.hxx>
 #include <STEPCAFControl_Writer.hxx>
 #include <STEPControl_StepModelType.hxx>
 #include <Standard_Failure.hxx>
+#include <TColStd_IndexedDataMapOfStringString.hxx>
 #include <TDataStd_Name.hxx>
 #include <TDF_Label.hxx>
+#include <TDF_LabelSequence.hxx>
 #include <TCollection_ExtendedString.hxx>
 #include <TopAbs.hxx>
 #include <TopExp_Explorer.hxx>
@@ -774,6 +779,63 @@ void AddPart(const Handle(XCAFDoc_ShapeTool)& shapeTool,
     colorTool->SetColor(label, ColorForBomItem(item), XCAFDoc_ColorSurf);
 }
 
+bool MeshDocumentShapes(const Handle(TDocStd_Document)& document,
+    const double linearDeflection,
+    const double angularDeflection,
+    std::string* errorMessage)
+{
+    Handle(XCAFDoc_ShapeTool) shapeTool =
+        XCAFDoc_DocumentTool::ShapeTool(document->Main());
+    if (shapeTool.IsNull()) {
+        if (errorMessage) *errorMessage = "XCAF shape tool is null.";
+        return false;
+    }
+
+    TDF_LabelSequence labels;
+    shapeTool->GetFreeShapes(labels);
+    if (labels.Length() == 0) {
+        shapeTool->GetShapes(labels);
+    }
+
+    if (labels.Length() == 0) {
+        if (errorMessage) *errorMessage = "No XCAF shapes found for GLB export.";
+        return false;
+    }
+
+    for (Standard_Integer i = 1; i <= labels.Length(); ++i) {
+        const TopoDS_Shape shape = XCAFDoc_ShapeTool::GetShape(labels.Value(i));
+        if (shape.IsNull()) {
+            continue;
+        }
+
+        try {
+            BRepMesh_IncrementalMesh mesh(shape,
+                linearDeflection,
+                Standard_False,
+                angularDeflection,
+                Standard_False);
+            if (!mesh.IsDone()) {
+                if (errorMessage) *errorMessage = "BRepMesh_IncrementalMesh failed.";
+                return false;
+            }
+        }
+        catch (const Standard_Failure& ex) {
+            if (errorMessage) {
+                std::ostringstream out;
+                out << "BRep mesh failed";
+                if (ex.GetMessageString()) {
+                    out << ": " << ex.GetMessageString();
+                }
+                out << ".";
+                *errorMessage = out.str();
+            }
+            return false;
+        }
+    }
+
+    return true;
+}
+
 } // namespace
 
 ValveAssemblyResult ValveAssemblyBuilder::Build(const ValveSpec& spec)
@@ -855,6 +917,48 @@ bool ValveAssemblyBuilder::WriteStep(const Handle(TDocStd_Document)& document,
         if (errorMessage) {
             std::ostringstream out;
             out << "STEP write failed with status " << static_cast<int>(status) << ".";
+            *errorMessage = out.str();
+        }
+        return false;
+    }
+
+    return true;
+}
+
+bool ValveAssemblyBuilder::WriteGlb(const Handle(TDocStd_Document)& document,
+    const std::string& filePath,
+    std::string* errorMessage)
+{
+    if (document.IsNull()) {
+        if (errorMessage) *errorMessage = "OCC document is null.";
+        return false;
+    }
+
+    constexpr double linearDeflection = 0.2;
+    constexpr double angularDeflection = 0.5;
+    if (!MeshDocumentShapes(document, linearDeflection, angularDeflection, errorMessage)) {
+        return false;
+    }
+
+    try {
+        RWGltf_CafWriter writer(TCollection_AsciiString(filePath.c_str()), Standard_True);
+        TColStd_IndexedDataMapOfStringString fileInfo;
+        fileInfo.Add("Generator", "CogniCAE");
+        fileInfo.Add("Format", "glTF 2.0 binary");
+
+        if (!writer.Perform(document, fileInfo, Message_ProgressRange())) {
+            if (errorMessage) *errorMessage = "RWGltf_CafWriter::Perform failed.";
+            return false;
+        }
+    }
+    catch (const Standard_Failure& ex) {
+        if (errorMessage) {
+            std::ostringstream out;
+            out << "GLB write failed";
+            if (ex.GetMessageString()) {
+                out << ": " << ex.GetMessageString();
+            }
+            out << ".";
             *errorMessage = out.str();
         }
         return false;

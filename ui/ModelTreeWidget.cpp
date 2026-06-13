@@ -45,6 +45,14 @@ ModelTreeWidget::ModelTreeWidget(QWidget* parent) : QWidget(parent) {
         this, &ModelTreeWidget::OnSearchTextChanged);
 }
 
+ModelTreeWidget::~ModelTreeWidget()
+{
+    if (m_search) {
+        m_search->setClearButtonEnabled(false);
+    }
+    qDebug() << "~ModelTreeWidget";
+}
+
 void ModelTreeWidget::Populate(const SceneGraph& graph, const MeshDB& db) {
     Clear();
     m_db = &db;

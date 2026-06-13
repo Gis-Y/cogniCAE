@@ -2,6 +2,8 @@
 #define SHEETFLATTENPROCESS_H
 
 #include <BRepBuilderAPI_MakeEdge.hxx>
+#include <BRepAdaptor_Curve.hxx>
+#include <GCPnts_QuasiUniformDeflection.hxx>
 #include <GProp_GProps.hxx>
 #include <BRepGProp.hxx>
 #include <GeomLProp_SLProps.hxx>
@@ -28,11 +30,13 @@
 #include<Geom_Geometry.hxx>
 #include <GeomAPI_ProjectPointOnCurve.hxx>
 #include <TopTools_MapOfShape.hxx>
+#include <Standard_Failure.hxx>
 
 
 #include <Geom_Line.hxx>
 #include <Geom_Circle.hxx>
 #include <Geom_TrimmedCurve.hxx>
+#include <GeomAbs_CurveType.hxx>
 
 #include <BRep_Tool.hxx>
 #include <Geom_Curve.hxx>
@@ -54,6 +58,7 @@
 #include <sstream>
 #include <iomanip>
 #include <limits>
+#include <cmath>
 #include <vector>
 #include<map>
 #include<set>
@@ -68,6 +73,27 @@ struct moveData {
 	int adjEdgeDataIndex;
 	double distance = -1.;
 	gp_Vec moveVec;
+};
+
+struct FaceLayoutRef {
+	size_t groupIndex = 0;
+	size_t edgeIndex = 0;
+};
+
+struct FaceLayoutItem {
+	TopoDS_Face face;
+	vector<FaceLayoutRef> refs;
+	double minX = 0.0;
+	double minY = 0.0;
+	double maxX = 0.0;
+	double maxY = 0.0;
+	bool hasBounds = false;
+};
+
+struct FaceLayoutSegment {
+	gp_Pnt p1;
+	gp_Pnt p2;
+	size_t faceIndex = 0;
 };
 
 
@@ -86,6 +112,9 @@ private:
 
 	//添加要处理包角的边，调整图形排布
 	void addWrapAngleAndLayout();
+
+	// 最终排版避让：不同面的可见线段不应互相穿越
+	void avoidCrossingBetweenFaces();
 
 	//旋转边以对齐
 	void rotateEdgeToAlign(SheetFlattenEdgeData* baseEdgeData, SheetFlattenEdgeData* tarEdgeData, vector<SheetFlattenEdgeData>& targetGroup);
@@ -216,6 +245,9 @@ private:
 
 	//格式转换
 	void ToInfo_DXF(const TopoDS_Edge& edge, const int& edgeType, const string& layer, const double rotateAngle);
+	// 曲线实体导出失败时才退回 LINE 采样链
+	void AddCurveAsPolyline(const TopoDS_Edge& edge, const string& layer);
+	bool AddCurveAsSpline(const TopoDS_Edge& edge, const string& layer);
 
 
 	//找到一条线对应的面，判断这个面的所有边界线在基准线的哪一侧
@@ -340,7 +372,9 @@ void checkShape(const Shapes&... shapes)
 	// 调用上面的递归添加函数
 	addShapes(aBuilder, aCompound, shapes...);
 
+#ifdef SHEETFLATTEN_DEBUG_EXPORT
 	FlattenFace::BuildDocStd(aCompound);
+#endif
 }
 
 TopoDS_Edge MakeEllipseArc1(const EllipseParams& p)
@@ -583,7 +617,6 @@ bool areEdgesNearlyParallel(const TopoDS_Edge& edge1, const TopoDS_Edge& edge2, 
 
 	// 检查向量长度是否有效
 	if (vec1.Magnitude() < 1e-7 || vec2.Magnitude() < 1e-7) {
-		std::cerr << "方向向量长度过小，无法计算平行性。" << std::endl;
 		return false;
 	}
 
@@ -656,7 +689,6 @@ bool CreateOverlapeEdge1(TopoDS_Edge& edge1, TopoDS_Edge& edge2, gp_Pnt& interse
 	GeomAPI_ExtremaCurveCurve extrema(curve1, curve2);
 
 	if (extrema.NbExtrema() == 0) {
-		std::cerr << "No intersection found!" << std::endl;
 		return false;
 	}
 
@@ -729,7 +761,6 @@ bool FindIntersectionAndExtend(TopoDS_Edge& edge1, TopoDS_Edge& edge2, const gp_
 	GeomAPI_ExtremaCurveCurve extrema(curve1, curve2);
 
 	if (extrema.NbExtrema() == 0) {
-		std::cerr << "No intersection found within edge ranges." << std::endl;
 		return false;
 	}
 
@@ -764,7 +795,6 @@ bool FindIntersectionAndExtend(TopoDS_Edge& edge1, TopoDS_Edge& edge2, const gp_
 
 	if (intersectionPoints.empty()) {
 		checkShape(edge1, edge2);
-		std::cerr << "No valid intersection points." << std::endl;
 		return false;
 	}
 
@@ -904,7 +934,6 @@ bool FindIntersectionAndExtend(TopoDS_Edge& edge1, TopoDS_Edge& edge2, gp_Pnt& i
 	GeomAPI_ExtremaCurveCurve extrema(curve1, curve2);
 
 	if (extrema.NbExtrema() == 0) {
-		std::cerr << "No intersection found within edge ranges." << std::endl;
 		return false;
 	}
 
@@ -938,7 +967,6 @@ bool FindIntersectionAndExtend(TopoDS_Edge& edge1, TopoDS_Edge& edge2, gp_Pnt& i
 	}
 
 	if (intersectionPoints.empty()) {
-		std::cerr << "No valid intersection points." << std::endl;
 		return false;
 	}
 
@@ -1045,7 +1073,6 @@ bool FindIntersectionAndExtend1(TopoDS_Edge& edge1, TopoDS_Edge& edge2, gp_Pnt& 
 	GeomAPI_ExtremaCurveCurve extrema(curve1, curve2, baseFirst, baseLast, tarFirst, tarLast);
 
 	if (extrema.NbExtrema() == 0) {
-		std::cerr << "No intersection found within edge ranges." << std::endl;
 		return false;
 	}
 
@@ -1155,7 +1182,6 @@ bool FindIntersectionAndExtend2(TopoDS_Edge& edge1, TopoDS_Edge& edge2, gp_Pnt& 
 	GeomAPI_ExtremaCurveCurve extrema(curve1, curve2);
 
 	if (extrema.NbExtrema() == 0) {
-		std::cerr << "No intersection found!" << std::endl;
 		return false;
 	}
 
@@ -1475,7 +1501,6 @@ bool SheetFlattenProcess::ExtractEdgeInfo(const TopoDS_Edge& edge, point_t& star
 		// 尝试将曲线转换为椭圆
 		Handle(Geom_Ellipse) geomEllipse = Handle(Geom_Ellipse)::DownCast(curve);
 		if (geomEllipse.IsNull()) {
-			std::cerr << "Error: The edge is not an ellipse." << std::endl;
 			return false;
 		}
 
@@ -1504,11 +1529,13 @@ bool SheetFlattenProcess::ExtractEdgeInfo(const TopoDS_Edge& edge, point_t& star
 		Handle(Geom_Ellipse) ell = Handle(Geom_Ellipse)::DownCast(curve);
 		if (ell.IsNull()) {
 			Handle(Geom_TrimmedCurve) tc = Handle(Geom_TrimmedCurve)::DownCast(curve);
-			if (tc.IsNull())
-				throw std::runtime_error("Curve is not an ellipse or trimmed ellipse");
+			if (tc.IsNull()) {
+				return false;
+			}
 			ell = Handle(Geom_Ellipse)::DownCast(tc->BasisCurve());
-			if (ell.IsNull())
-				throw std::runtime_error("Trimmed curve basis is not an ellipse");
+			if (ell.IsNull()) {
+				return false;
+			}
 			// 注意：BRep_Tool::Curve 已经给出了 TrimmedCurve 的 f,l
 		}
 		startAngle = first;
@@ -1630,7 +1657,6 @@ bool SheetFlattenProcess::ExtractEdgeInfo(const TopoDS_Edge& edge, point_t& star
 		// 尝试将曲线转换为椭圆
 		Handle(Geom_Ellipse) geomEllipse = Handle(Geom_Ellipse)::DownCast(curve);
 		if (geomEllipse.IsNull()) {
-			std::cerr << "Error: The edge is not an ellipse." << std::endl;
 			return false;
 		}
 
@@ -4212,38 +4238,286 @@ EllipseParams FitEllipseFromPoints(const std::vector<gp_Pnt>& points) {
 
 
 
+void SheetFlattenProcess::AddCurveAsPolyline(const TopoDS_Edge& edge, const string& layer)
+{
+	if (edge.IsNull()) {
+		return;
+	}
+
+	auto addCurveFallback = [&]()
+	{
+		vector<gp_Pnt> points;
+		auto appendPoint = [&](const gp_Pnt& point)
+		{
+			if (points.empty() || points.back().Distance(point) > Precision::Confusion()) {
+				points.emplace_back(point);
+			}
+		};
+
+		try {
+			BRepAdaptor_Curve fallbackAdaptor(edge);
+			const Standard_Real fallbackFirst = fallbackAdaptor.FirstParameter();
+			const Standard_Real fallbackLast = fallbackAdaptor.LastParameter();
+			if (std::isfinite(fallbackFirst) && std::isfinite(fallbackLast) &&
+				std::abs(fallbackLast - fallbackFirst) > Precision::PConfusion()) {
+				appendPoint(fallbackAdaptor.Value(fallbackFirst));
+
+				GCPnts_QuasiUniformDeflection sampler;
+				sampler.Initialize(fallbackAdaptor, 0.01);
+				for (Standard_Integer i = 1; i <= sampler.NbPoints(); ++i) {
+					appendPoint(fallbackAdaptor.Value(sampler.Parameter(i)));
+				}
+
+				appendPoint(fallbackAdaptor.Value(fallbackLast));
+			}
+		}
+		catch (const Standard_Failure&) {
+			points.clear();
+		}
+
+		if (points.size() < 2) {
+			TopoDS_Vertex v1 = TopExp::FirstVertex(edge);
+			TopoDS_Vertex v2 = TopExp::LastVertex(edge);
+			if (!v1.IsNull() && !v2.IsNull()) {
+				appendPoint(BRep_Tool::Pnt(v1));
+				appendPoint(BRep_Tool::Pnt(v2));
+			}
+		}
+
+		for (size_t i = 1; i < points.size(); ++i) {
+			if (points[i - 1].Distance(points[i]) > Precision::Confusion()) {
+				m_line.emplace_back(
+					point_t(points[i - 1].X(), points[i - 1].Y()),
+					point_t(points[i].X(), points[i].Y()),
+					layer);
+			}
+		}
+	};
+
+	try {
+		BRepAdaptor_Curve adaptor(edge);
+		const Standard_Real first = adaptor.FirstParameter();
+		const Standard_Real last = adaptor.LastParameter();
+		if (!std::isfinite(first) || !std::isfinite(last) ||
+			std::abs(last - first) <= Precision::PConfusion()) {
+			addCurveFallback();
+			return;
+		}
+
+		const GeomAbs_CurveType curveType = adaptor.GetType();
+		const gp_Pnt startPnt = adaptor.Value(first);
+		const gp_Pnt endPnt = adaptor.Value(last);
+
+		if (curveType == GeomAbs_Line) {
+			if (startPnt.Distance(endPnt) > Precision::Confusion()) {
+				m_line.emplace_back(
+					point_t(startPnt.X(), startPnt.Y()),
+					point_t(endPnt.X(), endPnt.Y()),
+					layer);
+			}
+			return;
+		}
+
+		if (curveType == GeomAbs_Circle) {
+			const gp_Circ circ = adaptor.Circle();
+			double startAngle = ElCLib::Parameter(circ, startPnt);
+			double endAngle = ElCLib::Parameter(circ, endPnt);
+			if (edge.Orientation() == TopAbs_REVERSED) {
+				std::swap(startAngle, endAngle);
+			}
+			startAngle = fmod(startAngle, 2 * M_PI);
+			endAngle = fmod(endAngle, 2 * M_PI);
+			if (startAngle < 0) startAngle += 2 * M_PI;
+			if (endAngle < 0) endAngle += 2 * M_PI;
+			m_circleArc.emplace_back(
+				point_t(circ.Location().X(), circ.Location().Y()),
+				circ.Radius(),
+				startAngle * 180.0 / M_PI,
+				endAngle * 180.0 / M_PI,
+				layer);
+			return;
+		}
+
+		if (curveType == GeomAbs_Ellipse) {
+			const gp_Elips ellipse = adaptor.Ellipse();
+			double startAngle = first;
+			double endAngle = last;
+			if (edge.Orientation() == TopAbs_REVERSED) {
+				std::swap(startAngle, endAngle);
+			}
+			const double majorRadius = ellipse.MajorRadius();
+			const double minorRadius = ellipse.MinorRadius();
+			if (majorRadius > Precision::Confusion() && minorRadius > Precision::Confusion()) {
+				const gp_Vec majorAxis = gp_Vec(ellipse.Position().XDirection()) * majorRadius;
+				m_ellipse.emplace_back(
+					point_t(ellipse.Location().X(), ellipse.Location().Y()),
+					point_t(majorAxis.X(), majorAxis.Y(), majorAxis.Z()),
+					minorRadius / majorRadius,
+					startAngle,
+					endAngle,
+					layer);
+				return;
+			}
+		}
+
+		// Keep the fitted B-spline internally, but export a continuous LINE chain.
+		// Several downstream DXF viewers used by the application do not render
+		// SPLINE entities reliably, which made valid curved edges appear missing.
+		addCurveFallback();
+	}
+	catch (const Standard_Failure& e) {
+		std::cerr << "Failed to export curve edge: " << e.GetMessageString() << std::endl;
+		addCurveFallback();
+	}
+	catch (const std::exception& e) {
+		std::cerr << "Failed to export curve edge: " << e.what() << std::endl;
+		addCurveFallback();
+	}
+}
+
+bool SheetFlattenProcess::AddCurveAsSpline(const TopoDS_Edge& edge, const string& layer)
+{
+	if (edge.IsNull()) {
+		return false;
+	}
+
+	try {
+		Standard_Real first = 0.0, last = 0.0;
+		TopLoc_Location location;
+		Handle(Geom_Curve) curve = BRep_Tool::Curve(edge, location, first, last);
+		if (curve.IsNull() || !std::isfinite(first) || !std::isfinite(last) ||
+			std::abs(last - first) <= Precision::PConfusion()) {
+			return false;
+		}
+
+		if (!location.IsIdentity()) {
+			Handle(Geom_Geometry) transformed = curve->Transformed(location.Transformation());
+			curve = Handle(Geom_Curve)::DownCast(transformed);
+			if (curve.IsNull()) {
+				return false;
+			}
+		}
+
+		Handle(Geom_BSplineCurve) bspline = Handle(Geom_BSplineCurve)::DownCast(curve);
+		if (bspline.IsNull()) {
+			Handle(Geom_TrimmedCurve) trimmed = Handle(Geom_TrimmedCurve)::DownCast(curve);
+			if (!trimmed.IsNull()) {
+				bspline = Handle(Geom_BSplineCurve)::DownCast(trimmed->BasisCurve());
+			}
+		}
+		if (bspline.IsNull() || bspline->IsRational()) {
+			return false;
+		}
+
+		Handle(Geom_BSplineCurve) exportSpline =
+			Handle(Geom_BSplineCurve)::DownCast(bspline->Copy());
+		if (exportSpline.IsNull()) {
+			return false;
+		}
+
+		const double tol = Precision::PConfusion();
+		const double firstParam = exportSpline->FirstParameter();
+		const double lastParam = exportSpline->LastParameter();
+		if (first > firstParam + tol || last < lastParam - tol) {
+			exportSpline->Segment(first, last);
+		}
+
+		vector<double> knots;
+		for (Standard_Integer i = 1; i <= exportSpline->NbKnots(); ++i) {
+			const double knot = exportSpline->Knot(i);
+			const Standard_Integer multiplicity = exportSpline->Multiplicity(i);
+			for (Standard_Integer repeat = 0; repeat < multiplicity; ++repeat) {
+				knots.emplace_back(knot);
+			}
+		}
+
+		vector<point_t> controlPoints;
+		controlPoints.reserve(exportSpline->NbPoles());
+		for (Standard_Integer i = 1; i <= exportSpline->NbPoles(); ++i) {
+			const gp_Pnt pole = exportSpline->Pole(i);
+			controlPoints.emplace_back(pole.X(), pole.Y(), pole.Z());
+		}
+
+		if (knots.empty() || controlPoints.size() < 2) {
+			return false;
+		}
+
+		int flags = 8; // planar spline
+		if (exportSpline->IsClosed()) {
+			flags |= 1;
+		}
+		if (exportSpline->IsPeriodic()) {
+			flags |= 2;
+		}
+
+		m_spline.emplace_back(
+			static_cast<int>(exportSpline->Degree()),
+			static_cast<int>(knots.size()),
+			static_cast<int>(controlPoints.size()),
+			0,
+			flags,
+			knots,
+			controlPoints,
+			layer);
+		return true;
+	}
+	catch (const Standard_Failure& e) {
+		std::cerr << "Failed to export B-spline edge: " << e.GetMessageString() << std::endl;
+		return false;
+	}
+}
+
 void SheetFlattenProcess::ToInfo_DXF(const TopoDS_Edge& edge, const int& edgeType, const string& layer, const double rotateAngle)
 {
+	if (edge.IsNull()) {
+		return;
+	}
+
+	if (edgeType == DiscreteLine) {
+		AddCurveAsPolyline(edge, layer);
+		return;
+	}
+	if (edgeType == BSplineCurve) {
+		if (!AddCurveAsSpline(edge, layer)) {
+			AddCurveAsPolyline(edge, layer);
+		}
+		return;
+	}
 	point_t startPoint, endPoint, center;
-	Standard_Real radius, startAngle, endAngle;
+	Standard_Real radius = 0.0, startAngle = 0.0, endAngle = 0.0;
 	bool falg = ExtractEdgeInfo(edge, startPoint, endPoint, center, radius, startAngle, endAngle, edgeType, rotateAngle);
 	if (edgeType == LineCurve)
 	{
-		m_line.emplace_back(startPoint, endPoint, layer);
+		if (falg) {
+			m_line.emplace_back(startPoint, endPoint, layer);
+		}
+		else {
+			AddCurveAsPolyline(edge, layer);
+		}
 	}
 	else if (edgeType == CircleCurve)
 	{
-		m_circleArc.emplace_back(center, radius, startAngle, endAngle, layer);
+		if (falg) {
+			m_circleArc.emplace_back(center, radius, startAngle, endAngle, layer);
+		}
+		else {
+			AddCurveAsPolyline(edge, layer);
+		}
 	}
 	else if (edgeType == EclipseCurve)
 	{
-		m_ellipse.emplace_back(center, m_PointM, m_ratio, startAngle, endAngle, layer);
-	}
-	else if (edgeType == DiscreteLine)
-	{
 		if (falg)
-		{
-			m_line.emplace_back(startPoint, endPoint, layer);
-		}
-		else
 		{
 			m_ellipse.emplace_back(center, m_PointM, m_ratio, startAngle, endAngle, layer);
 		}
-		//m_spline.emplace_back(m_degree, m_nKnots, m_nControl, m_nFit, m_flags, m_knots, m_controlPoints, layer);
+		else
+		{
+			AddCurveAsPolyline(edge, layer);
+		}
 	}
 	else
 	{
-		int i = 0;
+		AddCurveAsPolyline(edge, layer);
 	}
 }
 
@@ -4360,7 +4634,9 @@ void SheetFlattenProcess::check()
 		}
 		//wireBuilder = BRepBuilderAPI_MakeWire();
 	}
+#ifdef SHEETFLATTEN_DEBUG_EXPORT
 	FlattenFace::BuildDocStd(aCompound);
+#endif
 }
 
 // 为一条折弯边生成虚线条目（m_bendLine）和角度文字标注（m_text）
@@ -4920,7 +5196,9 @@ bool SheetFlattenProcess::adjustEdgePositions(vector<SheetFlattenEdgeData>& base
 				aBuilder.Add(aCompound, elem.getEdge_Old2D());
 			}
 
+#ifdef SHEETFLATTEN_DEBUG_EXPORT
 			FlattenFace::BuildDocStd(aCompound);
+#endif
 			// 检测并处理交叉情况
 			gp_Pnt intersection;
 			for (auto& base1 : baseGroup) {
@@ -5390,6 +5668,398 @@ void SheetFlattenProcess::openAngle()
 	}
 }
 
+void SheetFlattenProcess::avoidCrossingBetweenFaces()
+{
+	auto sampleEdge = [](const TopoDS_Edge& edge, vector<gp_Pnt>& points)
+		{
+			points.clear();
+			if (edge.IsNull())
+			{
+				return;
+			}
+
+			try
+			{
+				Standard_Real first = 0.0, last = 0.0;
+				Handle(Geom_Curve) curve = BRep_Tool::Curve(edge, first, last);
+				if (curve.IsNull() || !std::isfinite(first) || !std::isfinite(last) ||
+					fabs(last - first) <= Precision::PConfusion())
+				{
+					TopoDS_Vertex v1 = TopExp::FirstVertex(edge);
+					TopoDS_Vertex v2 = TopExp::LastVertex(edge);
+					if (!v1.IsNull() && !v2.IsNull())
+					{
+						points.emplace_back(BRep_Tool::Pnt(v1));
+						points.emplace_back(BRep_Tool::Pnt(v2));
+					}
+					return;
+				}
+
+				GProp_GProps props;
+				BRepGProp::LinearProperties(edge, props);
+				const double length = props.Mass();
+				const int segmentCount = std::max(1, std::min(64, static_cast<int>(std::ceil(length / 40.0))));
+				for (int i = 0; i <= segmentCount; ++i)
+				{
+					const Standard_Real t = first + (last - first) * static_cast<double>(i) / segmentCount;
+					gp_Pnt point;
+					curve->D0(t, point);
+					if (points.empty() || points.back().Distance(point) > Precision::Confusion())
+					{
+						points.emplace_back(point);
+					}
+				}
+			}
+			catch (const Standard_Failure&)
+			{
+				points.clear();
+			}
+		};
+
+	auto expandBounds = [](FaceLayoutItem& item, const gp_Pnt& point)
+		{
+			if (!item.hasBounds)
+			{
+				item.minX = item.maxX = point.X();
+				item.minY = item.maxY = point.Y();
+				item.hasBounds = true;
+				return;
+			}
+			item.minX = std::min(item.minX, point.X());
+			item.minY = std::min(item.minY, point.Y());
+			item.maxX = std::max(item.maxX, point.X());
+			item.maxY = std::max(item.maxY, point.Y());
+		};
+
+	auto collectFaces = [&]()
+		{
+			vector<FaceLayoutItem> faces;
+			map<TopoDS_Face, size_t> faceIndex;
+			for (size_t groupIndex = 0; groupIndex < m_EdgeData.size(); ++groupIndex)
+			{
+				for (size_t edgeIndex = 0; edgeIndex < m_EdgeData[groupIndex].size(); ++edgeIndex)
+				{
+					const TopoDS_Face& face = m_EdgeData[groupIndex][edgeIndex].getface();
+					if (face.IsNull())
+					{
+						continue;
+					}
+					auto it = faceIndex.find(face);
+					if (it == faceIndex.end())
+					{
+						const size_t newIndex = faces.size();
+						faceIndex.emplace(face, newIndex);
+						FaceLayoutItem item;
+						item.face = face;
+						faces.emplace_back(item);
+						it = faceIndex.find(face);
+					}
+					faces[it->second].refs.push_back({ groupIndex, edgeIndex });
+				}
+			}
+			return faces;
+		};
+
+	auto rebuildGeometry = [&](vector<FaceLayoutItem>& faces, vector<FaceLayoutSegment>& segments)
+		{
+			segments.clear();
+			auto addEdgeGeometry = [&](FaceLayoutItem& face, size_t faceIndex, const TopoDS_Edge& edge)
+				{
+					vector<gp_Pnt> points;
+					sampleEdge(edge, points);
+					for (const gp_Pnt& point : points)
+					{
+						expandBounds(face, point);
+					}
+					for (size_t i = 1; i < points.size(); ++i)
+					{
+						if (points[i - 1].Distance(points[i]) <= Precision::Confusion())
+						{
+							continue;
+						}
+						segments.push_back({ points[i - 1], points[i], faceIndex });
+					}
+				};
+			for (size_t faceIndex = 0; faceIndex < faces.size(); ++faceIndex)
+			{
+				FaceLayoutItem& face = faces[faceIndex];
+				face.hasBounds = false;
+				for (const FaceLayoutRef& ref : face.refs)
+				{
+					SheetFlattenEdgeData& data = m_EdgeData[ref.groupIndex][ref.edgeIndex];
+					vector<TopoDS_Edge> edges;
+					data.getVectorEdge_New2D(edges);
+					for (size_t edgeIndex = 0; edgeIndex < edges.size(); ++edgeIndex)
+					{
+						if (data.isHaveMidEdge() && edgeIndex == 0)
+						{
+							continue;
+						}
+						addEdgeGeometry(face, faceIndex, edges[edgeIndex]);
+					}
+				}
+			}
+		};
+
+	auto centerOf = [](const FaceLayoutItem& item)
+		{
+			return gp_Pnt((item.minX + item.maxX) * 0.5, (item.minY + item.maxY) * 0.5, 0.0);
+		};
+
+	auto diagonalOf = [](const FaceLayoutItem& item)
+		{
+			const double dx = item.maxX - item.minX;
+			const double dy = item.maxY - item.minY;
+			return std::sqrt(dx * dx + dy * dy);
+		};
+
+	auto areaOf = [](const FaceLayoutItem& item)
+		{
+			return std::max(0.0, item.maxX - item.minX) * std::max(0.0, item.maxY - item.minY);
+		};
+
+	auto segmentsProperlyCross = [](const FaceLayoutSegment& a, const FaceLayoutSegment& b)
+		{
+			const double endpointTol = 1e-2;
+			auto dist2 = [](const gp_Pnt& p, const gp_Pnt& q)
+				{
+					const double dx = p.X() - q.X();
+					const double dy = p.Y() - q.Y();
+					return dx * dx + dy * dy;
+				};
+			const double endpointTol2 = endpointTol * endpointTol;
+			if (dist2(a.p1, b.p1) <= endpointTol2 || dist2(a.p1, b.p2) <= endpointTol2 ||
+				dist2(a.p2, b.p1) <= endpointTol2 || dist2(a.p2, b.p2) <= endpointTol2)
+			{
+				return false;
+			}
+
+			const double minAx = std::min(a.p1.X(), a.p2.X());
+			const double maxAx = std::max(a.p1.X(), a.p2.X());
+			const double minAy = std::min(a.p1.Y(), a.p2.Y());
+			const double maxAy = std::max(a.p1.Y(), a.p2.Y());
+			const double minBx = std::min(b.p1.X(), b.p2.X());
+			const double maxBx = std::max(b.p1.X(), b.p2.X());
+			const double minBy = std::min(b.p1.Y(), b.p2.Y());
+			const double maxBy = std::max(b.p1.Y(), b.p2.Y());
+			if (maxAx < minBx || maxBx < minAx || maxAy < minBy || maxBy < minAy)
+			{
+				return false;
+			}
+
+			auto orient = [](const gp_Pnt& p, const gp_Pnt& q, const gp_Pnt& r)
+				{
+					return (q.X() - p.X()) * (r.Y() - p.Y()) -
+						(q.Y() - p.Y()) * (r.X() - p.X());
+				};
+			const double o1 = orient(a.p1, a.p2, b.p1);
+			const double o2 = orient(a.p1, a.p2, b.p2);
+			const double o3 = orient(b.p1, b.p2, a.p1);
+			const double o4 = orient(b.p1, b.p2, a.p2);
+			const double scale =
+				std::max(dist2(a.p1, a.p2), dist2(b.p1, b.p2));
+			const double eps = std::max(1e-7, scale * 1e-9);
+			return ((o1 > eps && o2 < -eps) || (o1 < -eps && o2 > eps)) &&
+				((o3 > eps && o4 < -eps) || (o3 < -eps && o4 > eps));
+		};
+
+	auto translateFace = [&](const FaceLayoutItem& face, const gp_Vec& moveVec)
+		{
+			gp_Trsf trsf;
+			trsf.SetTranslation(moveVec);
+			for (const FaceLayoutRef& ref : face.refs)
+			{
+				SheetFlattenEdgeData& data = m_EdgeData[ref.groupIndex][ref.edgeIndex];
+				vector<TopoDS_Edge> edges;
+				const bool hasMovedEdges = data.getVectorEdge_New2D(edges);
+				if (hasMovedEdges)
+				{
+					vector<TopoDS_Edge> movedEdges;
+					movedEdges.reserve(edges.size());
+					for (const TopoDS_Edge& edge : edges)
+					{
+						movedEdges.emplace_back(translateEdge(edge, trsf));
+					}
+					data.setVectorEdge_New2D(movedEdges);
+				}
+				else
+				{
+					data.setEdge_Old2D(translateEdge(data.getEdge_Old2D(), trsf));
+				}
+				if (data.isOutline())
+				{
+					data.setOutlineEdge(translateEdge(data.getOutlineEdge(), trsf));
+				}
+			}
+		};
+
+	auto facesAreConnectedByUnsplitEdge = [&](const FaceLayoutItem& left, const FaceLayoutItem& right)
+		{
+			for (const FaceLayoutRef& leftRef : left.refs)
+			{
+				SheetFlattenEdgeData& leftData = m_EdgeData[leftRef.groupIndex][leftRef.edgeIndex];
+				const TopoDS_Edge& leftEdge = leftData.getEdge_3d();
+				for (const FaceLayoutRef& rightRef : right.refs)
+				{
+					SheetFlattenEdgeData& rightData = m_EdgeData[rightRef.groupIndex][rightRef.edgeIndex];
+					const TopoDS_Edge& rightEdge = rightData.getEdge_3d();
+					if (!leftEdge.IsNull() && !rightEdge.IsNull() && leftEdge.IsSame(rightEdge))
+					{
+						return !leftData.isSplitEdge() && !rightData.isSplitEdge();
+					}
+				}
+			}
+			return false;
+		};
+
+	auto layoutItemsShareOriginalEdge = [&](const FaceLayoutItem& left, const FaceLayoutItem& right)
+		{
+			for (const FaceLayoutRef& leftRef : left.refs)
+			{
+				const TopoDS_Edge& leftEdge =
+					m_EdgeData[leftRef.groupIndex][leftRef.edgeIndex].getEdge_3d();
+				for (const FaceLayoutRef& rightRef : right.refs)
+				{
+					const TopoDS_Edge& rightEdge =
+						m_EdgeData[rightRef.groupIndex][rightRef.edgeIndex].getEdge_3d();
+					if (!leftEdge.IsNull() && !rightEdge.IsNull() && leftEdge.IsSame(rightEdge))
+					{
+						return true;
+					}
+				}
+			}
+			return false;
+		};
+
+	vector<FaceLayoutItem> faces = collectFaces();
+	if (faces.size() < 2)
+	{
+		return;
+	}
+
+	auto buildFaceComponents = [&](const vector<FaceLayoutItem>& sourceFaces)
+		{
+			vector<int> parent(sourceFaces.size());
+			for (size_t i = 0; i < parent.size(); ++i)
+			{
+				parent[i] = static_cast<int>(i);
+			}
+
+			auto findRoot = [&parent](int node)
+			{
+				while (parent[node] != node)
+				{
+					parent[node] = parent[parent[node]];
+					node = parent[node];
+				}
+				return node;
+			};
+
+			auto unite = [&parent, &findRoot](int left, int right)
+			{
+				const int leftRoot = findRoot(left);
+				const int rightRoot = findRoot(right);
+				if (leftRoot == rightRoot)
+				{
+					return;
+				}
+				parent[rightRoot] = leftRoot;
+			};
+
+			for (size_t i = 0; i < sourceFaces.size(); ++i)
+			{
+				for (size_t j = i + 1; j < sourceFaces.size(); ++j)
+				{
+					if (facesAreConnectedByUnsplitEdge(sourceFaces[i], sourceFaces[j]))
+					{
+						unite(static_cast<int>(i), static_cast<int>(j));
+					}
+				}
+			}
+
+			vector<FaceLayoutItem> components;
+			map<int, size_t> rootToComponent;
+			for (size_t i = 0; i < sourceFaces.size(); ++i)
+			{
+				const int root = findRoot(static_cast<int>(i));
+				auto it = rootToComponent.find(root);
+				if (it == rootToComponent.end())
+				{
+					const size_t componentIndex = components.size();
+					rootToComponent[root] = componentIndex;
+					FaceLayoutItem item;
+					item.face = sourceFaces[i].face;
+					components.emplace_back(item);
+					it = rootToComponent.find(root);
+				}
+				FaceLayoutItem& component = components[it->second];
+				component.refs.insert(component.refs.end(),
+					sourceFaces[i].refs.begin(), sourceFaces[i].refs.end());
+			}
+			return components;
+		};
+
+	vector<FaceLayoutItem> layoutItems = buildFaceComponents(faces);
+	if (layoutItems.size() < 2)
+	{
+		return;
+	}
+
+	const int maxIterations = 80;
+	for (int iteration = 0; iteration < maxIterations; ++iteration)
+	{
+		vector<FaceLayoutSegment> segments;
+		rebuildGeometry(layoutItems, segments);
+
+		bool moved = false;
+		for (size_t i = 0; i < segments.size() && !moved; ++i)
+		{
+			for (size_t j = i + 1; j < segments.size() && !moved; ++j)
+			{
+				if (segments[i].faceIndex == segments[j].faceIndex)
+				{
+					continue;
+				}
+				if (!layoutItems[segments[i].faceIndex].hasBounds || !layoutItems[segments[j].faceIndex].hasBounds)
+				{
+					continue;
+				}
+				if (layoutItemsShareOriginalEdge(
+					layoutItems[segments[i].faceIndex],
+					layoutItems[segments[j].faceIndex]))
+				{
+					continue;
+				}
+				if (!segmentsProperlyCross(segments[i], segments[j]))
+				{
+					continue;
+				}
+
+				const size_t faceA = segments[i].faceIndex;
+				const size_t faceB = segments[j].faceIndex;
+				const double areaA = areaOf(layoutItems[faceA]);
+				const double areaB = areaOf(layoutItems[faceB]);
+				const size_t moveIndex = areaA <= areaB ? faceA : faceB;
+				const size_t fixedIndex = moveIndex == faceA ? faceB : faceA;
+
+				const double gap = 20.0;
+				double moveY = layoutItems[fixedIndex].minY - gap - layoutItems[moveIndex].maxY;
+				if (moveY > -gap)
+				{
+					moveY = -gap;
+				}
+
+				translateFace(layoutItems[moveIndex], gp_Vec(0.0, moveY, 0.0));
+				moved = true;
+			}
+		}
+
+		if (!moved)
+		{
+			return;
+		}
+	}
+}
 
 void SheetFlattenProcess::generate()
 {
@@ -5397,6 +6067,8 @@ void SheetFlattenProcess::generate()
 	const string dxfPath = m_sResultFilePath.empty()
 		? "output.dxf"
 		: m_sResultFilePath;
+
+	m_outlindeEdges.clear();
 
 	check();
 	SaveDxfFile saveFile1;

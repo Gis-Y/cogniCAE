@@ -23,6 +23,7 @@ private slots:
     void OnGenerate3d();
     void OnExportStep();
     void OnExportDxf();
+    void OnExportGlb();
 
 private:
     void PopulateProfiles();
@@ -31,6 +32,7 @@ private:
     void ApplyUiToSpec();
     bool ValidateCurrentSpec(bool showMessageBox);
     bool BuildStepToPath(const QString& path, QString* errorMessage);
+    bool BuildGlbToPath(const QString& path, QString* errorMessage);
     QString DefaultTempStepPath() const;
 
     valve::ValveSpec m_spec;
@@ -44,4 +46,5 @@ private:
     QPushButton* m_generateButton = nullptr;
     QPushButton* m_exportStepButton = nullptr;
     QPushButton* m_exportDxfButton = nullptr;
+    QPushButton* m_exportGlbButton = nullptr;
 };

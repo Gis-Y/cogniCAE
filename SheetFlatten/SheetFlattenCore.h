@@ -40,6 +40,9 @@
 #include"SheetFlattenProcess.h"
 
 #include <iostream>
+#include <cmath>
+#include <limits>
+#include <numeric>
 #include <vector>
 using namespace std;
 using namespace tcl;
@@ -89,6 +92,7 @@ private:
 	void BuildEdgeAdjFacesMap(const TopoDS_Shape& objShape);
 	void BuildFacesAngleMap();
 	bool BuildFlattenTree(const TopoDS_Shape& objShape);
+	void BuildAutoSplitTree(const TopoDS_Shape& objShape);
 	void process();
 	bool isFacePlane(const TopoDS_Face& face);
 	void BuildFlattenTreeNode(tree<FlattenFaceNode>::iterator it);
@@ -131,7 +135,9 @@ private:
 private:
 	vector<Standard_Integer> m_SoltListId;
 	vector<Standard_Integer> m_SplitListId;
+	set<TopoDS_Edge> m_userSplitEdges;
 	set<TopoDS_Edge> m_setSplitEdges;
+	set<TopoDS_Edge> m_setTreeEdges;
 	set<TopoDS_Edge> m_setSoltEdges;
 	map<TopoDS_Edge, set<TopoDS_Face> > mapEdgeAdjFaces;
 	map<TopoDS_Edge, pair<TopoDS_Face, int>> m_mapEdge_Faces;
@@ -188,6 +194,7 @@ void SheetFlattenCore::setSoltEdges(const set<TopoDS_Edge>& edges)
 
 void SheetFlattenCore::setSplitEdges(const set<TopoDS_Edge>& edges)
 {
+	m_userSplitEdges = edges;
 	m_setSplitEdges = edges;
 }
 
@@ -206,6 +213,9 @@ inline int SheetFlattenCore::Perform()
 		TopoDS_Shape objShape;
 		ST->GetShape(theLabel, objShape);
 
+		// The unfolded boundary is reconstructed from triangulation nodes. Reuse of
+		// a coarse relative mesh makes large-radius curves visibly drift.
+		BRepTools::Clean(objShape);
 		BRepMesh_IncrementalMesh(objShape, aMeshParams);
 
 		// 每个 Label 对应一个独立的 shape，处理前必须重置所有 per-shape 状态。
@@ -218,10 +228,13 @@ inline int SheetFlattenCore::Perform()
 		finishedFaces.clear();
 		mapEdgeAdjFaces.clear();
 		mapFacesAngle.clear();
+		m_setSplitEdges = m_userSplitEdges;
+		m_setTreeEdges.clear();
 		faceMap.Clear();          // TopTools_IndexedMapOfShape 用 Clear()
 
 		BuildEdgeAdjFacesMap(objShape);
 		BuildFacesAngleMap();
+		BuildAutoSplitTree(objShape);
 
 		if (!BuildFlattenTree(objShape))
 		{
@@ -767,12 +780,22 @@ inline bool SheetFlattenCore::BuildFlattenTree(const TopoDS_Shape& objShape)
 bool IsLine(const std::vector<gp_Pnt>& points) {
 	if (points.size() < 2) return false;
 
-	// 以第一个点和第二个点确定参考直线方向
-	gp_Vec refVec(points[0], points[1]);
+	size_t refIndex = 1;
+	while (refIndex < points.size() &&
+		points[0].Distance(points[refIndex]) <= Precision::Confusion()) {
+		++refIndex;
+	}
+	if (refIndex >= points.size()) return false;
+
+	// 以第一个有效点和第二个有效点确定参考直线方向
+	gp_Vec refVec(points[0], points[refIndex]);
 	refVec.Normalize();
 
-	for (size_t i = 2; i < points.size(); ++i) {
+	for (size_t i = refIndex + 1; i < points.size(); ++i) {
 		gp_Vec currentVec(points[0], points[i]);
+		if (currentVec.Magnitude() <= Precision::Confusion()) {
+			continue;
+		}
 		currentVec.Normalize();
 
 		// 检查当前向量是否与参考向量平行
@@ -812,89 +835,255 @@ double EdgeLength(const TopoDS_Edge& edge) {
 	return props.Mass();  // Mass() 返回线段的长度
 }
 
+inline double AutoTreeEdgeDeviationRatio(const TopoDS_Edge& edge)
+{
+	if (IsEdgeLine(edge))
+	{
+		return 0.0;
+	}
+
+	try
+	{
+		BRepAdaptor_Curve adaptor(edge);
+		const Standard_Real first = adaptor.FirstParameter();
+		const Standard_Real last = adaptor.LastParameter();
+		if (!std::isfinite(first) || !std::isfinite(last) ||
+			fabs(last - first) <= Precision::PConfusion())
+		{
+			return std::numeric_limits<double>::infinity();
+		}
+
+		gp_Pnt start, end;
+		adaptor.D0(first, start);
+		adaptor.D0(last, end);
+		gp_Vec chord(start, end);
+		const double chordLength = chord.Magnitude();
+		if (chordLength <= Precision::Confusion())
+		{
+			return std::numeric_limits<double>::infinity();
+		}
+
+		double maxDeviation = 0.0;
+		const int sampleCount = 16;
+		for (int i = 1; i < sampleCount; ++i)
+		{
+			const Standard_Real t = first + (last - first) * static_cast<double>(i) / sampleCount;
+			gp_Pnt point;
+			adaptor.D0(t, point);
+			gp_Vec startToPoint(start, point);
+			const double deviation = startToPoint.Crossed(chord).Magnitude() / chordLength;
+			maxDeviation = std::max(maxDeviation, deviation);
+		}
+
+		return maxDeviation / chordLength;
+	}
+	catch (...)
+	{
+		return std::numeric_limits<double>::infinity();
+	}
+}
+
+inline bool IsAutoTreeCandidateEdge(const TopoDS_Edge& edge)
+{
+	return AutoTreeEdgeDeviationRatio(edge) <= 0.05;
+}
+
+inline void SheetFlattenCore::BuildAutoSplitTree(const TopoDS_Shape& objShape)
+{
+	struct EdgeCandidate
+	{
+		TopoDS_Edge edge;
+		int faceA = -1;
+		int faceB = -1;
+		double length = 0.0;
+		double deviationRatio = 0.0;
+		double anchorArea = 0.0;
+		double faceAngle = 0.0;
+	};
+
+	vector<TopoDS_Face> faces;
+	vector<double> faceAreas;
+	map<TopoDS_Face, int> faceIndex;
+	for (TopExp_Explorer faceExp(objShape, TopAbs_FACE); faceExp.More(); faceExp.Next())
+	{
+		const TopoDS_Face& face = TopoDS::Face(faceExp.Current());
+		faceIndex[face] = static_cast<int>(faces.size());
+		faces.emplace_back(face);
+		GProp_GProps props;
+		BRepGProp::SurfaceProperties(face, props);
+		faceAreas.emplace_back(fabs(props.Mass()));
+	}
+
+	vector<EdgeCandidate> candidates;
+	for (const auto& item : mapEdgeAdjFaces)
+	{
+		const TopoDS_Edge& edge = item.first;
+		if (item.second.size() != 2)
+		{
+			continue;
+		}
+		if (m_setSplitEdges.find(edge) != m_setSplitEdges.end())
+		{
+			continue;
+		}
+
+		auto faceIt = item.second.begin();
+		const TopoDS_Face faceA = *faceIt++;
+		const TopoDS_Face faceB = *faceIt;
+		auto idxA = faceIndex.find(faceA);
+		auto idxB = faceIndex.find(faceB);
+		if (idxA == faceIndex.end() || idxB == faceIndex.end())
+		{
+			continue;
+		}
+
+		const double length = EdgeLength(edge);
+		if (!std::isfinite(length) || length <= Precision::Confusion())
+		{
+			m_setSplitEdges.insert(edge);
+			continue;
+		}
+		const double deviationRatio = AutoTreeEdgeDeviationRatio(edge);
+		if (deviationRatio > 0.05)
+		{
+			m_setSplitEdges.insert(edge);
+			continue;
+		}
+
+		const double anchorArea = std::max(faceAreas[idxA->second], faceAreas[idxB->second]);
+		const auto angleIt = mapFacesAngle.find(edge);
+		const double faceAngle = angleIt == mapFacesAngle.end()
+			? std::numeric_limits<double>::infinity()
+			: angleIt->second;
+		candidates.push_back({ edge, idxA->second, idxB->second, length, deviationRatio, anchorArea, faceAngle });
+	}
+
+	auto shortEdgePriority = [](const EdgeCandidate& edge)
+		{
+			const bool isStraight = edge.deviationRatio <= Precision::Confusion();
+			const bool isPositiveBend = edge.faceAngle < M_PI;
+			if (isStraight && isPositiveBend)
+			{
+				return 0;
+			}
+			if (isStraight)
+			{
+				return 1;
+			}
+			if (isPositiveBend)
+			{
+				return 2;
+			}
+			return 3;
+		};
+
+	std::stable_sort(candidates.begin(), candidates.end(),
+		[&shortEdgePriority](const EdgeCandidate& a, const EdgeCandidate& b)
+		{
+			if (a.length <= 100.0 && b.length <= 100.0)
+			{
+				const int priorityA = shortEdgePriority(a);
+				const int priorityB = shortEdgePriority(b);
+				if (priorityA != priorityB)
+				{
+					return priorityA < priorityB;
+				}
+			}
+			constexpr double lengthTieTolerance = 1e-2;
+			if (fabs(a.length - b.length) > lengthTieTolerance)
+			{
+				return a.length > b.length;
+			}
+			if (fabs(a.deviationRatio - b.deviationRatio) > Precision::Confusion())
+			{
+				return a.deviationRatio < b.deviationRatio;
+			}
+			if (fabs(a.anchorArea - b.anchorArea) > Precision::Confusion())
+			{
+				return a.anchorArea > b.anchorArea;
+			}
+			const int minFaceA = std::min(a.faceA, a.faceB);
+			const int minFaceB = std::min(b.faceA, b.faceB);
+			if (minFaceA != minFaceB)
+			{
+				return minFaceA < minFaceB;
+			}
+			return std::max(a.faceA, a.faceB) < std::max(b.faceA, b.faceB);
+		});
+
+	vector<int> parent(faces.size());
+	vector<int> rank(faces.size(), 0);
+	std::iota(parent.begin(), parent.end(), 0);
+
+	auto findRoot = [&parent](int node)
+	{
+		while (parent[node] != node)
+		{
+			parent[node] = parent[parent[node]];
+			node = parent[node];
+		}
+		return node;
+	};
+
+	auto unite = [&parent, &rank, &findRoot](int a, int b)
+	{
+		int rootA = findRoot(a);
+		int rootB = findRoot(b);
+		if (rootA == rootB)
+		{
+			return false;
+		}
+		if (rank[rootA] < rank[rootB])
+		{
+			std::swap(rootA, rootB);
+		}
+		parent[rootB] = rootA;
+		if (rank[rootA] == rank[rootB])
+		{
+			++rank[rootA];
+		}
+		return true;
+	};
+
+	for (const auto& candidate : candidates)
+	{
+		if (unite(candidate.faceA, candidate.faceB))
+		{
+			m_setTreeEdges.insert(candidate.edge);
+		}
+		else
+		{
+			m_setSplitEdges.insert(candidate.edge);
+		}
+	}
+}
+
 inline void SheetFlattenCore::BuildFlattenTreeNode(tree<FlattenFaceNode>::iterator it)
 {
 	vector<tree<FlattenFaceNode>::iterator> firstRound;
-	double area = -1e6;
 	vector<std::tuple<TopoDS_Face, double, TopoDS_Edge>> faceAreaPairs;
-	int AdjEdgeNum = 0, EdgeNum = 0;
-	for (TopExp_Explorer edgeExp2(it.node()->get()->flattenFace.face, TopAbs_EDGE); edgeExp2.More(); edgeExp2.Next())
-	{
-		const TopoDS_Edge& objEdge2 = TopoDS::Edge(edgeExp2.Current());
-		// 如果边只有一个相邻面则不是公共边
-		++EdgeNum;
-		if (mapEdgeAdjFaces[objEdge2].size() != 1)
-		{
-			++AdjEdgeNum;
-		}
-	}
+
 	for (TopExp_Explorer edgeExp(it.node()->get()->flattenFace.face, TopAbs_EDGE); edgeExp.More(); edgeExp.Next())
 	{
 		const TopoDS_Edge& objEdge = TopoDS::Edge(edgeExp.Current());
-
-		for (set<TopoDS_Face>::iterator faceIt = mapEdgeAdjFaces[objEdge].begin(); faceIt != mapEdgeAdjFaces[objEdge].end(); faceIt++)
+		const auto adjIt = mapEdgeAdjFaces.find(objEdge);
+		if (adjIt == mapEdgeAdjFaces.end() || adjIt->second.size() <= 1)
 		{
+			continue;
+		}
 
-			if (!IsEdgeLine(objEdge))
-			{
-				m_setSplitEdges.insert(objEdge);
-				continue;
-			}
+		// The flatten tree keeps the longest shared edges connected. Shared edges
+		// outside that tree are cycle cuts and must be exported as split edges.
+		if (m_setTreeEdges.find(objEdge) == m_setTreeEdges.end())
+		{
+			m_setSplitEdges.insert(objEdge);
+			continue;
+		}
 
-			if (m_setSplitEdges.find(objEdge) != m_setSplitEdges.end())
-			{
-				continue;
-			}
-			// 如果边只有一个相邻面则不是公共边
-			if (mapEdgeAdjFaces[objEdge].size() == 1)
-			{
-				continue;
-			}
+		for (set<TopoDS_Face>::iterator faceIt = adjIt->second.begin(); faceIt != adjIt->second.end(); faceIt++)
+		{
 			// 一个边只包含两个相邻面所以，只需要判断是否是已展开的面即可，不许对比是不是与faceIt相同
 			if (finishedFaces.find(*faceIt) != finishedFaces.end())
-			{
-				continue;
-			}
-
-			double baseLength = EdgeLength(objEdge);
-			bool isBestLengethEdge = true;
-			bool flage = false;
-			for (TopExp_Explorer edgeExp1(*faceIt, TopAbs_EDGE); edgeExp1.More(); edgeExp1.Next())
-			{
-				const TopoDS_Edge& objEdge1 = TopoDS::Edge(edgeExp1.Current());
-
-				if (baseLength + 1 < EdgeLength(objEdge1) && mapEdgeAdjFaces[objEdge1].size() != 1 && IsEdgeLine(objEdge1))
-				{
-					for (set<TopoDS_Face>::iterator faceIt1 = mapEdgeAdjFaces[objEdge1].begin(); faceIt1 != mapEdgeAdjFaces[objEdge1].end(); faceIt1++)
-					{
-						int AdjEdgeNum1 = 0, EdgeNum1 = 0;
-						for (TopExp_Explorer edgeExp3(*faceIt1, TopAbs_EDGE); edgeExp3.More(); edgeExp3.Next())
-						{
-							const TopoDS_Edge& objEdge3 = TopoDS::Edge(edgeExp3.Current());
-							++EdgeNum1;
-							if (mapEdgeAdjFaces[objEdge3].size() != 1)
-							{
-								++AdjEdgeNum1;
-							}
-						}
-						if (EdgeNum1 == AdjEdgeNum1)
-						{
-							flage = true;
-						}
-					}
-				}
-
-
-				if (m_setSplitEdges.find(objEdge1) != m_setSplitEdges.end())
-				{
-					continue;
-				}
-				if (baseLength + 1 < EdgeLength(objEdge1) && mapEdgeAdjFaces[objEdge1].size() != 1 && IsEdgeLine(objEdge1))
-				{
-					isBestLengethEdge = false;
-				}
-			}
-			if (flage)
 			{
 				continue;
 			}
